@@ -1,0 +1,1165 @@
+{
+ "type": "FeatureCollection",
+ "name": "ehingen_synthetic_buildings",
+ "description": "SYNTHETIC invented test data, not real buildings. Fictional footprints near Ehingen (Donau), EPSG:25832.",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::25832"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_001",
+    "height_m": 9.8,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553922.0,
+       5347911.0
+      ],
+      [
+       553922.0,
+       5347923.0
+      ],
+      [
+       553906.0,
+       5347923.0
+      ],
+      [
+       553906.0,
+       5347911.0
+      ],
+      [
+       553922.0,
+       5347911.0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_002",
+    "height_m": 8.7,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553794.2,
+       5347897.13
+      ],
+      [
+       553794.2,
+       5347905.28
+      ],
+      [
+       553779.45,
+       5347905.28
+      ],
+      [
+       553779.45,
+       5347897.13
+      ],
+      [
+       553794.2,
+       5347897.13
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_003",
+    "height_m": 8.9,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553896.28,
+       5347874.73
+      ],
+      [
+       553896.28,
+       5347886.79
+      ],
+      [
+       553880.65,
+       5347886.79
+      ],
+      [
+       553880.65,
+       5347874.73
+      ],
+      [
+       553896.28,
+       5347874.73
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_004",
+    "height_m": 7.5,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553783.35,
+       5347942.78
+      ],
+      [
+       553783.35,
+       5347950.96
+      ],
+      [
+       553770.56,
+       5347950.96
+      ],
+      [
+       553770.56,
+       5347942.78
+      ],
+      [
+       553783.35,
+       5347942.78
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_005",
+    "height_m": 8.2,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553766.68,
+       5347876.47
+      ],
+      [
+       553766.68,
+       5347886.49
+      ],
+      [
+       553749.06,
+       5347886.49
+      ],
+      [
+       553749.06,
+       5347876.47
+      ],
+      [
+       553766.68,
+       5347876.47
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_006",
+    "height_m": 11.8,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553882.49,
+       5347976.57
+      ],
+      [
+       553882.49,
+       5347988.2
+      ],
+      [
+       553865.86,
+       5347988.2
+      ],
+      [
+       553865.86,
+       5347976.57
+      ],
+      [
+       553882.49,
+       5347976.57
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_007",
+    "height_m": 13.5,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553891.38,
+       5347952.39
+      ],
+      [
+       553891.38,
+       5347964.1
+      ],
+      [
+       553874.92,
+       5347964.1
+      ],
+      [
+       553874.92,
+       5347952.39
+      ],
+      [
+       553891.38,
+       5347952.39
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_008",
+    "height_m": 6.5,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553760.92,
+       5347905.64
+      ],
+      [
+       553760.92,
+       5347915.04
+      ],
+      [
+       553751.2,
+       5347915.04
+      ],
+      [
+       553751.2,
+       5347905.64
+      ],
+      [
+       553760.92,
+       5347905.64
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_009",
+    "height_m": 11.0,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553772.23,
+       5347920.81
+      ],
+      [
+       553772.23,
+       5347933.19
+      ],
+      [
+       553761.69,
+       5347933.19
+      ],
+      [
+       553761.69,
+       5347920.81
+      ],
+      [
+       553772.23,
+       5347920.81
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_010",
+    "height_m": 6.6,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553788.02,
+       5347866.05
+      ],
+      [
+       553788.02,
+       5347878.71
+      ],
+      [
+       553771.43,
+       5347878.71
+      ],
+      [
+       553771.43,
+       5347866.05
+      ],
+      [
+       553788.02,
+       5347866.05
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_011",
+    "height_m": 14.5,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553781.32,
+       5348012.24
+      ],
+      [
+       553781.32,
+       5348021.84
+      ],
+      [
+       553769.48,
+       5348021.84
+      ],
+      [
+       553769.48,
+       5348012.24
+      ],
+      [
+       553781.32,
+       5348012.24
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_012",
+    "height_m": 12.0,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553845.06,
+       5348005.03
+      ],
+      [
+       553845.06,
+       5348014.61
+      ],
+      [
+       553831.01,
+       5348014.61
+      ],
+      [
+       553831.01,
+       5348005.03
+      ],
+      [
+       553845.06,
+       5348005.03
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_013",
+    "height_m": 10.0,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553946.86,
+       5347962.47
+      ],
+      [
+       553946.86,
+       5347970.75
+      ],
+      [
+       553937.05,
+       5347970.75
+      ],
+      [
+       553937.05,
+       5347962.47
+      ],
+      [
+       553946.86,
+       5347962.47
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_014",
+    "height_m": 11.8,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553943.08,
+       5347921.86
+      ],
+      [
+       553943.08,
+       5347932.39
+      ],
+      [
+       553926.95,
+       5347932.39
+      ],
+      [
+       553926.95,
+       5347921.86
+      ],
+      [
+       553943.08,
+       5347921.86
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_015",
+    "height_m": 12.2,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554066.87,
+       5347945.67
+      ],
+      [
+       554066.87,
+       5347957.99
+      ],
+      [
+       554057.77,
+       5347957.99
+      ],
+      [
+       554057.77,
+       5347945.67
+      ],
+      [
+       554066.87,
+       5347945.67
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_016",
+    "height_m": 12.6,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554108.31,
+       5347902.16
+      ],
+      [
+       554108.31,
+       5347915.88
+      ],
+      [
+       554095.23,
+       5347915.88
+      ],
+      [
+       554095.23,
+       5347902.16
+      ],
+      [
+       554108.31,
+       5347902.16
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_017",
+    "height_m": 15.3,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554052.54,
+       5347885.17
+      ],
+      [
+       554052.54,
+       5347897.01
+      ],
+      [
+       554040.86,
+       5347897.01
+      ],
+      [
+       554040.86,
+       5347885.17
+      ],
+      [
+       554052.54,
+       5347885.17
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_018",
+    "height_m": 12.7,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554088.81,
+       5347945.2
+      ],
+      [
+       554088.81,
+       5347956.44
+      ],
+      [
+       554072.95,
+       5347956.44
+      ],
+      [
+       554072.95,
+       5347945.2
+      ],
+      [
+       554088.81,
+       5347945.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_019",
+    "height_m": 8.4,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553927.11,
+       5348009.71
+      ],
+      [
+       553927.11,
+       5348019.65
+      ],
+      [
+       553918.11,
+       5348019.65
+      ],
+      [
+       553918.11,
+       5348009.71
+      ],
+      [
+       553927.11,
+       5348009.71
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_020",
+    "height_m": 7.3,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553993.36,
+       5347870.09
+      ],
+      [
+       553993.36,
+       5347883.08
+      ],
+      [
+       553976.45,
+       5347883.08
+      ],
+      [
+       553976.45,
+       5347870.09
+      ],
+      [
+       553993.36,
+       5347870.09
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_021",
+    "height_m": 10.6,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553771.72,
+       5348087.53
+      ],
+      [
+       553771.72,
+       5348101.21
+      ],
+      [
+       553754.82,
+       5348101.21
+      ],
+      [
+       553754.82,
+       5348087.53
+      ],
+      [
+       553771.72,
+       5348087.53
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_022",
+    "height_m": 6.1,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553935.37,
+       5348046.08
+      ],
+      [
+       553935.37,
+       5348058.64
+      ],
+      [
+       553925.75,
+       5348058.64
+      ],
+      [
+       553925.75,
+       5348046.08
+      ],
+      [
+       553935.37,
+       5348046.08
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_023",
+    "height_m": 6.7,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       553812.67,
+       5348134.56
+      ],
+      [
+       553812.67,
+       5348145.86
+      ],
+      [
+       553799.4,
+       5348145.86
+      ],
+      [
+       553799.4,
+       5348134.56
+      ],
+      [
+       553812.67,
+       5348134.56
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_024",
+    "height_m": 11.1,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554075.4,
+       5348105.62
+      ],
+      [
+       554075.4,
+       5348114.89
+      ],
+      [
+       554062.59,
+       5348114.89
+      ],
+      [
+       554062.59,
+       5348105.62
+      ],
+      [
+       554075.4,
+       5348105.62
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_025",
+    "height_m": 15.3,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554033.48,
+       5348133.3
+      ],
+      [
+       554033.48,
+       5348145.09
+      ],
+      [
+       554023.85,
+       5348145.09
+      ],
+      [
+       554023.85,
+       5348133.3
+      ],
+      [
+       554033.48,
+       5348133.3
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_026",
+    "height_m": 14.8,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554040.07,
+       5348095.78
+      ],
+      [
+       554040.07,
+       5348104.2
+      ],
+      [
+       554023.34,
+       5348104.2
+      ],
+      [
+       554023.34,
+       5348095.78
+      ],
+      [
+       554040.07,
+       5348095.78
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_027",
+    "height_m": 8.8,
+    "roof_type": "Pultdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554125.68,
+       5348078.77
+      ],
+      [
+       554125.68,
+       5348087.56
+      ],
+      [
+       554114.75,
+       5348087.56
+      ],
+      [
+       554114.75,
+       5348078.77
+      ],
+      [
+       554125.68,
+       5348078.77
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_028",
+    "height_m": 14.3,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554109.6,
+       5348012.85
+      ],
+      [
+       554109.6,
+       5348025.56
+      ],
+      [
+       554096.35,
+       5348025.56
+      ],
+      [
+       554096.35,
+       5348012.85
+      ],
+      [
+       554109.6,
+       5348012.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_029",
+    "height_m": 12.1,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554058.99,
+       5348060.12
+      ],
+      [
+       554058.99,
+       5348070.71
+      ],
+      [
+       554049.12,
+       5348070.71
+      ],
+      [
+       554049.12,
+       5348060.12
+      ],
+      [
+       554058.99,
+       5348060.12
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_030",
+    "height_m": 12.7,
+    "roof_type": "Walmdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554059.26,
+       5348028.16
+      ],
+      [
+       554059.26,
+       5348038.85
+      ],
+      [
+       554048.54,
+       5348038.85
+      ],
+      [
+       554048.54,
+       5348028.16
+      ],
+      [
+       554059.26,
+       5348028.16
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_031",
+    "height_m": 15.3,
+    "roof_type": "Satteldach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554062.3,
+       5348124.38
+      ],
+      [
+       554062.3,
+       5348137.92
+      ],
+      [
+       554051.05,
+       5348137.92
+      ],
+      [
+       554051.05,
+       5348124.38
+      ],
+      [
+       554062.3,
+       5348124.38
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "SYN_032",
+    "height_m": 15.4,
+    "roof_type": "Flachdach",
+    "source": "SYNTHETIC"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       554058.15,
+       5347991.01
+      ],
+      [
+       554058.15,
+       5348000.29
+      ],
+      [
+       554044.78,
+       5348000.29
+      ],
+      [
+       554044.78,
+       5347991.01
+      ],
+      [
+       554058.15,
+       5347991.01
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
