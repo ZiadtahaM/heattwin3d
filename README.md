@@ -462,7 +462,7 @@ the 3d-tiles-validator (also the enriched LoD2 GLBs).
 
 Verified in the build environment (Python 3.13, Node 22):
 
-- **Unit/integration tests:** `python3 -m pytest -q tests` gives **31 passed** with
+- **Unit/integration tests:** `python3 -m pytest -q tests` gives **34 passed** (incl. D3) with
   `XPLAN3D_ATLAS_DATA=<atlas>/data/processed XPLAN3D_LOD2_DIR=<LoD2 gml dir>` (two tests on real Ehingen data;
   29 passed and 2 skipped without them). `tests/test_lod2.py` (D1) covers the CityGML parser (1.0 and 2.0
   namespaces, BuildingPart, roof polygon with hole, xlinked Solid not double-counted, xAL address,
@@ -539,11 +539,12 @@ Verified in the build environment (Python 3.13, Node 22):
   Wärmeatlas record; specific demand uses the Wärmeatlas energy reference area, which is not a GEG
   Energiebezugsfläche calculation. Coplanar faces are not merged; no Draco/meshopt compression (31.7 MB was
   well below the 80 MB target).
-- **D3:** build years, routes and probe sizing are illustrative assumptions, not a network plan; routes are
-  street centre lines of the heat atlas. Drilling classes use only Wasserschutzgebietszonen (no geology,
-  no LGRB ISONG – not openly licensed in BW – no spacing or property-line rules). Ground heights are
-  interpolated from LoD2 building grounds (no DGM). One probe drawn per building stands for its field.
-  The plan-rule check is keyword based on OCR text.
+- **D3:** network build years and routes are an illustrative scenario, not a network plan; routes are street
+  centre lines of the heat atlas, feeders a shortest-path heuristic. Borehole sizing uses the VDI 4640 standard
+  extraction value (no geology: LGRB ISONG is not openly licensed in BW) and an assumed SPF; the 3 m boundary
+  distance is a recommendation (districts may require 5 m); footprints are convex hulls of the LoD2 buildings;
+  gardens' pipes, trees and sheds are unknown. Ground heights are interpolated from LoD2 building grounds (no
+  DGM). The plan-rule check is keyword based on OCR text.
 - Single-tile tilesets (fine for one plan; city scale needs implicit tiling and LOD, see the roadmap).
 - Ground at a constant ellipsoidal height (`--base-height`); no DEM draping yet. Absolute heights need `--ground-nhn`.
 - The zone area stands in for the Grundstücksfläche. GR/GF (absolute values), BMZ, Dachform, Bauweise and
