@@ -1,0 +1,25 @@
+{
+  "$comment": "XPlan3D LoD2 roof-face PV screening model v1. Every value is a parameter, not a measurement. status: assumption = chosen by us, not verified for the site; convention = modelling convention. Edit this file (or pass --pv-params) to change the model; the values used are copied into lod2/summary.json.",
+  "model": "pv_v1_no_shading",
+  "ASSUMPTION": true,
+  "description": "Per LoD2 roof face: suitable if area >= min_face_area_m2, tilt <= max_tilt_deg and (tilt <= flat_tilt_deg or the face does not point north, i.e. azimuth outside north +/- north_exclusion_half_width_deg). Yield = area_m2 * module_coverage * kwp_per_m2 * specific_yield(tilt class, azimuth sector). No shading, no obstacles (chimneys, dormers, windows), no structural or heritage checks. A screening indicator for heat planning, not a solar cadastre.",
+  "min_face_area_m2": {"value": 10.0, "status": "assumption", "note": "smallest face considered for a PV array (about 2 kWp at the defaults)"},
+  "max_tilt_deg": {"value": 60.0, "status": "assumption", "note": "steeper faces treated as facade-like / unsuitable"},
+  "flat_tilt_deg": {"value": 15.0, "status": "convention", "note": "faces up to this tilt count as flat: any orientation allowed, yield class 'flat' (assumes low-tilt or east-west racking)"},
+  "north_exclusion_half_width_deg": {"value": 67.5, "status": "assumption", "note": "faces with tilt > flat_tilt_deg and azimuth within 360-67.5 .. 67.5 deg (N, NNE, NE..., NW) are unsuitable"},
+  "module_coverage": {"value": 0.6, "status": "assumption", "note": "share of the face area covered by modules (edges, fire setbacks, roof windows); typical screening values 0.5-0.7"},
+  "kwp_per_m2": {"value": 0.2, "status": "assumption", "note": "module power density for current crystalline modules (~20 % efficiency at STC, 1 kW/m2)"},
+  "specific_yield_kwh_per_kwp": {
+    "status": "assumption",
+    "note": "Order of magnitude for southern Germany (Upper Swabia / Danube valley), system losses included. NOT computed with PVGIS or a radiation model for Ehingen in this build (no access to PVGIS from the build machine). Replace with PVGIS (JRC) or LUBW Energieatlas values before quantitative use.",
+    "flat": 950,
+    "tilt_classes_deg": [[15, 35], [35, 60]],
+    "sectors": {
+      "S": {"azimuth_deg": [157.5, 202.5], "yield": [1050, 1030]},
+      "SE_SW": {"azimuth_deg": [[112.5, 157.5], [202.5, 247.5]], "yield": [1010, 970]},
+      "E_W": {"azimuth_deg": [[67.5, 112.5], [247.5, 292.5]], "yield": [900, 830]}
+    }
+  },
+  "pv_class_thresholds_kwh_per_kwp": {"good": 1000, "medium": 920, "status": "convention",
+    "note": "suitable faces: good >= 1000, medium >= 920, else poor; unsuitable = failed a criterion"}
+}
