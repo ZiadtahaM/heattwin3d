@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XPlan3D – Planungsrecht & Stadtmodell in 3D / Planning Law & City Model in 3D</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #111827; }
+    #xplan3d { position: absolute; inset: 0; }
+  </style>
+</head>
+<body>
+  <div id="xplan3d"></div>
+  <script type="module">
+    import { mountXPlan3D } from './xplan3d-viewer.js';
+    // URL parameters:
+    //   ?data=<base url of the build output>  (default '..' = viewer copied into <out>/viewer/)
+    //   ?city=<slug>   -> data = 'data/<slug>' (layout used by the Atlas blueprint: /3d/data/<slug>/)
+    //   &lang=de|en   &cesiumBase=<self-hosted Cesium Build/Cesium/ url, trailing slash>
+    //   &back=<same-origin path for a "back" link, e.g. /v2?city=ehingen>
+    //   &layers=bplan,lod2   (default both; LoD2 from <data>/lod2/; with lod2 the D3 heat-planning layers from
+    //                         <data>/heat3d/ are added when present - 'noheat3d' switches them off)
+    //   &colorBy=<mode>      e.g. lod2_pv, lod2_heat, lod2_spec, lod2_age, lod2_function, height_limit
+    //   &terrain=<https url of a quantized-mesh terrain (layer.json directory)>  (optional, off by default)
+    const q = new URLSearchParams(location.search);
+    const city = (q.get('city') || '').toLowerCase();
+    const slug = /^[a-z0-9_-]+$/.test(city) ? city : '';
+    const data = (q.get('data') || (slug ? `data/${slug}` : '..')).replace(/\/$/, '');
+    const back = q.get('back') || '';
+    const layers = (q.get('layers') || 'bplan,lod2').split(',');
+    const bplan = layers.includes('bplan');
+    const terrain = q.get('terrain') || '';
+    const app = await mountXPlan3D(document.getElementById('xplan3d'), {
+      envelopesUrl: bplan ? `${data}/envelopes/tileset.json` : null,
+      buildingsUrl: bplan ? `${data}/buildings/tileset.json` : null,
+      summaryUrl: bplan ? `${data}/summary.json` : null,
+      lod2BaseUrl: layers.includes('lod2') ? `${data}/lod2` : null,
+      // D3 heat-planning layers come with the LoD2 model (silently absent without heat3d/summary.json)
+      heat3dBaseUrl: layers.includes('lod2') && !layers.includes('noheat3d') ? `${data}/heat3d` : null,
+      lang: q.get('lang') || 'de',
+      ...(q.get('colorBy') ? { colorBy: q.get('colorBy') } : {}),
+      ...(/^https:\/\/[\w\-.]+(:\d+)?\/[\w\-./%]*$/.test(terrain) ? { terrainUrl: terrain } : {}),
+      // only same-origin absolute paths, never '//host' or 'javascript:'
+      ...(/^\/(?!\/)[\w\-./?=&%]*$/.test(back) ? { backUrl: back } : {}),
+      ...(q.get('cesiumBase') ? { cesiumBaseUrl: q.get('cesiumBase') } : {}),
+    });
+    window.xplan3d = app; // for debugging in the console
+  </script>
+</body>
+</html>
