@@ -1,0 +1,31 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e .[test] geopandas pyogrio
+      - run: pytest -q
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -e .
+      - run: python3 -m xplan3d build --plan sample/ehingen_synthetic_bplan.gml --buildings sample/ehingen_synthetic_buildings.geojson --out out --no-viewer
+      - run: |
+          mkdir -p /tmp/xv && cp tools/validate.mjs /tmp/xv/ && cd /tmp/xv && npm init -y >/dev/null && npm i gltf-validator 3d-tiles-validator >/dev/null
+          node /tmp/xv/validate.mjs "$GITHUB_WORKSPACE/out"
+          npx --prefix /tmp/xv 3d-tiles-validator --tilesetFile "$GITHUB_WORKSPACE/out/envelopes/tileset.json"
