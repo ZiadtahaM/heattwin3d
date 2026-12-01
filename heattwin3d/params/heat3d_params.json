@@ -1,5 +1,5 @@
 {
-  "_comment": "ASSUMPTION parameters of the 3D heat-planning layers (xplan3d heat3d). Every value here is an illustrative planning assumption, not a measurement or a decision of the municipality. Change them and re-run; the values used are copied into heat3d/summary.json.",
+  "_comment": "ASSUMPTION parameters of the 3D heat-planning layers (heattwin3d heat3d). Every value here is an illustrative planning assumption, not a measurement or a decision of the municipality. Change them and re-run; the values used are copied into heat3d/summary.json.",
   "network": {
     "area_category_keys": [
       "eignung"

@@ -1,13 +1,15 @@
-# XPlan3D – an open 3D heat-planning twin on OGC 3D Tiles
+# HeatTwin3D – an open 3D heat-planning twin on OGC 3D Tiles
 
 **Open-source toolkit that turns official German planning and cadastral data – XPlanung development plans, AdV LoD2
 CityGML buildings, ALKIS parcels, water protection zones and the municipal heat-planning model – into auditable
 OGC 3D Tiles 1.1 for CesiumJS. Every feature says where its numbers come from, how certain they are and which
 assumptions were made.**
 
-Status: **prototype v0.2.0** · Licence: **Apache-2.0** · Pilot: **Ehingen (Donau), Baden-Württemberg, real open data** ·
+Status: **prototype v0.3.0** · Licence: **Apache-2.0** · Pilot: **Ehingen (Donau), Baden-Württemberg, real open data** ·
 Output: 3D Tiles 1.1 (glTF 2.0 + `EXT_mesh_features` + `EXT_structural_metadata`), 0 errors / 0 warnings in the
 Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES module, no ion token needed
+
+*Formerly published as `xplan3d` (v0.2.0). Renamed in v0.3.0 because the project grew from XPlanung development plans into full 3D heat planning; XPlanung remains one of its inputs.*
 
 **▶ Live demo:** [waerme-kaelte-atlas.de/3d?city=ehingen&lang=en](https://waerme-kaelte-atlas.de/3d?city=ehingen&lang=en) ·
 **Video (91 s):** [YouTube link] · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
@@ -27,15 +29,16 @@ Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES mod
 
 | | What | Command | Docs |
 |---|---|---|---|
-| **D0** | XPlanGML (XPlanung 5.x) → regulatory envelopes with headroom and provenance | `xplan3d build` | sections 3–8 |
-| **D1** | AdV LoD2 CityGML → 3D Tiles 1.1 with heat demand, PV per roof face, two feature-ID sets | `xplan3d lod2` | section 10 |
-| **D2** | "Auditable 3D Tiles" metadata profile: `source` / `confidence` / `data_gap` on every feature, published schemas | `xplan3d schema` | section 5, [`schema/`](schema/) |
-| **D3** | 3D heat planning: subsurface (protection zones, borehole fields per parcel), network scenario 2025–2045, heat sources, attribute enrichment of existing tilesets, B-Plan on terrain | `xplan3d heat3d` | section 10b |
+| **D0** | XPlanGML (XPlanung 5.x) → regulatory envelopes with headroom and provenance | `heattwin3d build` | sections 3–8 |
+| **D1** | AdV LoD2 CityGML → 3D Tiles 1.1 with heat demand, PV per roof face, two feature-ID sets | `heattwin3d lod2` | section 10 |
+| **D2** | "Auditable 3D Tiles" metadata profile: `source` / `confidence` / `data_gap` on every feature, published schemas | `heattwin3d schema` | section 5, [`schema/`](schema/) |
+| **D3** | 3D heat planning: subsurface (protection zones, borehole fields per parcel), network scenario 2025–2045, heat sources, attribute enrichment of existing tilesets, B-Plan on terrain | `heattwin3d heat3d` | section 10b |
 | **Viewer** | CesiumJS module: layers, colour modes, year slider, underground view, "Why?" panels (DE/EN) | [`viewer/`](viewer/) | section 7 |
 
 ```bash
+pip install heattwin3d                       # from PyPI
 pip install -e .[test] && pytest -q          # 34 tests, synthetic data
-python3 -m xplan3d --help
+python3 -m heattwin3d --help
 ```
 
 > **Data notice.** The sample data in `sample/` is **synthetic** test data placed near Ehingen (Donau) for software
@@ -80,7 +83,7 @@ as 2D drawings or PDFs. As a result:
 
 ```bash
 pip install numpy shapely pyproj lxml mapbox-earcut        # or: pip install -e .
-python3 -m xplan3d build \
+python3 -m heattwin3d build \
     --plan sample/ehingen_synthetic_bplan.gml \
     --buildings sample/ehingen_synthetic_buildings.geojson \
     --out out
@@ -96,13 +99,13 @@ out/
   envelopes/tileset.json + envelopes.glb    # class XPlanZone
   buildings/tileset.json + buildings.glb    # class ExistingBuilding
   summary.json                              # per-zone table, totals, heat scenario
-  viewer/index.html + xplan3d-viewer.js     # copied unless --no-viewer
+  viewer/index.html + heattwin3d-viewer.js     # copied unless --no-viewer
 ```
 
 Useful options: `--storey-height 3.0`, `--base-height 0` (ellipsoidal ground height; 0 matches Cesium's ellipsoid
 terrain), `--ground-nhn <m>` (to use absolute Höhenangaben), `--specific-demand 40`,
 `--buildout 2030:0.2,2035:0.5,2045:1.0`, `--default-building-height 9`.
-`python3 -m xplan3d schema` regenerates the schema file.
+`python3 -m heattwin3d schema` regenerates the schema file.
 
 ## 4. Rules implemented
 
@@ -130,7 +133,7 @@ Höhenangaben (NHN) are ignored unless `--ground-nhn` is given. Each such step i
 
 ## 5. The "Auditable 3D Tiles" metadata profile
 
-Schema id `xplan3d_auditable`, file [`schema/xplan_zone.schema.json`](schema/xplan_zone.schema.json), embedded
+Schema id `heattwin3d_auditable`, file [`schema/xplan_zone.schema.json`](schema/xplan_zone.schema.json), embedded
 verbatim in every GLB (`EXT_structural_metadata.schema`). Features are addressed by the `_FEATURE_ID_0` vertex
 attribute (`EXT_mesh_features`) → one property table per GLB.
 
@@ -167,8 +170,8 @@ in the viewer. This is a what-if illustration. It is **not** a forecast and **no
 
 ## 7. Viewer
 
-`viewer/xplan3d-viewer.js` exports
-`mountXPlan3D(container, {envelopesUrl, buildingsUrl, summaryUrl, lang, cesiumBaseUrl?, imageryUrl?})` and returns
+`viewer/heattwin3d-viewer.js` exports
+`mountHeatTwin3D(container, {envelopesUrl, buildingsUrl, summaryUrl, lang, cesiumBaseUrl?, imageryUrl?})` and returns
 `{viewer, envelopes, buildings, setLang, setYear, destroy}`.
 
 **Interface (v2).** A top bar with a DE | EN switch, a sidebar with one accordion group per topic (city model,
@@ -210,15 +213,15 @@ from pathlib import Path
 from flask import redirect, send_from_directory
 
 mimetypes.add_type("model/gltf-binary", ".glb")
-XPLAN3D_OUT = Path("/srv/waerme-kaelte-atlas/xplan3d/ehingen")   # output of `xplan3d build`
+HEATTWIN3D_OUT = Path("/srv/waerme-kaelte-atlas/heattwin3d/ehingen")   # output of `heattwin3d build`
 
 @app.route("/3d")
-def xplan3d_index():
+def heattwin3d_index():
     return redirect("/3d/viewer/?lang=de")
 
 @app.route("/3d/<path:p>")
-def xplan3d_static(p):
-    return send_from_directory(XPLAN3D_OUT, p)   # safe-joins the path
+def heattwin3d_static(p):
+    return send_from_directory(HEATTWIN3D_OUT, p)   # safe-joins the path
 ```
 
 **b) As a tab next to the Leaflet map:** `<iframe src="/3d/viewer/?lang=de" style="width:100%;height:70vh;border:0"></iframe>`
@@ -228,8 +231,8 @@ def xplan3d_static(p):
 ```html
 <div id="map3d" style="height:70vh"></div>
 <script type="module">
-  import { mountXPlan3D } from "/3d/viewer/xplan3d-viewer.js";
-  mountXPlan3D(document.getElementById("map3d"), {
+  import { mountHeatTwin3D } from "/3d/viewer/heattwin3d-viewer.js";
+  mountHeatTwin3D(document.getElementById("map3d"), {
     envelopesUrl: "/3d/envelopes/tileset.json",
     buildingsUrl: "/3d/buildings/tileset.json",
     summaryUrl: "/3d/summary.json",
@@ -251,7 +254,7 @@ from the Textteil. The source labels it **"nicht rechtsverbindlich – Hinweis"*
 adapter handles it:
 
 ```bash
-python3 -m xplan3d build --source pilot --plan data/processed/bplan_pilot_ehingen.json \
+python3 -m heattwin3d build --source pilot --plan data/processed/bplan_pilot_ehingen.json \
     --buildings data/processed/ehingen_heat_demand_cal.gpkg \
     --buildings-attrs data/processed/ehingen_buildings.gpkg --out data/web3d/ehingen
 ```
@@ -290,21 +293,21 @@ python3 -m xplan3d build --source pilot --plan data/processed/bplan_pilot_ehinge
 
   The year slider is hidden because this dataset has no scenario.
 - **Atlas integration:**
-  - the package is vendored as `xplan3d/` in the Atlas repo;
+  - the package is vendored as `heattwin3d/` in the Atlas repo;
   - `pipeline/Step17_build_3d.py` writes `data/web3d/<city>/`;
-  - `demo_app/xplan3d_bp.py` serves `/3d` and `/3d/data/<city>/…` behind the existing login;
+  - `demo_app/heattwin3d_bp.py` serves `/3d` and `/3d/data/<city>/…` behind the existing login;
   - a "3D-Baurecht" link in the v2 header appears only for cities that have 3D data.
 
 ## 10. D1: German LoD2 CityGML → OGC 3D Tiles 1.1 with heat-planning metadata
 
 Every German state publishes LoD2 building models in the same **AdV CityGML profile** (BW: LGL, open data,
-`dl-de/by-2-0`). `xplan3d lod2` turns them into a streamable 3D Tiles 1.1 city model whose buildings keep
+`dl-de/by-2-0`). `heattwin3d lod2` turns them into a streamable 3D Tiles 1.1 city model whose buildings keep
 their **real roof shapes** and carry the heat-planning attributes a municipality needs under the WPG (heat
 demand, building age, function) plus a per-roof-face PV screening, all with `source`, `confidence` and
 `data_gap`.
 
 ```bash
-python3 -m xplan3d lod2 --gml-dir <dir with LoD2 *.gml (recursive)> --out out/lod2 \
+python3 -m heattwin3d lod2 --gml-dir <dir with LoD2 *.gml (recursive)> --out out/lod2 \
     [--heat-gpkg <city>_heat_demand_cal.gpkg] [--buildings-gpkg <city>_buildings.gpkg] \
     [--geoid-offset 48.0] [--view lon,lat,heading,pitch,range] [--keep-closure] [--keep-ground] \
     [--min-footprint 0] [--pv-params my_pv_params.json]
@@ -328,7 +331,7 @@ colour breaks, parameters, sample ground points, default camera).
 | PV | `pv.py` + `params/pv_params.json` per roof face (see below). |
 | Write | `glb.py build_glb_multi`: POSITION, NORMAL, `_FEATURE_ID_0` (building), `_FEATURE_ID_1` (roof face), uint16 indices where possible, two property tables. |
 
-### Metadata (schema [`schema/lod2_building.schema.json`](schema/lod2_building.schema.json), id `xplan3d_lod2`)
+### Metadata (schema [`schema/lod2_building.schema.json`](schema/lod2_building.schema.json), id `heattwin3d_lod2`)
 
 - **`LoD2Building`** (property table 0, feature-ID set 0, label `building`): `building_id` (gml:id),
   `function_code`, `function_label` (AdV code list), `function_group` (enum), `roof_type`, `roof_type_label`,
@@ -381,7 +384,7 @@ Per roof face: **unsuitable** if area < 10 m², tilt > 60°, or (tilt > 15° and
 north). Otherwise `pv_kwh_a = area × 0.6 (module coverage) × 0.2 kWp/m² × specific yield`, with the yield
 from a lookup (kWh/kWp·a): flat (≤ 15°) 950; 15–35°: S 1050, SE/SW 1010, E/W 900; 35–60°: S 1030,
 SE/SW 970, E/W 830. Classes: good ≥ 1000, medium ≥ 920, else poor. All values sit in
-[`xplan3d/params/pv_params.json`](xplan3d/params/pv_params.json) with a status (assumption/convention) and
+[`heattwin3d/params/pv_params.json`](heattwin3d/params/pv_params.json) with a status (assumption/convention) and
 are copied into `summary.json`. The yields are an order of magnitude for southern Germany and were **not**
 computed with PVGIS or a radiation model (no access from the build machine). No shading, no dormers or
 chimneys, no statics or heritage checks: a screening indicator, not a solar cadastre. (BW's LUBW
@@ -390,7 +393,7 @@ is available.)
 
 ### Viewer additions
 
-`mountXPlan3D(el, { …, lod2BaseUrl: '<out>/lod2', terrainUrl?, terrainCredit?, basemapTerrain: true })`;
+`mountHeatTwin3D(el, { …, lod2BaseUrl: '<out>/lod2', terrainUrl?, terrainCredit?, basemapTerrain: true })`;
 `index.html?layers=bplan,lod2&colorBy=lod2_pv&terrain=<https url>`. New dataset **Stadtmodell (LoD2)** in the
 same scene as the B-Plan envelopes (each layer toggleable; the LoD1 pilot blocks are hidden while LoD2 is
 shown). Colour modes: calibrated heat demand (kWh/a, quantiles), specific heat demand (kWh/m²a, fixed
@@ -430,7 +433,7 @@ Heat data: Wärmeatlas BW (KEA, LUBW, geomer, LGL, ifeu, GEF), `dl-de/by-2-0`. O
 ## 10b. D3: 3D heat planning on the city model (subsurface, boreholes, network scenario 2025–2045)
 
 ```bash
-python3 -m xplan3d heat3d --lod2 out/lod2 --out out/heat3d \
+python3 -m heattwin3d heat3d --lod2 out/lod2 --out out/heat3d \
     --drilling drilling_restrictions.gpkg --heat-areas heat_areas.gpkg --line-density heat_line_density.gpkg \
     [--scenario-summary scenario_summary.json] [--bplan-dir out --bplan-geojson plan_outlines.geojson]
 ```
@@ -451,7 +454,7 @@ development plan's rule on geothermal energy match the official zone map?** Runs
 | `drilling_zones.json` | the zones as GeoJSON (EPSG:4326) for draping on the ground |
 | `summary.json` | per year: trench km, connected buildings and heat; supply paths; the city-wide CO₂ path of the heat-planning model (presets trend / target path) for the viewer's KPI panel; all parameters; plan checks |
 
-**Assumptions are parameters, not code** ([`xplan3d/params/heat3d_params.json`](xplan3d/params/heat3d_params.json)):
+**Assumptions are parameters, not code** ([`heattwin3d/params/heat3d_params.json`](heattwin3d/params/heat3d_params.json)):
 build stages by cumulative trench share, connection distance, probe rules (50 W/m at 1800 h/a = VDI 4640
 standard value, SPF 4, 6 m spacing, 3 m to the boundary, ≤ 100 m / ≤ 200 m depth), drawn pipe and probe radii
 (exaggerated). They are copied into `summary.json`, every derived
@@ -480,7 +483,7 @@ the 3d-tiles-validator (also the enriched LoD2 GLBs).
 Verified in the build environment (Python 3.13, Node 22):
 
 - **Unit/integration tests:** `python3 -m pytest -q tests` gives **34 passed** (incl. D3) with
-  `XPLAN3D_ATLAS_DATA=<atlas>/data/processed XPLAN3D_LOD2_DIR=<LoD2 gml dir>` (two tests on real Ehingen data;
+  `HEATTWIN3D_ATLAS_DATA=<atlas>/data/processed HEATTWIN3D_LOD2_DIR=<LoD2 gml dir>` (two tests on real Ehingen data;
   29 passed and 2 skipped without them). `tests/test_lod2.py` (D1) covers the CityGML parser (1.0 and 2.0
   namespaces, BuildingPart, roof polygon with hole, xlinked Solid not double-counted, xAL address,
   externalReference, entities not resolved), plane triangulation (area with hole, CCW winding, no triangle in
@@ -582,7 +585,7 @@ Verified in the build environment (Python 3.13, Node 22):
 ## 14. Repository layout
 
 ```
-xplan3d/        Python package (xplan.py parser, envelope.py rules, mesh.py extrusion,
+heattwin3d/        Python package (xplan.py parser, envelope.py rules, mesh.py extrusion,
                 glb.py GLB writer, tiles.py 3D Tiles, scenario.py, schema.py, cli.py,
                 pilot.py + pilot_build.py B-Plan pilot adapter, gpkg.py GeoPackage reader,
                 D1: citygml.py, lod2_geom.py, lod2_join.py, pv.py, lod2_build.py,
@@ -590,7 +593,7 @@ xplan3d/        Python package (xplan.py parser, envelope.py rules, mesh.py extr
                 D3: heat3d.py + params/heat3d_params.json)
 schema/         xplan_zone.schema.json (Auditable 3D Tiles profile), lod2_building.schema.json (D1),
                 heat3d.schema.json (D3)
-viewer/         index.html, xplan3d-viewer.js (ES module)
+viewer/         index.html, heattwin3d-viewer.js (ES module)
 sample/         SYNTHETIC test data (+ generator script)
 tests/          pytest tests
 tools/          validate.mjs (Khronos glTF-Validator runner)

@@ -1,5 +1,5 @@
 """Tests for the B-Plan pilot adapter (--source pilot). Uses tiny inline fixtures;
-the last test runs on the real Ehingen pilot data only if XPLAN3D_ATLAS_DATA points to it."""
+the last test runs on the real Ehingen pilot data only if HEATTWIN3D_ATLAS_DATA points to it."""
 
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ from shapely.geometry import box
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from xplan3d.cli import main as cli_main  # noqa: E402
-from xplan3d.pilot import (NOT_BINDING, OUTLINE_ONLY, load_pilot, roman_upper,  # noqa: E402
+from heattwin3d.cli import main as cli_main  # noqa: E402
+from heattwin3d.pilot import (NOT_BINDING, OUTLINE_ONLY, load_pilot, roman_upper,  # noqa: E402
                            select_buildings, upper_number, zone_height_limit)
 
 X0, Y0 = 553800.0, 5347900.0
@@ -105,10 +105,10 @@ def test_cli_pilot_build_without_buildings(tmp_path):
     assert (out / "envelopes" / "envelopes.glb").stat().st_size > 0
 
 
-ATLAS = os.environ.get("XPLAN3D_ATLAS_DATA")
+ATLAS = os.environ.get("HEATTWIN3D_ATLAS_DATA")
 
 
-@pytest.mark.skipif(not ATLAS, reason="set XPLAN3D_ATLAS_DATA=<atlas>/data/processed to run on real data")
+@pytest.mark.skipif(not ATLAS, reason="set HEATTWIN3D_ATLAS_DATA=<atlas>/data/processed to run on real data")
 def test_real_ehingen(tmp_path):
     d = Path(ATLAS)
     out = tmp_path / "ehingen"

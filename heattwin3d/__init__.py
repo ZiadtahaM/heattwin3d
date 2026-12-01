@@ -1,11 +1,11 @@
-"""XPlan3D - Planning law in 3D.
+"""HeatTwin3D - Planning law in 3D.
 
 Turns XPlanGML development plans (Bebauungspläne, XPlanung 5.x) into
 auditable OGC 3D Tiles 1.1 "regulatory envelopes" with per-feature
 provenance metadata (EXT_mesh_features + EXT_structural_metadata).
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 #: Default storey height in metres used to convert "Z" (number of full
 #: storeys, Vollgeschosse) into a height and existing heights into storeys.

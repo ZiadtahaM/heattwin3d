@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -e .
-      - run: python3 -m xplan3d build --plan sample/ehingen_synthetic_bplan.gml --buildings sample/ehingen_synthetic_buildings.geojson --out out --no-viewer
+      - run: python3 -m heattwin3d build --plan sample/ehingen_synthetic_bplan.gml --buildings sample/ehingen_synthetic_buildings.geojson --out out --no-viewer
       - run: |
           mkdir -p /tmp/xv && cp tools/validate.mjs /tmp/xv/ && cd /tmp/xv && npm init -y >/dev/null && npm i gltf-validator 3d-tiles-validator >/dev/null
           node /tmp/xv/validate.mjs "$GITHUB_WORKSPACE/out"

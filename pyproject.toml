@@ -3,8 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "xplan3d"
-version = "0.2.0"
+name = "heattwin3d"
+version = "0.3.0"
 description = "Planning law and city models in 3D: XPlanGML envelopes and AdV LoD2 CityGML -> auditable OGC 3D Tiles 1.1"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -15,10 +15,10 @@ dependencies = ["numpy", "shapely>=2.0", "pyproj>=3.4", "lxml", "mapbox-earcut>=
 test = ["pytest"]
 
 [project.scripts]
-xplan3d = "xplan3d.cli:main"
+heattwin3d = "heattwin3d.cli:main"
 
 [tool.setuptools]
-packages = ["xplan3d"]
+packages = ["heattwin3d"]
 
 [tool.setuptools.package-data]
-xplan3d = ["params/*.json"]
+heattwin3d = ["params/*.json"]

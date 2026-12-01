@@ -19,9 +19,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from test_lod2 import X0, Y0, _heat_gpkg, citygml  # noqa: E402
-from xplan3d.cli import main as cli_main  # noqa: E402
-from xplan3d.glb import add_properties, build_glb, read_glb, read_property_table  # noqa: E402
-from xplan3d.heat3d import Ground, HEAT3D_SCHEMA, _rule_check, _stage_year  # noqa: E402
+from heattwin3d.cli import main as cli_main  # noqa: E402
+from heattwin3d.glb import add_properties, build_glb, read_glb, read_property_table  # noqa: E402
+from heattwin3d.heat3d import Ground, HEAT3D_SCHEMA, _rule_check, _stage_year  # noqa: E402
 
 
 def test_add_properties_roundtrip_and_rerun():
@@ -137,7 +137,7 @@ def test_heat3d_end_to_end(tmp_path, with_area):
 
 def test_grid_points_spacing_and_small_parcel():
     from shapely.geometry import box as b
-    from xplan3d.heat3d import _grid_points
+    from heattwin3d.heat3d import _grid_points
     pts = _grid_points(b(0, 0, 30, 18), 6.0)
     assert len(pts) >= 12
     d = np.sqrt(((pts[:, None, :] - pts[None, :, :]) ** 2).sum(-1)) + np.eye(len(pts)) * 1e9

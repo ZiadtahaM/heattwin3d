@@ -1,6 +1,6 @@
 """Deliverable D3: 3D heat-planning layers on top of the LoD2 city model.
 
-    python3 -m xplan3d heat3d --lod2 <out>/lod2 --out <out>/heat3d \
+    python3 -m heattwin3d heat3d --lod2 <out>/lod2 --out <out>/heat3d \
         --drilling <restrictions.gpkg> --heat-areas <areas.gpkg> --line-density <streets.gpkg> \
         [--scenario-summary <scenario_summary.json>] [--bplan-dir <out> --bplan-geojson <outlines.geojson>]
 
@@ -110,8 +110,8 @@ _AUDIT = {
     "data_gap": _s("' | '-separated list of assumptions and missing data; empty if none.", required=False),
 }
 HEAT3D_SCHEMA = {
-    "id": "xplan3d_heat3d",
-    "name": "XPlan3D 3D heat-planning layers",
+    "id": "heattwin3d_heat3d",
+    "name": "HeatTwin3D 3D heat-planning layers",
     "description": "Underground drilling restrictions, Erdwärmesonden fields and Wärmenetz trench segments "
                    "with a build-year scenario. Units: metres, kWh/a, MWh/a.",
     "version": __version__,
@@ -428,7 +428,7 @@ def _write_variant_tilesets(out: Path, name: str, build_mesh, cls: str, records:
         (out / uri).write_bytes(glb)
         lo, hi = enu.min(0) - 0.5, enu.max(0) + 0.5
         c, hh = (lo + hi) / 2, (hi - lo) / 2
-        ts = {"asset": {"version": "1.1", "generator": f"XPlan3D {__version__}",
+        ts = {"asset": {"version": "1.1", "generator": f"HeatTwin3D {__version__}",
                         "extras": {**extras, "height_mode": mode}},
               "geometricError": round(float(np.linalg.norm(hi - lo)), 1),
               "root": {"transform": frame.transform_matrix(),
@@ -483,7 +483,7 @@ def _write_tiled_tilesets(out: Path, name: str, tiles: list[dict], cls: str, hei
         # root box in the root ENU frame expressed without a transform: convert its centre/axes to ECEF
         c = rf.enu_to_ecef(np.array(rbox[:3])[None, :])[0]
         axes = np.array(rbox[3:]).reshape(3, 3) @ rf.R.T
-        ts = {"asset": {"version": "1.1", "generator": f"XPlan3D {__version__}", "extras": {**extras, "height_mode": mode}},
+        ts = {"asset": {"version": "1.1", "generator": f"HeatTwin3D {__version__}", "extras": {**extras, "height_mode": mode}},
               "geometricError": root_error * 2,
               "root": {"boundingVolume": {"box": [*map(float, c), *map(float, axes.reshape(-1))]},
                        "geometricError": root_error, "refine": "ADD", "children": kids}}
@@ -574,7 +574,7 @@ def build_heat3d(args) -> int:
                 m.tub(top, bot, i)
         return m
 
-    extras_common = {"city": args.city or "", "params": "xplan3d/params/heat3d_params.json (ASSUMPTION)",
+    extras_common = {"city": args.city or "", "params": "heattwin3d/params/heat3d_params.json (ASSUMPTION)",
                      "geoid_offset_m": L["offset"]}
     info = {}
     if zones:
@@ -796,7 +796,7 @@ def build_heat3d(args) -> int:
                 "note": "City-wide CO2 path of the heat-planning model (Wärme-Kälte-Atlas, WPG § 17); the 3D layers "
                         "show the spatial side (where the network grows, where probes are possible)."}
     summary = {
-        "generator": f"XPlan3D {__version__}", "dataset": "heat3d", "city": args.city or "",
+        "generator": f"HeatTwin3D {__version__}", "dataset": "heat3d", "city": args.city or "",
         "notice": "ILLUSTRATIVE scenario - not a decision of the municipality. Build years, probe sizing and pipe "
                   "geometry are ASSUMPTIONS (see parameters); zones and heat data are official/derived inputs.",
         "years": YEARS, "per_year": years,
@@ -1197,7 +1197,7 @@ def _bplan_terrain(bdir: Path, outlines_geojson: str | None, ground: Ground, off
             p["geothermal_check"] = c["geothermal_check"]
             p["lubw_drill_classes"] = "; ".join(f"{k} {round(100 * v)} %" for k, v in c["lubw_shares"].items())
     summ.setdefault("georeference", {})["terrain_variant"] = ("envelopes/tileset_terrain.json, buildings/tileset_terrain.json:"
-                                                              " placed on the local ground (xplan3d heat3d)")
+                                                              " placed on the local ground (heattwin3d heat3d)")
     (bdir / "summary.json").write_text(json.dumps(summ, indent=1, ensure_ascii=False), encoding="utf-8")
     log(f"  B-Plan: {len(checks)} plans placed on the ground; checks: {dict(Counter(c['geothermal_check'] for c in checks))}")
     return checks
@@ -1233,4 +1233,4 @@ def check_heat3d_output(out: Path) -> dict:
 
 
 if __name__ == "__main__":  # pragma: no cover
-    sys.exit("use: python3 -m xplan3d heat3d ...")
+    sys.exit("use: python3 -m heattwin3d heat3d ...")

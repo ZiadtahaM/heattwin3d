@@ -1,7 +1,7 @@
 """Tests for Deliverable D1 (AdV LoD2 CityGML -> 3D Tiles 1.1 with heat-planning metadata).
 
 Synthetic inline CityGML only (SYNTHETIC test data near Ehingen); the last test runs on real LoD2
-tiles only if XPLAN3D_LOD2_DIR points to a directory with AdV LoD2 *.gml files.
+tiles only if HEATTWIN3D_LOD2_DIR points to a directory with AdV LoD2 *.gml files.
 """
 
 from __future__ import annotations
@@ -18,14 +18,14 @@ from shapely.geometry import box
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from xplan3d.citygml import iter_buildings, read_srs  # noqa: E402
-from xplan3d.cli import main as cli_main  # noqa: E402
-from xplan3d.geo import gltf_to_enu  # noqa: E402
-from xplan3d.glb import accessor_array, read_glb  # noqa: E402
-from xplan3d.lod2_build import function_group  # noqa: E402
-from xplan3d.lod2_geom import clean_ring, newell, triangulate_polygon  # noqa: E402
-from xplan3d.lod2_join import join  # noqa: E402
-from xplan3d.pv import assess_face, load_params, specific_yield, tilt_azimuth  # noqa: E402
+from heattwin3d.citygml import iter_buildings, read_srs  # noqa: E402
+from heattwin3d.cli import main as cli_main  # noqa: E402
+from heattwin3d.geo import gltf_to_enu  # noqa: E402
+from heattwin3d.glb import accessor_array, read_glb  # noqa: E402
+from heattwin3d.lod2_build import function_group  # noqa: E402
+from heattwin3d.lod2_geom import clean_ring, newell, triangulate_polygon  # noqa: E402
+from heattwin3d.lod2_join import join  # noqa: E402
+from heattwin3d.pv import assess_face, load_params, specific_yield, tilt_azimuth  # noqa: E402
 
 X0, Y0, Z0 = 553500.0, 5348500.0, 510.0
 
@@ -347,9 +347,9 @@ def test_lod2_without_heat_data(tmp_path, gml_dir):
     assert s["counts"]["polygons_rendered"] == 7 and s["heat_source"] is None
 
 
-@pytest.mark.skipif(not os.environ.get("XPLAN3D_LOD2_DIR"), reason="set XPLAN3D_LOD2_DIR to real AdV LoD2 GML")
+@pytest.mark.skipif(not os.environ.get("HEATTWIN3D_LOD2_DIR"), reason="set HEATTWIN3D_LOD2_DIR to real AdV LoD2 GML")
 def test_real_lod2_file_parses():
-    f = sorted(Path(os.environ["XPLAN3D_LOD2_DIR"]).rglob("*.gml"))[0]
+    f = sorted(Path(os.environ["HEATTWIN3D_LOD2_DIR"]).rglob("*.gml"))[0]
     blds = list(iter_buildings(f))
     assert blds and all(b.gml_id.startswith("DEBW") for b in blds)
     surfaces = [s for b in blds for s in b.all_surfaces()]

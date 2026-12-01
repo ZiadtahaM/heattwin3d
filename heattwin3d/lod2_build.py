@@ -1,6 +1,6 @@
 """Deliverable D1: German AdV LoD2 CityGML -> OGC 3D Tiles 1.1 with heat-planning metadata.
 
-    python3 -m xplan3d lod2 --gml-dir <dir with *.gml> --out <dir> \
+    python3 -m heattwin3d lod2 --gml-dir <dir with *.gml> --out <dir> \
         [--buildings-gpkg <attrs.gpkg>] [--heat-gpkg <heat_demand_cal.gpkg>] [--geoid-offset 48.0]
 
 Output (``<out>/``):
@@ -540,7 +540,7 @@ def build_lod2(args) -> int:
     view = _default_view(args, tile_infos, to_geo)
     dev = np.abs(np.concatenate(deviations)) if deviations else np.zeros(1)
     summary = {
-        "generator": f"XPlan3D {__version__}",
+        "generator": f"HeatTwin3D {__version__}",
         "dataset": "lod2_citymodel",
         "city": args.city or "",
         "attribution": args.attribution or ATTRIBUTION_BW,
@@ -650,7 +650,7 @@ def _write_tileset(path: Path, tile_infos: list[dict], mode: str, off: float, ex
     rbox = _box_from_points(ac, LocalFrame(rx, ry, 0.0))
     ok &= _box_contains(rbox, ac)
     ts = {
-        "asset": {"version": "1.1", "generator": f"XPlan3D {__version__}", "extras": extras},
+        "asset": {"version": "1.1", "generator": f"HeatTwin3D {__version__}", "extras": extras},
         "geometricError": GE_TILESET,
         "root": {"boundingVolume": {"box": rbox}, "geometricError": GE_ROOT, "refine": "ADD",
                  "children": children},
