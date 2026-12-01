@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>XPlan3D – Planungsrecht & Stadtmodell in 3D / Planning Law & City Model in 3D</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #111827; }
+    html, body { margin: 0; height: 100%; background: #0b0f17; }
     #xplan3d { position: absolute; inset: 0; }
   </style>
 </head>
@@ -16,7 +16,7 @@
     // URL parameters:
     //   ?data=<base url of the build output>  (default '..' = viewer copied into <out>/viewer/)
     //   ?city=<slug>   -> data = 'data/<slug>' (layout used by the Atlas blueprint: /3d/data/<slug>/)
-    //   &lang=de|en   &cesiumBase=<self-hosted Cesium Build/Cesium/ url, trailing slash>
+    //   &lang=de|en (default: browser language)   &tour=0 (no guided tour)   &cesiumBase=<self-hosted Cesium Build/Cesium/ url, trailing slash>
     //   &back=<same-origin path for a "back" link, e.g. /v2?city=ehingen>
     //   &layers=bplan,lod2   (default both; LoD2 from <data>/lod2/; with lod2 the D3 heat-planning layers from
     //                         <data>/heat3d/ are added when present - 'noheat3d' switches them off)
@@ -37,7 +37,10 @@
       lod2BaseUrl: layers.includes('lod2') ? `${data}/lod2` : null,
       // D3 heat-planning layers come with the LoD2 model (silently absent without heat3d/summary.json)
       heat3dBaseUrl: layers.includes('lod2') && !layers.includes('noheat3d') ? `${data}/heat3d` : null,
-      lang: q.get('lang') || 'de',
+      // explicit ?lang= wins; otherwise the browser language (German browsers -> de, everything else -> en)
+      lang: ['de', 'en'].includes(q.get('lang')) ? q.get('lang') : ((navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en'),
+      tour: q.get('tour') !== '0',
+      syncUrl: true,
       ...(q.get('colorBy') ? { colorBy: q.get('colorBy') } : {}),
       ...(/^https:\/\/[\w\-.]+(:\d+)?\/[\w\-./%]*$/.test(terrain) ? { terrainUrl: terrain } : {}),
       // only same-origin absolute paths, never '//host' or 'javascript:'
