@@ -9,16 +9,19 @@ Status: **prototype v0.2.0** · Licence: **Apache-2.0** · Pilot: **Ehingen (Don
 Output: 3D Tiles 1.1 (glTF 2.0 + `EXT_mesh_features` + `EXT_structural_metadata`), 0 errors / 0 warnings in the
 Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES module, no ion token needed
 
+**▶ Live demo:** [waerme-kaelte-atlas.de/3d?city=ehingen&lang=en](https://waerme-kaelte-atlas.de/3d?city=ehingen&lang=en) ·
+**Video (91 s):** [YouTube link] · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+
 | | |
 |---|---|
 | ![Underground view](docs/img/underground.png) | ![Heat transition 2040](docs/img/heat_transition_2040.png) |
 | **Below the city:** Erdwärmesonden placed per cadastral parcel (real position and depth), heat-network trenches, water protection zone volume | **Heat transition 2025–2045:** network build-out by year, buildings coloured by supply path, KPIs next to the city's CO₂ path |
 | ![Probe fields on parcels](docs/img/probe_fields_parcels.png) | ![Heat sources](docs/img/heat_sources_2030.png) |
-| **"Why?" panel:** borehole length, probes that fit on the parcel (VDI 4640 spacing), protection zone, provenance | **Heat sources:** reported industrial waste heat (BfEE) and the feeder into the first network area |
+| **Info card:** borehole length, probes that fit on the parcel (VDI 4640 spacing), protection zone, provenance | **Heat sources:** reported industrial waste heat (BfEE) and the feeder into the first network area |
 | ![LoD2 PV](docs/img/lod2_pv_roofs.png) | ![B-Plan envelopes](docs/img/lod2_bplan_envelopes.png) |
 | **LoD2 city model:** per-roof-face PV screening, sun and shadow | **Planning law in 3D:** B-Plan height envelopes over the LoD2 buildings |
 
-*Screenshots from the automated test runs (offline, so without basemap and terrain).*
+*Screenshots of viewer v2 (English interface) from the automated test runs – offline, so without basemap and terrain; the live demo and the video show the OpenStreetMap basemap.*
 
 ### Deliverables in this repository
 
@@ -167,6 +170,20 @@ in the viewer. This is a what-if illustration. It is **not** a forecast and **no
 `viewer/xplan3d-viewer.js` exports
 `mountXPlan3D(container, {envelopesUrl, buildingsUrl, summaryUrl, lang, cesiumBaseUrl?, imageryUrl?})` and returns
 `{viewer, envelopes, buildings, setLang, setYear, destroy}`.
+
+**Interface (v2).** A top bar with a DE | EN switch, a sidebar with one accordion group per topic (city model,
+heat planning in 3D, development plan, view & terrain), colour modes as chips with the legend directly below,
+an info card with the key figures first and *Provenance & assumptions* folded below, a timeline dock for the
+heat transition 2025–2045 (slider, year ticks, ▶ play), map buttons (home, underground view, fly below the city,
+full screen), a loading screen and a five-step guided tour on the first visit. Below 760 px the sidebar becomes a
+drawer and the card a bottom sheet. Only the interface is dark; the 3D scene and basemap are not filtered.
+
+- **Language:** `lang: 'de' | 'en'`. The bundled `index.html` uses `?lang=` if given, otherwise the browser
+  language (German browsers → `de`, all others → `en`), and writes the current language back into the address
+  (`syncUrl`), so a shared link opens in the same language. `setLang('en')` switches at runtime.
+- **Tour:** `tour: false` (or `?tour=0` on `index.html`) skips the guided tour; it is shown once per browser
+  (`localStorage` key `x3d-tour-v2`) and can be reopened with the **?** button.
+
 
 - CesiumJS **1.147.0** from jsDelivr (pinned). Pass `cesiumBaseUrl` to use a self-hosted copy (offline use or a
   strict CSP). No ion token: OSM tiles via `UrlTemplateImageryProvider`, `EllipsoidTerrainProvider`.
