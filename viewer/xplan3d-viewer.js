@@ -403,6 +403,103 @@ const I18N = {
   },
 };
 
+// UI strings of the v2 interface (merged into I18N) + a few corrected English terms
+const I18N_UI = {
+  de: {
+    grpCity: 'Stadtmodell', grpHeat: 'Wärmeplanung 3D', grpPlanS: 'Bebauungsplan', grpView: 'Ansicht & Gelände',
+    legend: 'Legende', colourMode: 'Einfärbung', layersOn: 'Ebenen an', layersLbl: 'Ebenen', close: 'Schließen',
+    allFigures: 'Alle Kennzahlen', provenance: 'Herkunft & Annahmen', details: 'Details', play: 'Abspielen', pause: 'Anhalten',
+    collapse: 'Einklappen', expand: 'Ausklappen', home: 'Startansicht', fullscreen: 'Vollbild', menu: 'Ebenen & Einstellungen',
+    loading: 'Stadtmodell wird geladen …', tour: 'Kurze Tour', tourNext: 'Weiter', tourBack: 'Zurück', tourDone: 'Los geht’s',
+    tourSkip: 'Überspringen', step: 'Schritt', of: 'von',
+    tour1T: 'Wärmeplanung in 3D – nachvollziehbar', tour1: 'Gebäude, Untergrund und Wärmenetz einer Stadt in 3D, gebaut aus offenen amtlichen Daten. Jede Zahl trägt ihre Quelle, ihre Konfidenz und ihre Annahmen.',
+    tour2T: 'Ebenen & Einfärbung', tour2: 'Die Ebenen sind nach Themen gruppiert. Öffnen Sie eine Gruppe, schalten Sie Ebenen an und wählen Sie die Einfärbung – die Legende steht direkt darunter.',
+    tour3T: 'Alles ist anklickbar', tour3: 'Klicken Sie auf ein Gebäude, eine Trasse, ein Sondenfeld oder eine Wärmequelle. Die Karte zeigt die wichtigsten Kennzahlen und darunter Herkunft und Annahmen.',
+    tour4T: 'Wärmewende 2025–2045', tour4: 'Ziehen Sie den Regler oder drücken Sie ▶: Trassen, Anschlüsse und der CO₂-Pfad ändern sich Jahr für Jahr. Illustratives Szenario, keine Entscheidung der Kommune.',
+    tour5T: 'Unter die Stadt', tour5: 'Hier schalten Sie die Untergrund-Ansicht ein: Erdwärmesonden je Flurstück, Leitungen und Wasserschutzgebiete werden sichtbar.',
+    hintClick: 'Gebäude, Trasse oder Sondenfeld anklicken', scenarioMode: 'Gebäude nach Versorgungspfad färben',
+    surfaceView: 'Oberfläche', underView: 'Untergrund-Ansicht', modelHeat: 'Wärmebedarf', kpiHeat: 'Wärmebedarf kalibriert',
+    kpiSpec: 'spezifisch', kpiHeight: 'Höhe', kpiPv: 'PV-Potenzial (Modell)', kpiLen: 'Trassenlänge', kpiBuild: 'Gebäude angeschlossen',
+    kpiConn: 'angeschlossener Bedarf', kpiDens: 'Wärmeliniendichte', kpiBore: 'benötigte Bohrlänge', kpiProbes: 'Sonden auf dem Flurstück',
+    kpiCov: 'Deckung', kpiArea: 'Fläche', kpiDist: 'Abstand zum Netz', kpiHmin: 'Höhe min', kpiHmax: 'Höhe max',
+    kpiNb: 'Bestandsgebäude', heatPlanning: 'Wärmeplanung', networkLegend: 'Wärmenetz & Quellen', probeLegend: 'Erdwärmesonden',
+    wsgLegend: 'Wasserschutzgebiete', dataNote: 'Hinweis zu den Daten', viewTerrain: 'Gelände', moreInfo: 'Mehr zur Höhenreferenz',
+    builtWith: 'Offene Daten · OGC 3D Tiles 1.1 · CesiumJS', buildings3d: 'LoD2-Gebäude', presetShort: 'CO₂-Pfad',
+    chip_lod2_heat: 'Wärmebedarf', chip_lod2_spec: 'Spez. Wärmebedarf', chip_lod2_age: 'Baualter', chip_lod2_pv: 'PV je Dachfläche',
+    chip_lod2_function: 'Funktion', chip_lod2_scenario: 'Versorgungspfad', chip_height_limit: 'Höhengrenze', chip_height_check: 'Höhenvergleich',
+    chip_heat: 'Wärmebedarf', chip_headroom: 'Volumenreserve', chip_confidence: 'Konfidenz',
+  },
+  en: {
+    grpCity: 'City model', grpHeat: 'Heat planning in 3D', grpPlanS: 'Development plan', grpView: 'View & terrain',
+    legend: 'Legend', colourMode: 'Colour by', layersOn: 'layers on', layersLbl: 'Layers', close: 'Close',
+    allFigures: 'All figures', provenance: 'Provenance & assumptions', details: 'Details', play: 'Play', pause: 'Pause',
+    collapse: 'Collapse', expand: 'Expand', home: 'Home view', fullscreen: 'Full screen', menu: 'Layers & settings',
+    loading: 'Loading city model …', tour: 'Quick tour', tourNext: 'Next', tourBack: 'Back', tourDone: 'Get started',
+    tourSkip: 'Skip', step: 'Step', of: 'of',
+    tour1T: 'Heat planning in 3D – fully traceable', tour1: 'Buildings, subsurface and heat network of a town in 3D, built from open official data. Every figure carries its source, its confidence and its assumptions.',
+    tour2T: 'Layers & colouring', tour2: 'Layers are grouped by topic. Open a group, switch layers on and pick a colour mode – the legend appears right below.',
+    tour3T: 'Everything is clickable', tour3: 'Click a building, a network trench, a borehole field or a heat source. The card shows the key figures, followed by provenance and assumptions.',
+    tour4T: 'Heat transition 2025–2045', tour4: 'Drag the slider or press ▶: trenches, connections and the CO₂ path change year by year. Illustrative scenario, not a municipal decision.',
+    tour5T: 'Below the city', tour5: 'Switch on the underground view here: borehole heat exchangers per parcel, pipes and water protection zones become visible.',
+    hintClick: 'Click a building, trench or borehole field', scenarioMode: 'Colour buildings by supply path',
+    surfaceView: 'Surface', underView: 'Underground view', modelHeat: 'Heat demand', kpiHeat: 'Calibrated heat demand',
+    kpiSpec: 'specific', kpiHeight: 'Height', kpiPv: 'PV potential (model)', kpiLen: 'Trench length', kpiBuild: 'Buildings connected',
+    kpiConn: 'Connected demand', kpiDens: 'Linear heat density', kpiBore: 'Borehole length needed', kpiProbes: 'Probes on the parcel',
+    kpiCov: 'Coverage', kpiArea: 'Area', kpiDist: 'Distance to network', kpiHmin: 'Height min', kpiHmax: 'Height max',
+    kpiNb: 'Existing buildings', heatPlanning: 'Heat planning', networkLegend: 'Heat network & sources', probeLegend: 'Borehole heat exchangers',
+    wsgLegend: 'Water protection zones', dataNote: 'Note on the data', viewTerrain: 'Terrain', moreInfo: 'More on the height reference',
+    builtWith: 'Open data · OGC 3D Tiles 1.1 · CesiumJS', buildings3d: 'LoD2 buildings', presetShort: 'CO₂ path',
+    chip_lod2_heat: 'Heat demand', chip_lod2_spec: 'Specific heat demand', chip_lod2_age: 'Construction age', chip_lod2_pv: 'PV per roof face',
+    chip_lod2_function: 'Function', chip_lod2_scenario: 'Supply path', chip_height_limit: 'Height limit', chip_height_check: 'Height check',
+    chip_heat: 'Heat demand', chip_headroom: 'Volume headroom', chip_confidence: 'Confidence',
+    // corrected / clearer English terms
+    line_density_mwh_m_a: 'Linear heat density', co2: 'Heating CO₂ emissions (whole town)',
+    fit_passt_tiefer: 'only with probes > 100 m (notification under the Federal Mining Act)',
+    path_netz_option: 'Network option (area under review) – connected', path_netz_option_later: 'Network option (area under review) – later',
+    trenchOpt: 'optional (areas under review)', optional: 'optional (area under review)',
+    h3Subsurface: 'Water protection zones (subsurface)', envelopes: 'Regulatory building envelopes (B-Plan)',
+    h3Network: 'Heat network build-out (scenario)', titleLod2: 'City model & planning law in 3D',
+  },
+};
+for (const l of ['de', 'en']) Object.assign(I18N[l], I18N_UI[l]);
+
+// inline icons (static strings, 24-unit viewBox, stroke = currentColor)
+const ICONS = {
+  city: '<path d="M3 21h18M5 21V8l5-3v16M10 21V5l9 4v12M14 11h2M14 15h2"/>',
+  heat: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.3-3.9 2.5-5 .3 2 1.2 3 2.5 3-.7-2.6-.4-5.4 0-8Z"/>',
+  plan: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6ZM9 4v14M15 6v14"/>',
+  view: '<path d="M3 18l6-7 4 4 3-3 5 6H3ZM16 7.5a1.5 1.5 0 1 0 0-.01"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  play: '<path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/>',
+  pause: '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>',
+  home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4v-9Z"/>',
+  under: '<path d="M3 9h18M6 9v7M12 9v11M18 9v5M9 4l3 2 3-2"/>',
+  dive: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+  help: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/><circle cx="12" cy="12" r="9"/>',
+  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  pointer: '<path d="M6 3l12 7-5 1.5L10.5 17 6 3Z"/>',
+};
+function svgIcon(name, size = 16) {
+  const s = document.createElement('span');
+  s.className = 'x3d-ico-i';
+  s.style.display = 'inline-flex';
+  // trusted static markup from ICONS only
+  s.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+  return s;
+}
+// readable text colour on a coloured pill
+function inkFor(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if (!m) return '#0b1220';
+  const n = parseInt(m[1], 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum > 0.55 ? '#0b1220' : '#ffffff';
+}
+
 const UNITS = {
   height_max_m: 'm', height_m: 'm', area_m2: 'm²', buildable_area_m2: 'm²', gfa_allowed_m2: 'm²',
   envelope_volume_m3: 'm³', existing_volume_m3: 'm³', headroom_m3: 'm³', headroom_gfa_m2: 'm²',
@@ -466,48 +563,181 @@ function quantileBreaks(values, n) {
   return [...new Set(out)];
 }
 
-const STYLE_ID = 'xplan3d-style';
+const STYLE_ID = 'xplan3d-style-v2';
+// Dark theme applies to the UI only - the basemap / 3D canvas is never filtered.
 const CSS = `
-.x3d-root{position:relative;width:100%;height:100%;overflow:hidden;font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --x3d-bg:rgba(17,24,39,.92);--x3d-fg:#e5e7eb;--x3d-mute:#9ca3af;--x3d-line:#374151;--x3d-acc:#38bdf8;--x3d-warn:#fbbf24}
+.x3d-root{position:relative;width:100%;height:100%;overflow:hidden;color-scheme:dark;
+  font:13px/1.45 Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  --x-bg:rgba(13,18,28,.84);--x-bg-solid:#0f1520;--x-el:rgba(255,255,255,.045);--x-el2:rgba(255,255,255,.08);
+  --x-line:rgba(255,255,255,.09);--x-fg:#e8ecf3;--x-mute:#97a1b3;--x-dim:#6b7486;
+  --x-acc:#38bdf8;--x-acc-bg:rgba(56,189,248,.14);--x-heat:#fb923c;--x-warn:#fbbf24;--x-bad:#f87171;
+  --x-r:14px;--x-top:56px;--x-side:316px;--x-shadow:0 10px 30px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.04) inset}
+.x3d-root *{box-sizing:border-box}
 .x3d-globe{position:absolute;inset:0}
-/* Dark theme applies to the UI panels only - the basemap canvas is never filtered. */
-.x3d-panel{position:absolute;z-index:2;background:var(--x3d-bg);color:var(--x3d-fg);border:1px solid var(--x3d-line);
-  border-radius:8px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
-.x3d-panel h1{font-size:15px;margin:0 28px 2px 0}.x3d-panel h2{font-size:13px;margin:10px 0 4px;color:var(--x3d-acc)}
-.x3d-panel .x3d-sub{color:var(--x3d-mute);font-size:12px;margin-bottom:6px}
-.x3d-ctl{top:10px;left:10px;width:270px;max-height:calc(100% - 150px);overflow:auto}
-.x3d-sun{left:10px;bottom:28px;width:270px}
-.x3d-sun input[type=range]{width:100%;accent-color:var(--x3d-acc)}
-.x3d-credit{color:var(--x3d-mute);font-size:10px;margin:0 0 4px 22px}.x3d-credit a{color:var(--x3d-mute)}
-.x3d-info{top:52px;right:10px;width:330px;max-height:calc(100% - 80px);overflow:auto}
-.x3d-scn{left:10px;bottom:28px;width:420px;max-width:calc(100% - 20px)}
-.x3d-panel label{display:flex;align-items:center;gap:6px;margin:2px 0;cursor:pointer}
-.x3d-panel select{max-width:100%}
-.x3d-panel select,.x3d-panel button{background:#1f2937;color:var(--x3d-fg);border:1px solid var(--x3d-line);border-radius:4px;padding:2px 6px;font:inherit}
-.x3d-lang{position:absolute;top:8px;right:8px;cursor:pointer}
-.x3d-legend div{display:flex;align-items:center;gap:6px;font-size:12px}
-.x3d-sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(255,255,255,.25)}
-.x3d-tbl{width:100%;border-collapse:collapse;font-size:12px}.x3d-tbl td{padding:2px 0;border-bottom:1px solid var(--x3d-line);vertical-align:top}
-.x3d-tbl td:last-child{text-align:right;padding-left:8px;font-variant-numeric:tabular-nums;word-break:break-word}
-.x3d-badge{display:inline-block;padding:0 6px;border-radius:9px;font-size:11px;font-weight:600;color:#111}
-.x3d-assume{background:var(--x3d-warn);color:#111;font-size:10px;font-weight:700;padding:0 4px;border-radius:3px;margin-left:4px}
-.x3d-note{color:var(--x3d-mute);font-size:11px;margin-top:4px}
-.x3d-synth{background:#7c2d12;color:#fed7aa;font-weight:600;font-size:11px;padding:3px 6px;border-radius:4px;margin:4px 0}
-.x3d-scn input[type=range]{width:100%;accent-color:var(--x3d-acc)}
-.x3d-ticks{display:flex;justify-content:space-between;color:var(--x3d-mute);font-size:11px}
-.x3d-big{font-size:18px;font-weight:600}
-.x3d-err{color:#fca5a5}
-.x3d-binding{background:#7f1d1d;color:#fecaca;font-weight:700;font-size:12px;padding:4px 8px;border-radius:4px;margin:6px 0;border:1px solid #f87171}
-.x3d-pilot{background:#1e3a5f;color:#bfdbfe;font-size:11px;padding:3px 6px;border-radius:4px;margin:4px 0}
-.x3d-ztbl{width:100%;border-collapse:collapse;font-size:11px}.x3d-ztbl th{color:var(--x3d-mute);font-weight:600;text-align:left}
-.x3d-ztbl td,.x3d-ztbl th{padding:2px 4px 2px 0;border-bottom:1px solid var(--x3d-line);vertical-align:top}
-.x3d-gaps{margin:2px 0 0 16px;padding:0;font-size:11px;color:var(--x3d-mute)}
-.x3d-tabs{display:flex;gap:4px;margin:0 28px 6px 0}.x3d-tabs button{cursor:pointer}.x3d-tabs .on{border-color:var(--x3d-acc);color:var(--x3d-acc)}
-.x3d-kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.x3d-kpi div{background:#1f2937;border-radius:6px;padding:4px 6px}
-.x3d-kpi b{display:block;font-size:16px}.x3d-kpi span{color:var(--x3d-mute);font-size:11px}
-.x3d-btn{cursor:pointer;margin:4px 0}
-.x3d-back{color:var(--x3d-acc);font-size:12px;text-decoration:none;display:inline-block;margin-bottom:4px}
+.x3d-glass{background:var(--x-bg);color:var(--x-fg);border:1px solid var(--x-line);border-radius:var(--x-r);
+  box-shadow:var(--x-shadow);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+:where(.x3d-root) button{font:inherit;color:inherit}
+.x3d-root a{color:var(--x-acc)}
+/* hide Cesium chrome we replace */
+.x3d-root .cesium-viewer-toolbar{display:none}
+.x3d-root .cesium-widget-credits{left:auto!important;right:10px!important;bottom:6px!important;font-size:10px;opacity:.8;text-align:right}
+.x3d-root .cesium-credit-logoContainer img{height:16px}
+/* ---------------------------------------------------------------- top bar */
+.x3d-top{position:absolute;z-index:5;top:10px;left:10px;right:10px;height:var(--x-top);display:flex;align-items:center;gap:10px;padding:0 10px 0 12px}
+.x3d-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.x3d-logo{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.02em;color:#0b1220;
+  background:conic-gradient(from 210deg,#38bdf8,#a78bfa,#fb923c,#38bdf8)}
+.x3d-ttl{min-width:0}.x3d-ttl b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x3d-ttl span{display:block;font-size:11.5px;color:var(--x-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x3d-city{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--x-acc-bg);color:var(--x-acc);border:1px solid rgba(56,189,248,.3)}
+.x3d-spacer{flex:1}
+.x3d-back{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;padding:6px 10px;border-radius:9px;border:1px solid var(--x-line);background:var(--x-el)}
+.x3d-root .x3d-back{color:var(--x-fg)}
+.x3d-back:hover{background:var(--x-el2)}
+.x3d-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--x-el);border:1px solid var(--x-line)}
+.x3d-seg button{border:0;background:none;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:var(--x-mute)}
+.x3d-seg button.on{background:var(--x-fg);color:#0b1220}
+.x3d-ibtn{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--x-line);background:var(--x-el);cursor:pointer}
+.x3d-ibtn:hover{background:var(--x-el2)}.x3d-ibtn.on{background:var(--x-acc-bg);border-color:rgba(56,189,248,.45);color:var(--x-acc)}
+.x3d-ibtn svg,.x3d-ico svg{display:block}
+.x3d-menu{display:none}
+/* ---------------------------------------------------------------- sidebar */
+.x3d-side{position:absolute;z-index:4;top:calc(var(--x-top) + 20px);left:10px;bottom:34px;width:var(--x-side);display:flex;flex-direction:column;overflow:hidden}
+.x3d-scroll{overflow:auto;padding:6px;flex:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.x3d-sec{border-radius:11px;margin-bottom:4px}
+.x3d-sec.open{background:var(--x-el)}
+.x3d-sh{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;background:none;cursor:pointer;border-radius:11px;text-align:left}
+.x3d-sh:hover{background:var(--x-el)}
+.x3d-sh .x3d-ico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--x-el2)}
+.x3d-sec.open .x3d-sh .x3d-ico{background:var(--x-acc-bg);color:var(--x-acc)}
+.x3d-sh b{display:block;font-size:13px}.x3d-sh small{display:block;color:var(--x-mute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.x3d-sh .x3d-chev{margin-left:auto;color:var(--x-dim);transition:transform .18s}
+.x3d-sec.open .x3d-chev{transform:rotate(180deg)}
+.x3d-sb{padding:2px 12px 12px}
+.x3d-lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--x-dim);margin:12px 0 6px}
+.x3d-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;cursor:pointer}
+.x3d-row span{display:flex;align-items:center;gap:8px}
+.x3d-dot{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.2)}
+.x3d-tg{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.16);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.x3d-tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.x3d-tg:checked{background:var(--x-acc)}.x3d-tg:checked::after{transform:translateX(14px)}
+.x3d-tg:focus-visible,.x3d-root button:focus-visible,.x3d-root select:focus-visible{outline:2px solid var(--x-acc);outline-offset:2px}
+.x3d-chips{display:flex;flex-wrap:wrap;gap:6px}
+.x3d-chip{border:1px solid var(--x-line);background:var(--x-el);padding:5px 10px;border-radius:999px;cursor:pointer;font-size:12px}
+.x3d-chip:hover{background:var(--x-el2)}.x3d-chip.on{background:var(--x-acc);border-color:var(--x-acc);color:#06121f;font-weight:600}
+.x3d-root select{width:100%;background:var(--x-bg-solid);color:var(--x-fg);border:1px solid var(--x-line);border-radius:9px;padding:6px 8px;font:inherit;font-size:12.5px}
+.x3d-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(56,189,248,.35);background:var(--x-acc-bg);color:var(--x-acc);cursor:pointer;font-weight:600;font-size:12.5px;margin-top:8px}
+.x3d-btn:hover{background:rgba(56,189,248,.22)}
+.x3d-legend{margin-top:10px;padding:10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid var(--x-line)}
+.x3d-legend .x3d-lt{font-size:11.5px;color:var(--x-mute);margin-bottom:6px}
+.x3d-li{display:flex;align-items:center;gap:8px;font-size:12px;padding:1.5px 0}
+.x3d-li i{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.18)}
+.x3d-ramp{height:10px;border-radius:4px;border:1px solid rgba(255,255,255,.15)}
+.x3d-rampl{display:flex;justify-content:space-between;font-size:11px;color:var(--x-mute);margin-top:3px;font-variant-numeric:tabular-nums}
+.x3d-note{color:var(--x-mute);font-size:11.5px;margin-top:6px}
+.x3d-credit{color:var(--x-dim);font-size:10.5px;margin-top:8px}.x3d-credit a{color:var(--x-dim)}
+.x3d-call{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;padding:8px 10px;border-radius:10px;margin:8px 0;border:1px solid}
+.x3d-call.warn{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.3);color:#fde68a}
+.x3d-call.bad{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.35);color:#fecaca;font-weight:600}
+.x3d-call.info{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.28);color:#bae6fd}
+.x3d-assume{display:inline-block;background:var(--x-warn);color:#1a1300;font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:1px 5px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.x3d-err{color:#fca5a5;font-size:11.5px;padding:6px 12px}
+.x3d-slider{width:100%;accent-color:var(--x-acc)}
+.x3d-kv{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.x3d-foot{padding:8px 14px;border-top:1px solid var(--x-line);font-size:10.5px;color:var(--x-dim);display:flex;justify-content:space-between;gap:8px}
+/* ---------------------------------------------------------------- info card */
+.x3d-card{position:absolute;z-index:4;top:calc(var(--x-top) + 20px);right:10px;width:372px;max-height:calc(100% - var(--x-top) - 54px);display:flex;flex-direction:column;overflow:hidden;
+  transition:opacity .18s,transform .18s}
+.x3d-card.hide{opacity:0;transform:translateX(16px);pointer-events:none}
+.x3d-ch{padding:14px 14px 10px;border-bottom:1px solid var(--x-line);position:relative}
+.x3d-kick{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--x-acc);padding-right:34px}
+.x3d-ch h2{margin:3px 34px 2px 0;font-size:17px;line-height:1.25}
+.x3d-ch .x3d-sub{color:var(--x-mute);font-size:12px}
+.x3d-x{position:absolute;top:10px;right:10px}
+.x3d-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.x3d-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.5}
+.x3d-cb{overflow:auto;padding:10px 14px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.x3d-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:6px}
+.x3d-kpi{background:var(--x-el);border:1px solid var(--x-line);border-radius:11px;padding:8px 10px;min-width:0}
+.x3d-kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x3d-kpi>span{display:block;font-size:11px;color:var(--x-mute);line-height:1.3}
+.x3d-root details{border-top:1px solid var(--x-line)}
+.x3d-root details:first-of-type{border-top:0}
+.x3d-root summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-weight:600;font-size:12.5px}
+.x3d-root summary::-webkit-details-marker{display:none}
+.x3d-root summary .x3d-chev{color:var(--x-dim);transition:transform .18s}
+.x3d-root details[open] summary .x3d-chev{transform:rotate(180deg)}
+.x3d-root details>div{padding-bottom:10px}
+.x3d-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.x3d-tbl td{padding:5px 0;border-bottom:1px solid var(--x-line);vertical-align:top;color:var(--x-mute)}
+.x3d-tbl tr:last-child td{border-bottom:0}
+.x3d-tbl td:last-child{text-align:right;padding-left:10px;font-variant-numeric:tabular-nums;word-break:break-word;color:var(--x-fg)}
+.x3d-ztbl{width:100%;border-collapse:collapse;font-size:11.5px}.x3d-ztbl th{color:var(--x-mute);font-weight:600;text-align:left}
+.x3d-ztbl td,.x3d-ztbl th{padding:4px 6px 4px 0;border-bottom:1px solid var(--x-line);vertical-align:top}
+.x3d-gaps{margin:4px 0 0 16px;padding:0;font-size:11.5px;color:var(--x-mute)}.x3d-gaps li{margin:2px 0}
+/* ---------------------------------------------------------------- timeline dock */
+.x3d-dock{position:absolute;z-index:4;bottom:34px;left:calc(var(--x-side) + 22px);right:394px;max-width:760px;margin:0 auto;padding:12px 14px}
+.x3d-root.nocard .x3d-dock{right:10px}
+.x3d-dh{display:flex;align-items:center;gap:10px}
+.x3d-dh .x3d-tabs{display:inline-flex;gap:4px}
+.x3d-tab{border:0;background:none;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:12.5px;color:var(--x-mute)}
+.x3d-tab.on{background:var(--x-el2);color:var(--x-fg)}
+.x3d-dt{font-weight:700;font-size:13px}
+.x3d-year{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-left:auto}
+.x3d-tl{display:flex;align-items:center;gap:12px;margin-top:8px}
+.x3d-play{flex:none;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--x-fg);color:#0b1220}
+.x3d-play:hover{background:#fff}
+.x3d-track{flex:1;position:relative;padding-top:2px}
+.x3d-ticks{display:flex;justify-content:space-between;margin-top:2px}
+.x3d-ticks button{border:0;background:none;cursor:pointer;font-size:11.5px;color:var(--x-mute);padding:2px 4px;border-radius:6px;font-variant-numeric:tabular-nums}
+.x3d-ticks button.on{color:var(--x-fg);font-weight:700;background:var(--x-el2)}
+.x3d-dk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.x3d-df{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11.5px;color:var(--x-mute)}
+.x3d-df select{width:auto;max-width:240px;padding:3px 6px;font-size:11.5px}
+.x3d-dock.min{right:auto;left:calc(var(--x-side) + 22px);width:auto;padding:8px 10px}
+/* ---------------------------------------------------------------- map controls, hint, loader */
+.x3d-mapctl{position:absolute;z-index:4;left:calc(var(--x-side) + 22px);top:calc(var(--x-top) + 20px);display:flex;flex-direction:column;gap:6px;padding:6px}
+.x3d-hint{position:absolute;z-index:3;left:50%;top:calc(var(--x-top) + 22px);transform:translateX(-50%);padding:7px 14px;font-size:12.5px;border-radius:999px;display:flex;align-items:center;gap:8px;
+  transition:opacity .3s;pointer-events:none}
+.x3d-hint.hide{opacity:0}
+.x3d-loader{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#172033,#0b0f17 70%);transition:opacity .4s}
+.x3d-loader.hide{opacity:0;pointer-events:none}
+.x3d-loader div{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--x-mute);font-size:13px}
+.x3d-spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--x-acc);animation:x3dspin 1s linear infinite}
+@keyframes x3dspin{to{transform:rotate(360deg)}}
+/* ---------------------------------------------------------------- tour */
+.x3d-tour{position:absolute;inset:0;z-index:30}
+.x3d-hole{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,12,.62);border:2px solid var(--x-acc);transition:all .25s;pointer-events:none}
+.x3d-tip{position:absolute;width:330px;padding:16px;transition:top .25s,left .25s}
+.x3d-tip h3{margin:2px 0 6px;font-size:15px}.x3d-tip p{margin:0;color:#c9d1de;font-size:12.5px}
+.x3d-tip .x3d-step{font-size:11px;color:var(--x-acc);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.x3d-tb{display:flex;gap:8px;margin-top:14px;align-items:center}
+.x3d-tb .x3d-spacer{flex:1}
+.x3d-tb button{border:1px solid var(--x-line);background:var(--x-el);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:12.5px}
+.x3d-tb button.pri{background:var(--x-acc);border-color:var(--x-acc);color:#06121f;font-weight:700}
+.x3d-tb .x3d-skip{border:0;background:none;color:var(--x-mute);padding:6px 4px}
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:1180px){.x3d-dk{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){
+  .x3d-dock,.x3d-root.nocard .x3d-dock{left:calc(var(--x-side) + 22px);right:10px}
+  .x3d-root:not(.nocard) .x3d-dock{display:none}
+}
+@media (max-width:760px){
+  .x3d-root{--x-top:50px}
+  .x3d-menu{display:inline-grid}
+  .x3d-ttl span,.x3d-city{display:none}
+  .x3d-side{z-index:7;bottom:10px;width:min(340px,calc(100% - 20px));transform:translateX(-110%);transition:transform .22s}
+  .x3d-root.sideopen .x3d-side{transform:none}
+  .x3d-card{left:10px;right:10px;width:auto;top:auto;bottom:10px;max-height:58%}
+  .x3d-dock,.x3d-root.nocard .x3d-dock{left:10px;right:10px;bottom:30px;padding:10px}
+  .x3d-dock.min{right:auto}
+  .x3d-df{display:none}
+  .x3d-dk{gap:6px}.x3d-dk .x3d-kpi b{font-size:15px}
+  .x3d-year{font-size:18px}
+  .x3d-mapctl{left:auto;right:10px}
+  .x3d-back b{display:none}
+  .x3d-tip{left:10px!important;right:10px;width:auto}
+}
 `;
 
 // ------------------------------------------------------------------ main
@@ -526,22 +756,31 @@ export async function mountXPlan3D(container, options = {}) {
     basemapTerrain: true,      // offer the basemap.de preset in the terrain list (off by default)
     lod2MaxSse: 16,
     heat3dBaseUrl: null,       // D3 layers (xplan3d heat3d output); optional
+    tour: true,                // guided tour on the first visit (remembered in localStorage)
+    syncUrl: false,            // write ?lang= into the address on language change even if absent
     ...options,
   };
   let lang = I18N[opts.lang] ? opts.lang : 'de';
   const t = (k) => I18N[lang][k] ?? k;
   const nf = () => new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: 2 });
 
-  const Cesium = await loadCesium(opts.cesiumBaseUrl);
+  // UI shell first, so the page shows a loading screen while CesiumJS and the tilesets load
   if (!document.getElementById(STYLE_ID)) document.head.append(el('style', { id: STYLE_ID }, CSS));
+  container.classList.add('x3d-root', 'nocard');
+  const loader = el('div', { class: 'x3d-loader' }, el('div', {}, el('div', { class: 'x3d-spin' }), el('span', {}, t('loading'))));
+  container.append(loader);
+  let Cesium;
+  try { Cesium = await loadCesium(opts.cesiumBaseUrl); } catch (e) { loader.querySelector('span').textContent = String(e.message || e); throw e; }
 
-  container.classList.add('x3d-root');
   const globeDiv = el('div', { class: 'x3d-globe' });
-  const ctl = el('div', { class: 'x3d-panel x3d-ctl' });
-  const info = el('div', { class: 'x3d-panel x3d-info' });
-  const scn = el('div', { class: 'x3d-panel x3d-scn' });
-  container.append(globeDiv, ctl, info, scn);
-
+  const top = el('header', { class: 'x3d-glass x3d-top' });
+  const side = el('aside', { class: 'x3d-glass x3d-side', 'aria-label': 'Ebenen / Layers' });
+  const card = el('section', { class: 'x3d-glass x3d-card hide', 'aria-live': 'polite' });
+  const dock = el('div', { class: 'x3d-glass x3d-dock', style: 'display:none' });
+  const mapctl = el('div', { class: 'x3d-glass x3d-mapctl' });
+  const hint = el('div', { class: 'x3d-glass x3d-hint' });
+  container.prepend(globeDiv);
+  container.append(top, side, card, dock, mapctl, hint);
   const viewer = new Cesium.Viewer(globeDiv, {
     baseLayer: new Cesium.ImageryLayer(new Cesium.UrlTemplateImageryProvider({
       url: opts.imageryUrl, maximumLevel: 19, credit: new Cesium.Credit(opts.imageryCredit, false),
@@ -549,7 +788,7 @@ export async function mountXPlan3D(container, options = {}) {
     terrainProvider: new Cesium.EllipsoidTerrainProvider(),
     baseLayerPicker: false, geocoder: false, sceneModePicker: false, navigationHelpButton: false,
     animation: false, timeline: false, fullscreenButton: false, infoBox: false, selectionIndicator: false,
-    homeButton: true, requestRenderMode: true, maximumRenderTimeChange: Infinity,
+    homeButton: false, requestRenderMode: true, maximumRenderTimeChange: Infinity,
   });
   viewer.scene.globe.depthTestAgainstTerrain = false;
   // neutral ground where no imagery is available (offline / blocked tile server); invisible under imagery
@@ -562,7 +801,7 @@ export async function mountXPlan3D(container, options = {}) {
   const state = { colorBy: null, yearIdx: 0, selected: null, summary: null, errors: [], lod2Summary: null,
     terrain: 'ellipsoid', terrainError: null, align: null, envShift: null,
     sun: { on: false, date: '06-21', hour: 14 },
-    h3: null, h3Year: 2030, preset: 'zielpfad', under: false, scnTab: 'wende' };
+    h3: null, h3Year: 2030, preset: 'zielpfad', under: false, scnTab: 'wende', open: null, dockOpen: true };
   if (opts.summaryUrl) {
     try {
       const r = await fetch(opts.summaryUrl);
@@ -684,7 +923,7 @@ export async function mountXPlan3D(container, options = {}) {
           e.polygon.classificationType = Cesium.ClassificationType.TERRAIN;  // drape on the ground only, not on buildings
         }
       }
-      zonesDs.show = h3Show.subsurface;
+      zonesDs.show = h3Show.subsurface && !state.under;
       await viewer.dataSources.add(zonesDs);
     } catch (e) { state.errors.push(`drilling_zones.json: ${e.message || e}`); }
   }
@@ -713,7 +952,15 @@ export async function mountXPlan3D(container, options = {}) {
         ['true', c(DRILL_COLORS.pruefen, 0.18)]] } });
     }
   }
-  if (H3) { await loadH3('ellipsoid'); await loadZones(); }
+  // The draped protection zones (ground primitives) are loaded on first use only: created hidden at start-up they
+  // leave scene.pick / drillPick returning nothing for the whole scene (observed with CesiumJS 1.147).
+  if (H3) await loadH3('ellipsoid');
+  let zonesLoading = null;
+  function ensureZones() {
+    if (zonesDs || !H3?.subsurface?.zones) return Promise.resolve();
+    zonesLoading ??= loadZones().then(() => { renderControls(); viewer.scene.requestRender(); });
+    return zonesLoading;
+  }
 
   function buildingStyle() {
     const c = (hex) => `color("${hex}", 1.0)`;
@@ -806,9 +1053,10 @@ export async function mountXPlan3D(container, options = {}) {
     }
     viewer.scene.requestRender();
   }
-  function setColorBy(mode) {
+  function setColorBy(mode, { keepOpen = false } = {}) {
     if (!MODES.includes(mode)) return;
     state.colorBy = mode;
+    if (!keepOpen) state.open = sectionOfMode(mode);   // show the legend of the new mode
     // a mode always shows the layer it colours; LoD2 and the LoD1 pilot blocks are never shown together
     if (LOD2_MODES.includes(mode) && lod2) { lod2.show = true; if (buildings) buildings.show = false; }
     if ((mode === 'height_check' || mode === 'heat') && buildings) { buildings.show = true; if (lod2) lod2.show = false; }
@@ -849,7 +1097,7 @@ export async function mountXPlan3D(container, options = {}) {
       state.selected = { feature: picked, color: Cesium.Color.clone(picked.color),
         kind: (lod2 && picked.tileset === lod2) ? 'lod2' : (h3k ? `h3_${h3k}` : (picked.tileset === envelopes ? 'zone' : 'building')),
         face: (lod2 && picked.tileset === lod2 && lod2.featureIdLabel === 'roof_surface') };
-      picked.color = Cesium.Color.fromCssColorString('#f472b6').withAlpha(0.8);
+      picked.color = Cesium.Color.fromCssColorString('#22d3ee').withAlpha(0.9);
     } else if (zonesDs && picked?.id instanceof Cesium.Entity && zonesDs.entities.contains(picked.id)) {
       const pr = picked.id.properties;
       const props = {};
@@ -861,52 +1109,232 @@ export async function mountXPlan3D(container, options = {}) {
     viewer.scene.requestRender();
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
-  // --- UI rendering
-  function renderControls() {
-    ctl.replaceChildren(...[
-      el('button', { class: 'x3d-lang', title: 'Sprache / language', onclick: () => setLang(lang === 'de' ? 'en' : 'de') }, t('langSwitch')),
-      opts.backUrl ? el('a', { class: 'x3d-back', href: opts.backUrl }, t('back')) : null,
-      el('h1', {}, L2 ? t(state.summary ? 'titleLod2' : 'titleLod2Only') : t('title')),
-      L2 ? el('div', { class: 'x3d-sub' }, `${t('subtitleLod2')} – ${L2.city || ''}`) : null,
-      state.summary ? el('div', { class: 'x3d-sub' }, pilot ? `${t('subtitlePilot')}${L2 ? '' : ` – ${state.summary.city || ''}`}` : t('subtitle')) : null,
-      state.summary?.data_notice ? el('div', { class: 'x3d-synth' }, lang === 'de'
-        ? 'SYNTHETISCHE Testdaten – keine realen Planungsdaten' : 'SYNTHETIC test data – not real planning data') : null,
-      pilot ? el('div', { class: 'x3d-binding' }, t('notBinding')) : null,
-      pilot ? el('div', { class: 'x3d-pilot' }, t('pilotNotice')) : null,
-      el('h2', {}, t('layers')),
-      layerToggle(envelopes, t('envelopes')),
-      layerToggle(buildings, L2 ? t('pilotBuildings') : t('buildings')),
-      layerToggle(lod2, t('lod2')),
-      lod2 ? (() => { const d = el('div', { class: 'x3d-credit' }); d.innerHTML = LGL_CREDIT_HTML; return d; })() : null,
-      ...(H3 ? [el('h2', {}, t('h3Group')),
-        h3Toggle('network', t('h3Network')), h3Toggle('sources', t('h3Sources')), h3Toggle('probes', t('h3Probes')),
-        h3Toggle('subsurface', t('h3Subsurface')),
-        (() => {
-          const cb = el('input', { type: 'checkbox', onchange: (e) => setUnderground(e.target.checked) });
-          cb.checked = state.under;
-          return el('label', {}, cb, t('underground'));
-        })(),
-        el('button', { class: 'x3d-btn', onclick: () => flyUnder() }, `↓ ${t('flyUnder')}`),
+  // ------------------------------------------------------------------ UI (v2: top bar, sidebar, card, dock)
+  const f0 = (v) => nf().format(Math.round(v));
+  const mwhFromKwh = (v) => `${nf().format(Math.round(v / 100) / 10)} MWh/a`;
+  function lbl(text) { return el('div', { class: 'x3d-lbl' }, text); }
+  function A() { return el('span', { class: 'x3d-assume', title: t('scenarioNote') }, t('assumption')); }
+  function pill(color, text) {
+    return el('span', { class: 'x3d-pill', style: `background:${color};color:${inkFor(color)}` }, text);
+  }
+  function confidenceBadge(c) { return pill(CONFIDENCE_COLORS[c] || '#9ca3af', `${t('confidence')}: ${t(`conf_${c}`) || String(c)}`); }
+  function pathBadge(k) { return pill(PATH_COLORS[k] || '#9ca3af', t(`path_${k}`)); }
+  function drillBadge(k) { return pill(DRILL_COLORS[k] || '#9ca3af', t(`drill_${k}`)); }
+  function fitBadge(k) { return pill(FIT_COLORS[k] || '#9ca3af', t(`fit_${k}`)); }
+  function table(rows) {
+    return el('table', { class: 'x3d-tbl' }, ...rows.map(([k, v]) => el('tr', {}, el('td', {}, k), el('td', {}, v))));
+  }
+  function callout(kind, ...content) { return el('div', { class: `x3d-call ${kind}` }, svgIcon('info', 14), el('div', {}, ...content)); }
+  function chev() { const c = svgIcon('chev', 16); c.classList.add('x3d-chev'); return c; }
+  function toggleRow(label, checked, onchange, swatch) {
+    const cb = el('input', { type: 'checkbox', class: 'x3d-tg', 'aria-label': label, onchange: (e) => onchange(e.target.checked) });
+    cb.checked = !!checked;
+    return el('label', { class: 'x3d-row' }, el('span', {}, swatch ? el('i', { class: 'x3d-dot', style: `background:${swatch}` }) : null, label), cb);
+  }
+  function chips(modes) {
+    return el('div', { class: 'x3d-chips' }, ...modes.map((m) => el('button', {
+      class: `x3d-chip${state.colorBy === m ? ' on' : ''}`, 'aria-pressed': String(state.colorBy === m),
+      onclick: () => setColorBy(m), title: t(MODE_LABEL[m]) }, t(`chip_${m}`))));
+  }
+  function legendBox(title, rows, extra) {
+    return el('div', { class: 'x3d-legend' }, title ? el('div', { class: 'x3d-lt' }, title) : null,
+      ...rows.map(([col, text]) => el('div', { class: 'x3d-li' }, el('i', { style: `background:${col}` }), text)), ...(extra || []));
+  }
+  function rampLegend(title, colors, labels, extraRows = []) {
+    return el('div', { class: 'x3d-legend' }, el('div', { class: 'x3d-lt' }, title),
+      el('div', { class: 'x3d-ramp', style: `background:linear-gradient(90deg,${colors.join(',')})` }),
+      el('div', { class: 'x3d-rampl' }, ...labels.map((s) => el('span', {}, s))),
+      ...extraRows.map(([col, text]) => el('div', { class: 'x3d-li', style: 'margin-top:6px' }, el('i', { style: `background:${col}` }), text)));
+  }
+
+  // classed legend: one cell per class, lower bound under each cell
+  function stepLegend(title, colors, brks, fmtv, extraRows = []) {
+    const n = Math.min(brks.length + 1, colors.length);
+    const labels = ['0', ...brks.slice(0, n - 2).map(fmtv), `> ${fmtv(brks[n - 2] ?? 0)}`];
+    return el('div', { class: 'x3d-legend' }, el('div', { class: 'x3d-lt' }, title),
+      el('div', { style: `display:grid;grid-template-columns:repeat(${n},1fr);gap:2px` },
+        ...colors.slice(0, n).map((c) => el('div', { class: 'x3d-ramp', style: `background:${c}` }))),
+      el('div', { style: `display:grid;grid-template-columns:repeat(${n},1fr);gap:2px` },
+        ...labels.map((l) => el('span', { class: 'x3d-rampl', style: 'margin-top:3px' }, l))),
+      ...extraRows.map(([col, text]) => el('div', { class: 'x3d-li', style: 'margin-top:6px' }, el('i', { style: `background:${col}` }), text)));
+  }
+  // ---- legends per colour mode
+  function modeLegend() {
+    const f = nf();
+    const m = state.colorBy;
+    if (m === 'lod2_heat') {
+      const mwh = (v) => f.format(Math.round(v / 100) / 10);
+      return stepLegend(t('legendHeatKwh'), HEAT_COLORS, lod2HeatBreaks, mwh, [[NO_LIMIT_COLOR, t('noHeat')]]);
+    }
+    if (m === 'lod2_spec') {
+      return stepLegend(t('legendSpec'), SPEC_HEAT_COLORS, specBreaks, (v) => f.format(v), [[NO_LIMIT_COLOR, t('noHeat')]]);
+    }
+    if (m === 'lod2_age') {
+      const lab = (a) => a.replace('_', '–').replace('vor', lang === 'de' ? 'vor ' : 'before ').replace('–nach', lang === 'de' ? ' und später' : ' and later');
+      return rampLegend(t('legendAge'), AGE_COLORS, [lab(AGE_CLASSES[0]), '1958–1968', lab(AGE_CLASSES.at(-1))], [[NO_LIMIT_COLOR, t('missing')]]);
+    }
+    if (m === 'lod2_pv') {
+      return legendBox(t('legendPv'), [...Object.entries(PV_COLORS).map(([k, v]) => [v, t(`pv_${k}`)]), [WALL_COLOR, t('walls')]],
+        [el('div', { class: 'x3d-note' }, A(), ' ', t('pvNote'))]);
+    }
+    if (m === 'lod2_function') return legendBox(t('legendFunction'), Object.entries(FUNCTION_COLORS).map(([k, v]) => [v, t(`fg_${k}`)]));
+    if (m === 'lod2_scenario') {
+      return legendBox(`${t('legendScenario')} ${state.h3Year}`,
+        ['netz', 'netz_later', 'netz_option', 'netz_option_later', 'ews', 'ews_pruefen', 'luft_wp', 'kein_bedarf'].map((k) => [PATH_COLORS[k], t(`path_${k}`)]));
+    }
+    if (m === 'height_check') {
+      return legendBox(t('byHeightCheck'), Object.entries(HEIGHT_CHECK_COLORS).map(([k, v]) => [v, t(`hc_${k}`)]), [el('div', { class: 'x3d-note' }, t('hcNote'))]);
+    }
+    if (m === 'heat') {
+      const mwh = (v) => f.format(Math.round(v / 1000));
+      let lo = 0;
+      const rows = heatBreaks.map((b, i) => { const r = [HEAT_COLORS[i], `${mwh(lo)} – ${mwh(b)}`]; lo = b; return r; });
+      rows.push([HEAT_COLORS[Math.min(heatBreaks.length, HEAT_COLORS.length - 1)], `> ${mwh(lo)}`], [NO_LIMIT_COLOR, t('missing')]);
+      return legendBox(t('legendHeat'), rows);
+    }
+    if (m === 'height_limit') {
+      let lo = 0;
+      const rows = HEIGHT_LIMIT_CLASSES.map(([lim, col]) => { const r = [col, Number.isFinite(lim) ? `${f.format(lo)} – ${f.format(lim)}` : `> ${f.format(lo)}`]; lo = lim; return r; });
+      rows.push([NO_LIMIT_COLOR, t('noLimit')]);
+      return legendBox(t('legendHeightLimit'), rows);
+    }
+    if (m === 'confidence') return legendBox(t('legendConfidence'), Object.entries(CONFIDENCE_COLORS).map(([k, v]) => [v, t(`conf_${k}`)]));
+    if (m === 'headroom') {
+      let lo = 0;
+      const rows = [[HEADROOM_COLORS[0], t('noHeadroom')], ...breaks.map((b, i) => { const r = [HEADROOM_COLORS[i + 1], `${f0(lo)} – ${f0(b)}`]; lo = b; return r; })];
+      if (breaks.length) rows.push([HEADROOM_COLORS[Math.min(breaks.length + 1, 4)], `> ${f0(lo)}`]);
+      return legendBox(t('legendHeadroom'), rows);
+    }
+    return null;
+  }
+  function h3LayerLegend() {
+    const rows = [];
+    const parts = [];
+    if (h3.network?.show) {
+      rows.push(...[2030, 2035, 2040].map((y) => [STAGE_COLORS[y], `${t('build_year')} ≤ ${y}`]), [STAGE_COLORS.option, t('stageOption')], [FEEDER_COLOR, t('feeder')]);
+    }
+    if (h3.sources?.show) rows.push(...Object.entries(SOURCE_COLORS).map(([k, v]) => [v, t(`src_${k}`)]));
+    if (rows.length) parts.push(legendBox(t('networkLegend'), rows));
+    if (h3.probes?.show) {
+      parts.push(legendBox(t('legendProbes'), Object.entries(FIT_COLORS).map(([k, v]) => [v, t(`fit_${k}`)]),
+        [el('div', { class: 'x3d-note' }, t('probeRule'))]));
+    }
+    if (h3.subsurface?.show) parts.push(legendBox(t('wsgLegend'), Object.entries(DRILL_COLORS).map(([k, v]) => [v, t(`drill_${k}`)])));
+    return parts;
+  }
+
+  // ---- sidebar
+  const BASE_L2_MODES = LOD2_MODES.filter((m) => m !== 'lod2_scenario');
+  function sectionOfMode(m) {
+    if (m === 'lod2_scenario') return 'heat';
+    if (PLAN_MODES.includes(m)) return 'plan';
+    return 'city';
+  }
+  function sections() {
+    const out = [];
+    if (lod2) out.push('city');
+    if (H3) out.push('heat');
+    if (state.summary && (envelopes || buildings)) out.push('plan');
+    out.push('view');
+    return out;
+  }
+  function sectionMeta(id) {
+    if (id === 'city') {
+      return { icon: 'city', title: t('grpCity'), sub: lod2?.show ? (BASE_L2_MODES.includes(state.colorBy) ? t(MODE_LABEL[state.colorBy]) : t('buildings3d')) : t('none') };
+    }
+    if (id === 'heat') {
+      const n = H3_LAYERS.filter((k) => h3[k]?.show).length;
+      return { icon: 'heat', title: t('grpHeat'), sub: `${n} ${t('layersOn')}${state.under ? ` · ${t('underView')}` : ''}` };
+    }
+    if (id === 'plan') return { icon: 'plan', title: pilot ? t('grpPlan') : t('grpPlanS'), sub: PLAN_MODES.includes(state.colorBy) ? t(MODE_LABEL[state.colorBy]) : t('envelopes') };
+    return { icon: 'view', title: t('grpView'), sub: `${state.terrain === 'ellipsoid' ? t('terrainNone') : t('viewTerrain')}${state.sun.on ? ` · ${t('sun')}` : ''}` };
+  }
+  function sectionBody(id) {
+    if (id === 'city') {
+      return [
+        toggleRow(t('lod2'), lod2.show, (v) => { lod2.show = v; if (v && buildings) buildings.show = false; syncCredit(); renderControls(); viewer.scene.requestRender(); }),
+        lbl(t('colourMode')), chips(BASE_L2_MODES),
+        BASE_L2_MODES.includes(state.colorBy) ? modeLegend() : null,
+        (() => { const d = el('div', { class: 'x3d-credit' }); d.innerHTML = LGL_CREDIT_HTML; return d; })(),
+      ];
+    }
+    if (id === 'heat') {
+      const on = state.colorBy === 'lod2_scenario';
+      return [
+        el('button', { class: 'x3d-btn', style: on ? 'background:var(--x-acc);color:#06121f' : '', 'aria-pressed': String(on),
+          onclick: () => setColorBy(on ? 'lod2_spec' : 'lod2_scenario', { keepOpen: true }) }, svgIcon('city', 15), t('scenarioMode')),
+        on ? modeLegend() : null,
+        lbl(t('layersLbl')),
+        h3Row('network', t('h3Network'), STAGE_COLORS[2030]), h3Row('sources', t('h3Sources'), SOURCE_COLORS.abwaerme),
+        h3Row('probes', t('h3Probes'), FIT_COLORS.passt), h3Row('subsurface', t('h3Subsurface'), DRILL_COLORS.pruefen),
+        toggleRow(t('underground'), state.under, (v) => setUnderground(v)),
+        el('button', { class: 'x3d-btn', onclick: () => flyUnder() }, svgIcon('dive', 15), t('flyUnder')),
         state.under ? el('div', { class: 'x3d-note' }, t('undergroundHint')) : null,
-        el('div', { class: 'x3d-credit' }, t('h3Credit'))] : []),
-      el('h2', {}, t('colorBy')),
-      (() => {
-        const opt = (m) => el('option', { value: m }, t(MODE_LABEL[m]));
-        const base = LOD2_MODES.filter((m) => m !== 'lod2_scenario');
-        const groups = L2 && (PLAN_MODES.length || H3)
-          ? [PLAN_MODES.length ? el('optgroup', { label: t('grpPlan') }, ...PLAN_MODES.map(opt)) : null,
-            el('optgroup', { label: t('grpLod2') }, ...base.map(opt)),
-            H3 ? el('optgroup', { label: t('grpScenario') }, opt('lod2_scenario')) : null].filter(Boolean)
-          : MODES.map(opt);
-        const s = el('select', { onchange: (e) => setColorBy(e.target.value) }, ...groups);
-        s.value = state.colorBy;
-        return s;
-      })(),
-      legend(),
-      L2 ? terrainControl() : null,
-      pilot ? planPicker() : null,
-      ...state.errors.map((m) => el('div', { class: 'x3d-err' }, `${t('loadError')}: ${m}`)),
-    ].filter((c) => c != null));  // replaceChildren would print null as text
+        ...h3LayerLegend(),
+        el('div', { class: 'x3d-credit' }, t('h3Credit')),
+      ];
+    }
+    if (id === 'plan') {
+      return [
+        state.summary?.data_notice ? callout('bad', lang === 'de' ? 'SYNTHETISCHE Testdaten – keine realen Planungsdaten' : 'SYNTHETIC test data – not real planning data') : null,
+        pilot ? callout('bad', t('notBinding')) : null,
+        pilot ? callout('info', t('pilotNotice')) : null,
+        lbl(t('layersLbl')),
+        envelopes ? toggleRow(t('envelopes'), envelopes.show, (v) => { envelopes.show = v; renderControls(); viewer.scene.requestRender(); }) : null,
+        buildings ? toggleRow(L2 ? t('pilotBuildings') : t('buildings'), buildings.show, (v) => {
+          buildings.show = v; if (v && lod2) lod2.show = false; syncCredit(); renderControls(); viewer.scene.requestRender(); }) : null,
+        lbl(t('colourMode')), chips(PLAN_MODES),
+        PLAN_MODES.includes(state.colorBy) ? modeLegend() : null,
+        pilot ? planPicker() : null,
+      ];
+    }
+    return viewBody();
+  }
+  function h3Row(k, label, swatch) {
+    if (!h3[k]) return null;
+    return toggleRow(label, h3[k].show, (v) => {
+      h3[k].show = v; h3Show[k] = v;
+      if (k === 'subsurface' && zonesDs) zonesDs.show = v && !state.under;
+      if (k === 'subsurface' && v) ensureZones();
+      renderControls(); viewer.scene.requestRender();
+    }, swatch);
+  }
+  function viewBody() {
+    const out = [];
+    if (L2) {
+      const optsT = [['ellipsoid', t('terrainNone')]];
+      if (opts.basemapTerrain) optsT.push(['basemapde', t('terrainBasemap')]);
+      if (opts.terrainUrl || state.terrain === 'custom') optsT.push(['custom', t('terrainCustom')]);
+      const s = el('select', { 'aria-label': t('terrain'), onchange: (e) => setTerrain(e.target.value) },
+        ...optsT.map(([v, l]) => el('option', { value: v }, l)));
+      s.value = state.terrain;
+      const f = nf();
+      const a = state.align;
+      const info = state.terrain === 'ellipsoid' ? `${t('offsetApplied')}: ${t('offsetEllipsoid')}`
+        : (a ? `${t('offsetApplied')}: ${f.format(a.offset)} m (${t('offsetTerrain')}: ${f.format(geoidOffset)} ${a.delta >= 0 ? '+' : '−'} ${f.format(Math.abs(a.delta))} m, ${a.n} ${t('samples')}, ±${f.format(a.spread)} m)`
+          : `${t('offsetApplied')}: ${f.format(geoidOffset)} m`);
+      out.push(lbl(t('terrain')), s,
+        state.terrainError ? el('div', { class: 'x3d-err', style: 'padding:6px 0' }, `${t('terrainFail')}: ${state.terrainError}`) : null,
+        el('details', {}, el('summary', {}, t('moreInfo'), chev()), el('div', {},
+          el('div', { class: 'x3d-note' }, info),
+          state.envShift === 'terrain' ? el('div', { class: 'x3d-note' }, t('envShiftTerrain'))
+            : (state.envShift != null ? el('div', { class: 'x3d-note' }, `${t('envShift')} (+${f.format(state.envShift)} m)`) : null),
+          el('div', { class: 'x3d-note' }, t('heightNote')))));
+      // sun & shadows
+      const ds = el('select', { 'aria-label': t('date'), onchange: (e) => { state.sun.date = e.target.value; applySun(); } },
+        ...SUN_DATES.map(([d]) => el('option', { value: d }, lang === 'de' ? `${d.slice(3)}.${d.slice(0, 2)}.` : d)));
+      ds.value = state.sun.date;
+      const fmtH = (x) => `${String(Math.floor(x)).padStart(2, '0')}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`;
+      const hv = el('b', {}, fmtH(state.sun.hour));
+      const sl = el('input', { type: 'range', class: 'x3d-slider', min: '5', max: '21', step: '0.25', 'aria-label': t('time'),
+        oninput: (e) => { state.sun.hour = Number(e.target.value); hv.textContent = fmtH(state.sun.hour); applySun(); } });
+      sl.value = String(state.sun.hour);
+      out.push(lbl(t('sun')), toggleRow(t('shadows'), state.sun.on, (v) => { state.sun.on = v; applySun(); renderControls(); }),
+        el('div', { class: 'x3d-kv', style: 'margin:4px 0' }, el('span', {}, t('date')), el('span', {}, t('time'))),
+        el('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center' }, ds, el('div', { style: 'text-align:right' }, hv)),
+        sl, el('div', { class: 'x3d-note' }, t('sunNote')));
+    }
+    return out;
   }
   function planPicker() {
     const plans = (state.summary?.plans ?? []).filter((p) => Number.isFinite(p.centroid_lon));
@@ -919,140 +1347,54 @@ export async function mountXPlan3D(container, options = {}) {
       viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(p.centroid_lon, p.centroid_lat, h), r),
         { offset: new Cesium.HeadingPitchRange(0.3, -0.6, r * 2.8), duration: 1.2 });
     } }, el('option', { value: '' }, `${t('zoomTo')} …`), ...plans.map((p, i) => el('option', { value: String(i) }, p.plan_name)));
-    return el('div', {}, el('h2', {}, t('zoomTo')), s);
+    return el('div', {}, lbl(t('zoomTo')), s);
   }
-  function terrainControl() {
-    const optsT = [['ellipsoid', t('terrainNone')]];
-    if (opts.basemapTerrain) optsT.push(['basemapde', t('terrainBasemap')]);
-    if (opts.terrainUrl || state.terrain === 'custom') optsT.push(['custom', t('terrainCustom')]);
-    const s = el('select', { 'aria-label': t('terrain'), onchange: (e) => setTerrain(e.target.value) },
-      ...optsT.map(([v, l]) => el('option', { value: v }, l)));
-    s.value = state.terrain;
-    const f = nf();
-    const a = state.align;
-    const info = state.terrain === 'ellipsoid'
-      ? `${t('offsetApplied')}: ${t('offsetEllipsoid')}`
-      : (a ? `${t('offsetApplied')}: ${f.format(a.offset)} m (${t('offsetTerrain')}: ${f.format(geoidOffset)} ${a.delta >= 0 ? '+' : '−'} ${f.format(Math.abs(a.delta))} m, ${a.n} ${t('samples')}, ±${f.format(a.spread)} m)`
-        : `${t('offsetApplied')}: ${f.format(geoidOffset)} m`);
-    return el('div', {}, el('h2', {}, t('terrain')), s,
-      el('div', { class: 'x3d-note' }, info),
-      state.envShift === 'terrain' ? el('div', { class: 'x3d-note' }, t('envShiftTerrain'))
-        : (state.envShift != null ? el('div', { class: 'x3d-note' }, `${t('envShift')} (+${f.format(state.envShift)} m)`) : null),
-      state.terrainError ? el('div', { class: 'x3d-err' }, `${t('terrainFail')}: ${state.terrainError}`) : null,
-      el('div', { class: 'x3d-note' }, t('heightNote')));
+  function renderControls() {
+    const ids = sections();
+    if (!ids.includes(state.open)) state.open = ids[0];
+    const secs = ids.map((id) => {
+      const m = sectionMeta(id);
+      const open = state.open === id;
+      return el('div', { class: `x3d-sec${open ? ' open' : ''}`, 'data-sec': id },
+        el('button', { class: 'x3d-sh', 'aria-expanded': String(open), onclick: () => { state.open = open ? null : id; renderControls(); } },
+          el('span', { class: 'x3d-ico' }, svgIcon(m.icon, 17)), el('span', {}, el('b', {}, m.title), el('small', {}, m.sub)), chev()),
+        open ? el('div', { class: 'x3d-sb' }, ...sectionBody(id).filter((c) => c != null)) : null);
+    });
+    const scroll = el('div', { class: 'x3d-scroll' }, ...secs,
+      ...state.errors.map((msg) => el('div', { class: 'x3d-err' }, `${t('loadError')}: ${msg}`)));
+    side.replaceChildren(scroll, el('div', { class: 'x3d-foot' }, el('span', {}, t('builtWith')), el('span', {}, `XPlan3D`)));
+    renderTop();
   }
-  function h3Toggle(k, label) {
-    if (!h3[k]) return null;
-    const cb = el('input', { type: 'checkbox', onchange: (e) => {
-      h3[k].show = e.target.checked; h3Show[k] = e.target.checked;
-      if (k === 'subsurface' && zonesDs) zonesDs.show = e.target.checked && !state.under;
-      viewer.scene.requestRender();
-    } });
-    cb.checked = h3[k].show;
-    return el('label', {}, cb, label);
+  function renderSun() { renderControls(); }
+
+  // ---- top bar
+  // the back link carries the current language (same-origin path only, checked by the embedding page)
+  function backHref() {
+    try {
+      const u = new URL(opts.backUrl, window.location.origin);
+      if (u.origin !== window.location.origin) return opts.backUrl;
+      u.searchParams.set('lang', lang);
+      return u.pathname + u.search + u.hash;
+    } catch { return opts.backUrl; }
   }
-  function layerToggle(ts, label) {
-    if (!ts) return null;
-    const cb = el('input', { type: 'checkbox', onchange: (e) => { ts.show = e.target.checked; syncCredit(); viewer.scene.requestRender(); } });
-    cb.checked = ts.show;
-    return el('label', {}, cb, label);
-  }
-  function legend() {
-    const box = el('div', { class: 'x3d-legend' });
-    const f = nf();
-    const row = (col, label) => el('div', {}, el('span', { class: 'x3d-sw', style: `background:${col}` }), label);
-    if (LOD2_MODES.includes(state.colorBy)) {
-      const note = (k) => box.append(el('div', { class: 'x3d-note' }, t(k)));
-      if (state.colorBy === 'lod2_heat') {
-        note('legendHeatKwh');
-        let lo = 0;
-        const mwh = (v) => f.format(Math.round(v / 100) / 10);
-        lod2HeatBreaks.forEach((b, i) => { box.append(row(HEAT_COLORS[i], `${mwh(lo)} – ${mwh(b)}`)); lo = b; });
-        box.append(row(HEAT_COLORS[Math.min(lod2HeatBreaks.length, HEAT_COLORS.length - 1)], `> ${mwh(lo)}`));
-        box.append(row(NO_LIMIT_COLOR, t('noHeat')));
-      } else if (state.colorBy === 'lod2_age') {
-        note('legendAge');
-        AGE_CLASSES.forEach((a, i) => box.append(row(AGE_COLORS[i], a.replace('_', '–').replace('vor', lang === 'de' ? 'vor ' : 'before ').replace('–nach', lang === 'de' ? ' und später' : ' and later'))));
-        box.append(row(NO_LIMIT_COLOR, t('missing')));
-      } else if (state.colorBy === 'lod2_pv') {
-        note('legendPv');
-        for (const [k, v] of Object.entries(PV_COLORS)) box.append(row(v, t(`pv_${k}`)));
-        box.append(row(WALL_COLOR, t('walls')));
-        box.append(el('div', { class: 'x3d-note' }, el('span', { class: 'x3d-assume' }, t('assumption')), ' ', t('pvNote')));
-      } else if (state.colorBy === 'lod2_scenario') {
-        box.append(el('div', { class: 'x3d-note' }, `${t('legendScenario')} ${state.h3Year}`));
-        for (const k of ['netz', 'netz_later', 'netz_option', 'netz_option_later', 'ews', 'ews_pruefen', 'luft_wp', 'kein_bedarf']) {
-          box.append(row(PATH_COLORS[k], t(`path_${k}`)));
-        }
-        if (h3.network?.show) {
-          box.append(el('div', { class: 'x3d-note' }, t('legendNetwork')));
-          for (const y of [2030, 2035, 2040]) box.append(row(STAGE_COLORS[y], `≤ ${y}`));
-          box.append(row(STAGE_COLORS.option, t('stageOption')));
-        }
-        if (h3.network?.show) box.append(row(FEEDER_COLOR, t('feeder')));
-        if (h3.sources?.show) for (const [k, v] of Object.entries(SOURCE_COLORS)) box.append(row(v, t(`src_${k}`)));
-        if (h3.probes?.show) {
-          box.append(el('div', { class: 'x3d-note' }, t('legendProbes')));
-          for (const [k, v] of Object.entries(FIT_COLORS)) box.append(row(v, t(`fit_${k}`)));
-        }
-        box.append(el('div', { class: 'x3d-note' }, el('span', { class: 'x3d-assume' }, t('assumption')), ' ', t('wendeNote')));
-      } else if (state.colorBy === 'lod2_function') {
-        note('legendFunction');
-        for (const [k, v] of Object.entries(FUNCTION_COLORS)) box.append(row(v, t(`fg_${k}`)));
-      } else {
-        note('legendSpec');
-        let lo = 0;
-        specBreaks.forEach((b, i) => { box.append(row(SPEC_HEAT_COLORS[i], `${f.format(lo)} – ${f.format(b)}`)); lo = b; });
-        box.append(row(SPEC_HEAT_COLORS[Math.min(specBreaks.length, SPEC_HEAT_COLORS.length - 1)], `> ${f.format(lo)}`));
-        box.append(row(NO_LIMIT_COLOR, t('noHeat')));
-      }
-      return box;
-    }
-    if (pilot) {
-      if (state.colorBy === 'height_check') {
-        box.append(el('div', { class: 'x3d-note' }, t('byHeightCheck')));
-        for (const [k, v] of Object.entries(HEIGHT_CHECK_COLORS)) box.append(row(v, t(`hc_${k}`)));
-        box.append(el('div', { class: 'x3d-note' }, t('hcNote')));
-      } else if (state.colorBy === 'heat') {
-        box.append(el('div', { class: 'x3d-note' }, t('legendHeat')));
-        let lo = 0;
-        const mwh = (v) => f.format(Math.round(v / 1000));
-        heatBreaks.forEach((b, i) => { box.append(row(HEAT_COLORS[i], `${mwh(lo)} – ${mwh(b)}`)); lo = b; });
-        box.append(row(HEAT_COLORS[Math.min(heatBreaks.length, HEAT_COLORS.length - 1)], `> ${mwh(lo)}`));
-        box.append(row(NO_LIMIT_COLOR, t('missing')));
-      } else {
-        box.append(el('div', { class: 'x3d-note' }, t('legendHeightLimit')));
-        let lo = 0;
-        for (const [lim, col] of HEIGHT_LIMIT_CLASSES) {
-          box.append(row(col, Number.isFinite(lim) ? `${f.format(lo)} – ${f.format(lim)}` : `> ${f.format(lo)}`));
-          lo = lim;
-        }
-        box.append(row(NO_LIMIT_COLOR, t('noLimit')));
-      }
-      return box;
-    }
-    if (state.colorBy === 'confidence') {
-      box.append(el('div', { class: 'x3d-note' }, t('legendConfidence')));
-      for (const [k, v] of Object.entries(CONFIDENCE_COLORS)) {
-        box.append(el('div', {}, el('span', { class: 'x3d-sw', style: `background:${v}` }), t(`conf_${k}`)));
-      }
-    } else {
-      box.append(el('div', { class: 'x3d-note' }, t('legendHeadroom')));
-      box.append(el('div', {}, el('span', { class: 'x3d-sw', style: `background:${HEADROOM_COLORS[0]}` }), t('noHeadroom')));
-      let lo = 0;
-      breaks.forEach((b, i) => {
-        box.append(el('div', {}, el('span', { class: 'x3d-sw', style: `background:${HEADROOM_COLORS[i + 1]}` }),
-          `${f.format(Math.round(lo))} – ${f.format(Math.round(b))}`));
-        lo = b;
-      });
-      if (breaks.length) {
-        box.append(el('div', {}, el('span', { class: 'x3d-sw', style: `background:${HEADROOM_COLORS[Math.min(breaks.length + 1, 4)]}` }),
-          `> ${f.format(Math.round(lo))}`));
-      }
-    }
-    return box;
+  function renderTop() {
+    const city = L2?.city || H3?.city || state.summary?.city || '';
+    const seg = el('div', { class: 'x3d-seg', role: 'group', 'aria-label': 'Sprache / Language' },
+      ...['de', 'en'].map((l) => el('button', { class: lang === l ? 'on' : '', 'aria-pressed': String(lang === l), lang: l, onclick: () => setLang(l) }, l.toUpperCase())));
+    top.replaceChildren(...[
+      el('button', { class: 'x3d-ibtn x3d-menu', 'aria-label': t('menu'), title: t('menu'), onclick: () => container.classList.toggle('sideopen') }, svgIcon('menu', 18)),
+      opts.backUrl ? el('a', { class: 'x3d-back', href: backHref() }, svgIcon('back', 15), el('b', {}, t('back').replace(/^←\s*/, ''))) : null,
+      el('div', { class: 'x3d-brand' }, el('div', { class: 'x3d-logo' }, '3D'),
+        el('div', { class: 'x3d-ttl' }, el('b', {}, L2 ? t(state.summary ? 'titleLod2' : 'titleLod2Only') : t('title')),
+          el('span', {}, L2 ? t('subtitleLod2') : (pilot ? t('subtitlePilot') : t('subtitle'))))),
+      city ? el('span', { class: 'x3d-city' }, city) : null,
+      el('div', { class: 'x3d-spacer' }),
+      seg,
+      el('button', { class: 'x3d-ibtn', 'aria-label': t('tour'), title: t('tour'), onclick: () => startTour(0) }, svgIcon('help', 18)),
+    ].filter((c) => c != null));
   }
 
+  // ---- info card
   function featureProps(feature) {
     const out = {};
     for (const id of feature.getPropertyIds()) out[id] = feature.getProperty(id);
@@ -1063,19 +1405,52 @@ export async function mountXPlan3D(container, options = {}) {
     if (typeof v === 'number') return `${nf().format(v)}${UNITS[key] ? ` ${UNITS[key]}` : ''}`;
     return String(v);
   }
-  function confidenceBadge(c) {
-    return el('span', { class: 'x3d-badge', style: `background:${CONFIDENCE_COLORS[c] || '#9ca3af'}` }, t(`conf_${c}`) || String(c));
+  function lfmt(key, v) {
+    if (v === undefined || v === null || v === '' || (LOD2_NODATA.has(key) && v < 0)) return t('none');
+    if (typeof v === 'number') return `${nf().format(v)}${UNITS[key] ? ` ${UNITS[key]}` : ''}`;
+    return String(v);
   }
-  function table(rows) {
-    return el('table', { class: 'x3d-tbl' }, ...rows.map(([k, v]) => el('tr', {}, el('td', {}, k), el('td', {}, v))));
+  function gapList(text) {
+    if (!text) return el('div', { class: 'x3d-note' }, t('noGap'));
+    const sep = String(text).includes(' | ') ? ' | ' : '; ';  // pilot data uses ' | ' (items may contain ';')
+    return el('ul', { class: 'x3d-gaps' }, ...String(text).split(sep).map((g) => el('li', {}, g)));
   }
+  function parseJson(s) { try { return JSON.parse(s || '[]'); } catch { return []; } }
+  function compass(az) {
+    if (!(az >= 0)) return t('flat');
+    const dirs = lang === 'de' ? ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return `${nf().format(Math.round(az))}° (${dirs[Math.round(az / 45) % 8]})`;
+  }
+  function provenance(rows, gap, extraNote) {
+    return { title: t('provenance'), open: false, body: [table(rows.filter(Boolean)), el('div', { class: 'x3d-note' }, t('data_gap')), gapList(gap),
+      extraNote ? el('div', { class: 'x3d-note' }, extraNote) : null] };
+  }
+  function showCard({ kicker, title, sub, pills = [], kpis = [], sections: secs = [], top: topNodes = [] }) {
+    const body = el('div', { class: 'x3d-cb' }, ...topNodes.filter(Boolean),
+      kpis.length ? el('div', { class: 'x3d-kpis' }, ...kpis.filter(Boolean).map(([v, l, assume]) => el('div', { class: 'x3d-kpi' },
+        el('b', { title: String(v) }, v), el('span', {}, l, assume ? A() : null)))) : null,
+      ...secs.filter(Boolean).map((s) => {
+        const d = el('details', {}, el('summary', {}, s.title, chev()), el('div', {}, ...[].concat(s.body).filter((c) => c != null)));
+        d.open = !!s.open;
+        return d;
+      }));
+    card.replaceChildren(
+      el('div', { class: 'x3d-ch' },
+        el('button', { class: 'x3d-ibtn x3d-x', 'aria-label': t('close'), title: t('close'), onclick: () => { clearSelection(); renderInfo(); renderScenario(); viewer.scene.requestRender(); } }, svgIcon('close', 16)),
+        el('div', { class: 'x3d-kick' }, kicker || ''), el('h2', {}, title || t('none')),
+        sub ? el('div', { class: 'x3d-sub' }, sub) : null,
+        pills.filter(Boolean).length ? el('div', { class: 'x3d-pills' }, ...pills.filter(Boolean)) : null),
+      body);
+    card.classList.remove('hide');
+    container.classList.remove('nocard');
+  }
+  function hideCard() { card.classList.add('hide'); container.classList.add('nocard'); }
 
   function renderInfo() {
     const sel = state.selected;
-    if (!sel) {
-      info.replaceChildren(el('h1', {}, t('why')), el('div', { class: 'x3d-sub' }, t('clickHint')));
-      return;
-    }
+    if (!sel) { hideCard(); return; }
+    hint.classList.add('hide');
+    container.classList.remove('sideopen');
     if (sel.kind === 'h3_wsg') { renderH3Info('subsurface', sel.props); return; }
     const p = featureProps(sel.feature);
     if (sel.kind === 'lod2') { renderLod2Info(sel, p); return; }
@@ -1085,19 +1460,14 @@ export async function mountXPlan3D(container, options = {}) {
     // summary.json is the tabular twin of the tile metadata; prefer tile values, fall back to summary
     const rec = isZone ? { ...(zoneById[p.zone_id] || {}), ...p } : p;
     const keys = isZone ? ZONE_FIGURES : BUILDING_FIGURES;
-    info.replaceChildren(
-      el('h1', {}, t('why')),
-      el('div', { class: 'x3d-sub' }, `${isZone ? t('zone') : t('building')}: ${isZone ? rec.zone_id : rec.building_id}`),
-      el('h2', {}, t('audit')),
-      table([
-        [t('confidence'), confidenceBadge(rec.confidence)],
-        [t('source'), fmt('source', rec.source)],
-        ...(isZone ? [[t('legal_ref'), fmt('legal_ref', rec.legal_ref)]] : []),
-        [t('data_gap'), rec.data_gap ? rec.data_gap : t('noGap')],
-      ]),
-      el('h2', {}, t('figures')),
-      table(keys.map((k) => [t(k), fmt(k, rec[k])])),
-    );
+    showCard({
+      kicker: isZone ? t('zone') : t('building'), title: isZone ? (rec.gebiet_art || rec.zone_id) : rec.building_id,
+      sub: isZone ? rec.zone_id : null, pills: [confidenceBadge(rec.confidence)],
+      kpis: isZone ? [[fmt('headroom_m3', rec.headroom_m3), t('headroom_m3')], [fmt('height_max_m', rec.height_max_m), t('height_max_m')]]
+        : [[fmt('height_m', rec.height_m), t('height_m')], [fmt('footprint_area_m2', rec.footprint_area_m2), t('footprint_area_m2')]],
+      sections: [{ title: t('allFigures'), open: true, body: table(keys.map((k) => [t(k), fmt(k, rec[k])])) },
+        provenance([[t('source'), fmt('source', rec.source)], isZone ? [t('legal_ref'), fmt('legal_ref', rec.legal_ref)] : null], rec.data_gap)],
+    });
   }
 
   // Building row for a picked roof face: the GLB holds both property tables; Cesium exposes only the table of
@@ -1111,162 +1481,145 @@ export async function mountXPlan3D(container, options = {}) {
       return out;
     } catch { return null; }
   }
-  function lfmt(key, v) {
-    if (v === undefined || v === null || v === '' || (LOD2_NODATA.has(key) && v < 0)) return t('none');
-    if (typeof v === 'number') return `${nf().format(v)}${UNITS[key] ? ` ${UNITS[key]}` : ''}`;
-    return String(v);
-  }
-  function compass(az) {
-    if (!(az >= 0)) return t('flat');
-    const dirs = lang === 'de' ? ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-    return `${nf().format(Math.round(az))}° (${dirs[Math.round(az / 45) % 8]})`;
-  }
   function renderLod2Info(sel, p) {
     const face = sel.face ? p : null;
     const b = face ? (lod2BuildingProps(sel.feature, p.building_index) || { building_id: p.building_id }) : p;
     const f = nf();
-    const parts = [el('h1', {}, t('why')),
-      el('div', { class: 'x3d-sub' }, `${t('lod2Building')}: ${b.building_id || ''}`),
-      el('div', { class: 'x3d-big' }, String(b.function_label || b.function_code || ''))];
+    const pk = b.heat_path === undefined ? null : ((b.heat_path === 'netz' || b.heat_path === 'netz_option')
+      ? (b.connect_year > 0 && b.connect_year <= state.h3Year ? b.heat_path : `${b.heat_path}_later`) : b.heat_path);
+    const area = (H3?.network?.areas_detail ?? []).find((a) => a.area_id === b.heat_area_id);
+    const secs = [];
     if (face && face.surface_type === 'roof') {
-      const badge = el('span', { class: 'x3d-badge', style: `background:${PV_COLORS[face.pv_class] || '#9ca3af'}` }, t(`pv_${face.pv_class}`));
-      parts.push(el('h2', {}, t('roofFace')), table([
+      secs.push({ title: t('roofFace'), open: true, body: [table([
         [t('tilt_deg'), lfmt('tilt_deg', face.tilt_deg)],
         [t('azimuth_deg'), compass(face.azimuth_deg)],
         [t('area_m2_face'), lfmt('area_m2_face', face.area_m2)],
-        [el('span', {}, t('pv_class'), el('span', { class: 'x3d-assume' }, t('assumption'))), badge],
-        [el('span', {}, t('pv_kwh_a'), el('span', { class: 'x3d-assume' }, t('assumption'))), lfmt('pv_kwh_a', face.pv_kwh_a)],
-      ]), el('div', { class: 'x3d-note' }, t('pvNote')));
-    } else if (!face) {
-      parts.push(el('div', { class: 'x3d-note' }, t('faceHint')));
+        [el('span', {}, t('pv_class'), A()), pill(PV_COLORS[face.pv_class] || '#9ca3af', t(`pv_${face.pv_class}`))],
+        [el('span', {}, t('pv_kwh_a'), A()), lfmt('pv_kwh_a', face.pv_kwh_a)],
+      ]), el('div', { class: 'x3d-note' }, t('pvNote'))] });
     }
-    parts.push(el('h2', {}, t('figures')), table([
-      ...LOD2_FIGURES.map((k) => [t(k), lfmt(k, b[k])]),
-      [el('span', {}, t('pv_suitable_roof_m2'), el('span', { class: 'x3d-assume' }, t('assumption'))), lfmt('pv_suitable_roof_m2', b.pv_suitable_roof_m2)],
-      [el('span', {}, t('pv_potential_kwh_a'), el('span', { class: 'x3d-assume' }, t('assumption'))), lfmt('pv_potential_kwh_a', b.pv_potential_kwh_a)],
-    ]));
-    if (b.heat_path !== undefined) {
-      const pk = b.heat_path === 'netz' || b.heat_path === 'netz_option'
-        ? (b.connect_year > 0 && b.connect_year <= state.h3Year ? b.heat_path : `${b.heat_path}_later`) : b.heat_path;
-      const area = (H3?.network?.areas_detail ?? []).find((a) => a.area_id === b.heat_area_id);
-      parts.push(el('h2', {}, t('h3Info')), table([
-        [el('span', {}, t('heat_path'), el('span', { class: 'x3d-assume' }, t('assumption'))), pathBadge(pk)],
-        ...(b.connect_year > 0 ? [[t('connect_year'), String(b.connect_year)]] : []),
+    if (pk) {
+      secs.push({ title: t('heatPlanning'), open: true, body: [table([
+        [el('span', {}, t('heat_path'), A()), pathBadge(pk)],
+        b.connect_year > 0 ? [t('connect_year'), String(b.connect_year)] : null,
         [t('drill_class'), drillBadge(b.drill_class)],
-        ...(b.probe_fit && b.probe_fit !== 'nicht_relevant' ? [[t('probe_fit'),
-          el('span', { class: 'x3d-badge', style: `background:${FIT_COLORS[b.probe_fit] || '#9ca3af'}` }, t(`fit_${b.probe_fit}`))]] : []),
-        ...(b.probes_needed > 0 ? [[t('probes_placed'), String(b.probes_needed)]] : []),
-        ...(area ? [[t('heat_area_id'), `${area.area_id} – ${area.name}`], [t('areaVerdict'), area.status || area.verdict || '']] : []),
-      ]));
+        b.probe_fit && b.probe_fit !== 'nicht_relevant' ? [t('probe_fit'), fitBadge(b.probe_fit)] : null,
+        b.probes_needed > 0 ? [t('probes_placed'), String(b.probes_needed)] : null,
+        area ? [t('heat_area_id'), `${area.area_id} – ${area.name}`] : null,
+        area ? [t('areaVerdict'), area.status || area.verdict || ''] : null,
+      ].filter(Boolean))] });
     }
-    parts.push(el('h2', {}, t('audit')), table([
-      [t('confidence'), b.confidence ? confidenceBadge(b.confidence) : t('none')],
+    secs.push({ title: t('allFigures'), open: !pk && !face, body: [table([
+      ...LOD2_FIGURES.map((k) => [t(k), lfmt(k, b[k])]),
+      [el('span', {}, t('pv_suitable_roof_m2'), A()), lfmt('pv_suitable_roof_m2', b.pv_suitable_roof_m2)],
+      [el('span', {}, t('pv_potential_kwh_a'), A()), lfmt('pv_potential_kwh_a', b.pv_potential_kwh_a)],
+    ]), !face ? el('div', { class: 'x3d-note' }, t('faceHint')) : null] });
+    secs.push(provenance([
       [t('alkis_match'), b.alkis_match === undefined ? t('none') : (b.alkis_match ? t('yes') : t('no'))],
       [t('match_iou'), b.match_iou >= 0 ? f.format(b.match_iou) : t('none')],
-      [t('gebid'), lfmt('gebid', b.gebid)],
-      [t('function_code'), lfmt('function_code', b.function_code)],
-      [t('source'), lfmt('source', b.source)],
-    ]), el('div', { class: 'x3d-note' }, t('data_gap')), gapList(b.data_gap),
-    el('div', { class: 'x3d-note' }, `${t('heightNote')} ${t('lod2Credit')}`));
-    info.replaceChildren(...parts);
+      [t('gebid'), lfmt('gebid', b.gebid)], [t('building_id'), lfmt('building_id', b.building_id)],
+      [t('function_code'), lfmt('function_code', b.function_code)], [t('source'), lfmt('source', b.source)],
+    ], b.data_gap, `${t('heightNote')} ${t('lod2Credit')}`));
+    const heat = b.heat_demand_cal_kwh_a;
+    showCard({
+      kicker: face && face.surface_type === 'roof' ? `${t('roofFace')} · ${t('lod2Building')}` : t('lod2Building'),
+      title: b.address || String(b.function_label || b.function_code || b.building_id || ''),
+      sub: [b.address ? b.function_label : null, b.baualter ? `${t('baualter')} ${String(b.baualter).replace('_', '–')}` : null].filter(Boolean).join(' · '),
+      pills: [pk ? pathBadge(pk) : null, b.confidence ? confidenceBadge(b.confidence) : null],
+      kpis: [
+        [heat >= 0 ? mwhFromKwh(heat) : t('none'), t('kpiHeat')],
+        [b.specific_heat_kwh_m2a >= 0 ? `${f0(b.specific_heat_kwh_m2a)} kWh/(m²·a)` : t('none'), t('specDemand')],
+        [lfmt('measured_height_m', b.measured_height_m), t('kpiHeight')],
+        [b.pv_potential_kwh_a > 0 ? mwhFromKwh(b.pv_potential_kwh_a) : t('none'), t('kpiPv'), true],
+      ],
+      sections: secs,
+    });
   }
 
-  function pathBadge(k) {
-    return el('span', { class: 'x3d-badge', style: `background:${PATH_COLORS[k] || '#9ca3af'}` }, t(`path_${k}`));
-  }
-  function drillBadge(k) {
-    return el('span', { class: 'x3d-badge', style: `background:${DRILL_COLORS[k] || '#9ca3af'}` }, t(`drill_${k}`));
-  }
   function renderH3Info(kind, p) {
     const f = nf();
-    const A = el('span', { class: 'x3d-assume' }, t('assumption'));
-    const audit = () => [el('h2', {}, t('audit')), table([
-      [t('confidence'), p.confidence ? confidenceBadge(p.confidence) : t('none')],
-      [t('source'), fmt('source', p.source)]]), el('div', { class: 'x3d-note' }, t('data_gap')), gapList(p.data_gap)];
-    let parts;
+    const audit = () => provenance([[t('confidence'), p.confidence ? confidenceBadge(p.confidence) : t('none')], [t('source'), fmt('source', p.source)]], p.data_gap);
     if (kind === 'network') {
       const area = (H3?.network?.areas_detail ?? []).find((a) => a.area_id === p.area_id) || {};
-      parts = [el('h1', {}, t('why')), el('div', { class: 'x3d-sub' }, `${t('seg')} ${p.segment_id}`),
-        el('div', { class: 'x3d-big' }, p.street_name || t('none')),
-        table([
-          [t('area_name'), `${p.area_id} – ${p.area_name}`],
-          [t('line_density_mwh_m_a'), fmt('line_density_mwh_m_a', p.line_density_mwh_m_a)],
-          [t('length_m'), fmt('length_m', Math.round(p.length_m))],
-          [el('span', {}, t('build_year'), A), `${p.build_year}${p.optional ? ` – ${t('optional')}` : ''}`],
-          [t('connected_buildings'), fmt('connected_buildings', p.connected_buildings)],
-          [t('connected_heat_mwh_a'), fmt('connected_heat_mwh_a', p.connected_heat_mwh_a)],
-        ]),
-        el('h2', {}, t('areaVerdict')), table([
+      const feeder = p.segment_kind === 'zubringer';
+      showCard({
+        kicker: `${feeder ? t('feeder') : t('seg')} · ${p.segment_id}`, title: p.street_name || t('none'), sub: `${p.area_id} – ${p.area_name}`,
+        pills: [pill(feeder ? FEEDER_COLOR : (p.optional ? STAGE_COLORS.option : (STAGE_COLORS[p.build_year] || STAGE_COLORS[2040])),
+          `${t('build_year')} ${p.build_year}${p.optional ? ` · ${t('optional')}` : ''}`), p.confidence ? confidenceBadge(p.confidence) : null],
+        kpis: [
+          [fmt('line_density_mwh_m_a', p.line_density_mwh_m_a), t('kpiDens')], [`${f0(p.length_m)} m`, t('kpiLen')],
+          [fmt('connected_buildings', p.connected_buildings), t('kpiBuild')], [fmt('connected_heat_mwh_a', p.connected_heat_mwh_a), t('kpiConn')],
+        ],
+        sections: [{ title: t('areaVerdict'), open: true, body: table([
           [t('areaVerdict'), area.status || area.verdict || t('none')],
           [t('areaSupply'), area.supply || t('none')],
-          ...(area.lcoh_net_eur_mwh ? [[t('lcohNet'), `${f.format(area.lcoh_net_eur_mwh)} €/MWh`]] : []),
-          ...(area.lcoh_dez_eur_mwh ? [[t('lcohDez'), `${f.format(area.lcoh_dez_eur_mwh)} €/MWh`]] : []),
-        ]), ...audit()];
+          area.lcoh_net_eur_mwh ? [t('lcohNet'), `${f.format(area.lcoh_net_eur_mwh)} €/MWh`] : null,
+          area.lcoh_dez_eur_mwh ? [t('lcohDez'), `${f.format(area.lcoh_dez_eur_mwh)} €/MWh`] : null,
+          [el('span', {}, t('build_year'), A()), `${p.build_year}${p.optional ? ` – ${t('optional')}` : ''}`],
+        ].filter(Boolean)) }, audit()],
+      });
     } else if (kind === 'probes') {
-      const fitB = el('span', { class: 'x3d-badge', style: `background:${FIT_COLORS[p.probe_fit] || '#9ca3af'}` }, t(`fit_${p.probe_fit}`));
       const nb = String(p.building_ids || '').split(';').filter(Boolean).length;
-      parts = [el('h1', {}, t('why')), el('div', { class: 'x3d-sub' }, `${t('probe')} – ${t('parcel')} ${p.parcel_label || p.parcel_id || '–'}`),
-        el('div', { class: 'x3d-big' }, p.address || ''),
-        table([
-          [t('probe_fit'), fitB],
-          [t('drill_class'), drillBadge(p.drill_class)],
-          [t('heat_demand_cal_kwh_a'), `${fmt('heat_demand_cal_kwh_a', Math.round(p.heat_demand_cal_kwh_a))}${nb > 1 ? ` (${nb} ${t('buildingsN')})` : ''}`],
-          [el('span', {}, t('ground_heat_kwh_a'), A), fmt('ground_heat_kwh_a', Math.round(p.ground_heat_kwh_a))],
-          [t('borehole_length_m'), `${f.format(Math.round(p.borehole_length_m))} m`],
-          [t('probes_placed'), p.probes_placed > 0 ? `${p.probes_placed} × ${f.format(Math.round(p.probe_depth_m))} m` : '0'],
+      showCard({
+        kicker: `${t('probe')} · ${t('parcel')} ${p.parcel_label || p.parcel_id || '–'}`, title: p.address || t('none'),
+        sub: nb > 1 ? `${nb} ${t('buildingsN')}` : null,
+        pills: [fitBadge(p.probe_fit), drillBadge(p.drill_class)],
+        kpis: [
+          [`${f0(p.borehole_length_m)} m`, t('kpiBore')],
+          [p.probes_placed > 0 ? `${p.probes_placed} × ${f0(p.probe_depth_m)} m` : '0', t('kpiProbes')],
+          [`${f0(100 * p.coverage_share)} %`, t('kpiCov')],
+          [mwhFromKwh(p.heat_demand_cal_kwh_a), t('kpiHeat')],
+        ],
+        sections: [{ title: t('details'), open: true, body: [table([
+          [el('span', {}, t('ground_heat_kwh_a'), A()), fmt('ground_heat_kwh_a', Math.round(p.ground_heat_kwh_a))],
           [t('probes_fit_max'), String(p.probes_fit_max)],
-          [t('coverage_share'), `${f.format(Math.round(100 * p.coverage_share))} %`],
-          [t('parcel_area_m2'), `${f.format(Math.round(p.parcel_area_m2))} m²`],
-          [t('free_area_m2'), `${f.format(Math.round(p.free_area_m2))} m²`],
-          ...(p.zone_raw ? [[t('zone_raw'), p.zone_raw]] : []),
-        ]), el('div', { class: 'x3d-note' }, t('probeRule')), ...audit()];
+          [t('parcel_area_m2'), `${f0(p.parcel_area_m2)} m²`],
+          [t('free_area_m2'), `${f0(p.free_area_m2)} m²`],
+          p.zone_raw ? [t('zone_raw'), p.zone_raw] : null,
+        ].filter(Boolean)), el('div', { class: 'x3d-note' }, t('probeRule'))] }, audit()],
+      });
     } else if (kind === 'sources') {
-      parts = [el('h1', {}, t('why')), el('div', { class: 'x3d-sub' }, t(`src_${p.kind}`)),
-        el('div', { class: 'x3d-big' }, p.name || ''),
-        table([
-          [t('src_heat'), p.heat_mwh_a > 0 ? `${f.format(Math.round(p.heat_mwh_a))} MWh/a` : t('unknownOperator')],
-          ...(p.power_kw > 0 ? [[t('src_power'), `${f.format(Math.round(p.power_kw))} kW`]] : []),
-          ...(p.temps_c ? [[t('src_temps'), p.temps_c]] : []),
-          ...(p.entries > 1 && p.kind === 'abwaerme' ? [[t('src_entries'), String(p.entries)]] : []),
-          [t('src_dist'), `${f.format(Math.round(p.distance_network_m))} m`],
-        ]), ...audit()];
+      showCard({
+        kicker: t(`src_${p.kind}`), title: p.name || t('none'),
+        pills: [pill(SOURCE_COLORS[p.kind] || '#9ca3af', t(`src_${p.kind}`)), p.confidence ? confidenceBadge(p.confidence) : null],
+        kpis: [
+          [p.heat_mwh_a > 0 ? `${f0(p.heat_mwh_a)} MWh/a` : t('none'), t('src_heat')],
+          [`${f0(p.distance_network_m)} m`, t('kpiDist')],
+          p.power_kw > 0 ? [`${f0(p.power_kw)} kW`, t('src_power')] : null,
+        ],
+        top: [p.heat_mwh_a > 0 ? null : callout('warn', t('unknownOperator'))],
+        sections: [{ title: t('details'), open: true, body: table([
+          p.temps_c ? [t('src_temps'), p.temps_c] : null,
+          p.entries > 1 && p.kind === 'abwaerme' ? [t('src_entries'), String(p.entries)] : null,
+          [t('src_dist'), `${f0(p.distance_network_m)} m`],
+        ].filter(Boolean)) }, audit()],
+      });
     } else {
-      parts = [el('h1', {}, t('why')), el('div', { class: 'x3d-sub' }, t('zoneWsg')),
-        el('div', { class: 'x3d-big' }, p.zone_raw || ''),
-        table([
+      showCard({
+        kicker: t('zoneWsg'), title: p.zone_raw || t('none'),
+        pills: [drillBadge(p.restriction_class)],
+        kpis: [p.area_km2 !== undefined ? [`${f.format(Math.round(p.area_km2 * 1000) / 10)} ha`, t('area_km2')] : null,
+          p.depth_m !== undefined ? [fmt('depth_m', p.depth_m), t('depth_m'), true] : null],
+        sections: [{ title: t('details'), open: true, body: table([
           [t('drill_class'), drillBadge(p.restriction_class)],
-          [t('restriction_label'), p.restriction_label || ''],
-          ...(p.area_km2 !== undefined ? [[t('area_km2'), `${f.format(Math.round(p.area_km2 * 1000) / 10)} ha`]] : []),
-          ...(p.depth_m !== undefined ? [[el('span', {}, t('depth_m'), A), fmt('depth_m', p.depth_m)]] : []),
-        ]), ...(p.source ? audit() : [el('div', { class: 'x3d-note' }, H3?.sources?.drilling || '')])];
+          // the LUBW label is German source text: in English the translated class says the same
+          [t('restriction_label'), lang === 'de' ? (p.restriction_label || '') : t(`drill_${p.restriction_class}`)],
+        ]) }, p.source ? audit() : { title: t('provenance'), open: false, body: el('div', { class: 'x3d-note' }, H3?.sources?.drilling || '') }],
+      });
     }
-    info.replaceChildren(...parts);
   }
-  function gapList(text) {
-    if (!text) return t('noGap');
-    const sep = String(text).includes(' | ') ? ' | ' : '; ';  // pilot data uses ' | ' (items may contain ';')
-    return el('ul', { class: 'x3d-gaps' }, ...String(text).split(sep).map((g) => el('li', {}, g)));
-  }
-  function parseJson(s) { try { return JSON.parse(s || '[]'); } catch { return []; } }
 
   function renderPilotInfo(p, isPlan) {
-    const audit = [
-      [t('confidence'), confidenceBadge(p.confidence)],
-      [t('source'), fmt('source', p.source)],
-      ...(isPlan ? [[t('legal_ref'), fmt('legal_ref', p.legal_ref)]] : []),
-    ];
+    const auditRows = [[t('source'), fmt('source', p.source)], isPlan ? [t('legal_ref'), fmt('legal_ref', p.legal_ref)] : null];
     if (!isPlan) {
-      const hc = el('span', { class: 'x3d-badge', style: `background:${HEIGHT_CHECK_COLORS[p.height_check] || '#9ca3af'}` },
-        t(`hc_${p.height_check}`));
-      info.replaceChildren(
-        el('h1', {}, t('why')),
-        el('div', { class: 'x3d-sub' }, `${t('building')}: ${p.building_id}`),
-        el('h2', {}, t('height_check')), hc, el('div', { class: 'x3d-note' }, t('hcNote')),
-        el('h2', {}, t('figures')),
-        table(PILOT_BUILDING_FIGURES.map((k) => [t(k), fmt(k, p[k])])),
-        el('h2', {}, t('audit')), table(audit),
-        el('div', { class: 'x3d-note' }, t('data_gap')), gapList(p.data_gap),
-      );
+      showCard({
+        kicker: t('building'), title: p.address || p.building_type || p.building_id, sub: p.plan_name || null,
+        pills: [pill(HEIGHT_CHECK_COLORS[p.height_check] || '#9ca3af', t(`hc_${p.height_check}`)), confidenceBadge(p.confidence)],
+        kpis: [[fmt('height_m', p.height_m), t('height_m')], [p.heat_demand_cal_kwh_a >= 0 ? mwhFromKwh(p.heat_demand_cal_kwh_a) : t('none'), t('kpiHeat')]],
+        top: [el('div', { class: 'x3d-note', style: 'margin:0 0 8px' }, t('hcNote'))],
+        sections: [{ title: t('allFigures'), open: true, body: table(PILOT_BUILDING_FIGURES.map((k) => [t(k), fmt(k, p[k])])) },
+          provenance(auditRows, p.data_gap)],
+      });
       return;
     }
     const zones = parseJson(p.zones_json);
@@ -1284,104 +1637,180 @@ export async function mountXPlan3D(container, options = {}) {
           el('td', {}, lim.height_limit_m != null ? `${f.format(lim.height_limit_m)} m` : t('none')),
           el('td', {}, lim.basis || z.hinweis || z.grz_hinweis || ''));
       }));
-    info.replaceChildren(
-      el('h1', {}, t('why')),
-      el('div', { class: 'x3d-sub' }, t('plan')),
-      el('div', { class: 'x3d-big' }, String(p.plan_name || '')),
-      el('div', { class: 'x3d-binding' }, t('notBinding')),
-      table([[t('valid_from'), fmt('valid_from', p.valid_from)], [t('art'), fmt('art', p.art)]]),
-      el('h2', {}, t('zones')), ztbl,
-      el('h2', {}, t('rules')),
-      table(['pv_rule', 'heat_pump_rule', 'geothermal_rule'].map((k) => [t(k), fmt(k, p[k])])),
-      ...(p.geothermal_check ? [table([
-        [t('geothermal_check'), el('span', { class: 'x3d-badge', style: `background:${GC_COLORS[p.geothermal_check] || '#9ca3af'}` }, t(`gc_${p.geothermal_check}`))],
-        [t('lubw_drill_classes'), p.lubw_drill_classes || t('none')],
-        [t('ground_nhn_plan'), p.ground_nhn_m > -9000 ? fmt('ground_nhn_plan', p.ground_nhn_m) : t('none')],
-      ])] : []),
-      el('h2', {}, t('figures')),
-      table(PILOT_PLAN_FIGURES.map((k) => [t(k), k === 'outline_area_m2' ? fmt('area_m2', p.area_m2) : fmt(k, p[k])])),
-      el('h2', {}, t('audit')), table(audit),
-      el('div', { class: 'x3d-note' }, t('data_gap')), gapList(p.data_gap),
-    );
+    showCard({
+      kicker: t('plan'), title: String(p.plan_name || ''), sub: [fmt('valid_from', p.valid_from), p.art].filter((x) => x && x !== t('none')).join(' · '),
+      pills: [p.geothermal_check ? pill(GC_COLORS[p.geothermal_check] || '#9ca3af', t(`gc_${p.geothermal_check}`)) : null, confidenceBadge(p.confidence)],
+      top: [callout('bad', t('notBinding'))],
+      kpis: [[fmt('height_limit_max_m', p.height_limit_max_m), t('kpiHmax')], [fmt('height_limit_min_m', p.height_limit_min_m), t('kpiHmin')],
+        [fmt('n_buildings', p.n_buildings), t('kpiNb')], [fmt('heat_demand_cal_mwh_a', p.heat_demand_cal_mwh_a), t('heat_demand_cal_mwh_a')]],
+      sections: [
+        { title: t('zones'), open: true, body: ztbl },
+        { title: t('rules'), open: true, body: [table(['pv_rule', 'heat_pump_rule', 'geothermal_rule'].map((k) => [t(k), fmt(k, p[k])])),
+          p.geothermal_check ? table([
+            [t('geothermal_check'), pill(GC_COLORS[p.geothermal_check] || '#9ca3af', t(`gc_${p.geothermal_check}`))],
+            [t('lubw_drill_classes'), p.lubw_drill_classes || t('none')],
+            [t('ground_nhn_plan'), p.ground_nhn_m > -9000 ? fmt('ground_nhn_plan', p.ground_nhn_m) : t('none')],
+          ]) : null] },
+        { title: t('allFigures'), open: false, body: table(PILOT_PLAN_FIGURES.map((k) => [t(k), k === 'outline_area_m2' ? fmt('area_m2', p.area_m2) : fmt(k, p[k])])) },
+        provenance(auditRows, p.data_gap),
+      ],
+    });
   }
 
-  function wendeYearsIdx() { return Math.max(0, (H3?.years ?? []).indexOf(state.h3Year)); }
-  function renderWende(tabs) {
+  // ---- timeline dock (heat transition 2025-2045 / B-Plan new-build scenario)
+  let playTimer = null;
+  function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; } }
+  function togglePlay() {
+    if (playTimer) { stopPlay(); renderScenario(); return; }
+    const years = H3.years;
+    if (state.h3Year >= years.at(-1)) setHeatYear(years[0]);
+    playTimer = setInterval(() => {
+      const i = years.indexOf(state.h3Year);
+      if (i < 0 || i >= years.length - 1) { stopPlay(); renderScenario(); return; }
+      setHeatYear(years[i + 1]);
+    }, 1600);
+    renderScenario();
+  }
+  function dockHead(hasB, titleNode, yearNode) {
+    const tabs = hasB && H3 ? el('div', { class: 'x3d-tabs' },
+      el('button', { class: `x3d-tab${state.scnTab === 'wende' ? ' on' : ''}`, onclick: () => { state.scnTab = 'wende'; renderScenario(); } }, t('tabWende')),
+      el('button', { class: `x3d-tab${state.scnTab === 'bplan' ? ' on' : ''}`, onclick: () => { stopPlay(); state.scnTab = 'bplan'; renderScenario(); } }, t('tabBplan'))) : titleNode;
+    return el('div', { class: 'x3d-dh' }, tabs, yearNode,
+      el('button', { class: 'x3d-ibtn', style: 'width:28px;height:28px', 'aria-label': t('collapse'), title: t('collapse'),
+        onclick: () => { state.dockOpen = false; renderScenario(); } }, svgIcon('chev', 15)));
+  }
+  function renderWende(hasB) {
     const f = nf();
     const years = H3.years;
     const py = H3.per_year.find((r) => r.year === state.h3Year) || H3.per_year[0];
-    const slider = el('input', { type: 'range', min: '0', max: String(years.length - 1), step: '1', 'aria-label': t('year'),
-      oninput: (e) => setHeatYear(years[Number(e.target.value)]) });
-    slider.value = String(wendeYearsIdx());
+    const slider = el('input', { type: 'range', class: 'x3d-slider', min: '0', max: String(years.length - 1), step: '1', 'aria-label': t('year'),
+      oninput: (e) => { stopPlay(); setHeatYear(years[Number(e.target.value)]); } });
+    slider.value = String(Math.max(0, years.indexOf(state.h3Year)));
     const presets = H3.scenario_model?.presets ?? {};
     const tr = presets[state.preset]?.trajectory ?? [];
     const pt = tr.find((q) => q.year === state.h3Year) || (state.h3Year < (tr[0]?.year ?? 0) ? tr[0] : null);
-    const kpi = (v, l) => el('div', {}, el('b', {}, v), el('span', {}, l));
+    const kpi = (v, l, assume) => el('div', { class: 'x3d-kpi' }, el('b', {}, v), el('span', {}, l, assume ? A() : null));
     const ps = Object.keys(presets).length ? el('select', { 'aria-label': t('preset'), onchange: (e) => { state.preset = e.target.value; renderScenario(); } },
       ...Object.keys(presets).map((k) => el('option', { value: k }, t(`preset_${k}`)))) : null;
     if (ps) ps.value = state.preset;
-    scn.replaceChildren(...[
-      tabs,
-      el('h1', {}, `${t('wende')} · `, el('span', { class: 'x3d-big' }, String(state.h3Year))),
-      slider,
-      el('div', { class: 'x3d-ticks' }, ...years.map((v) => el('span', {}, String(v)))),
-      el('div', { class: 'x3d-kpi' },
-        kpi(`${f.format(py.trench_km)} km`, `${t('trench')}${py.trench_km_optional ? ` (+${f.format(py.trench_km_optional)} km ${t('trenchOpt')})` : ''}`),
+    const heatOn = py.heat_connected_mwh_a + (py.heat_connected_optional_mwh_a || 0);
+    dock.replaceChildren(
+      dockHead(hasB, el('span', { class: 'x3d-dt' }, t('wende')), el('span', { class: 'x3d-year' }, String(state.h3Year))),
+      el('div', { class: 'x3d-tl' },
+        el('button', { class: 'x3d-play', 'aria-label': playTimer ? t('pause') : t('play'), title: playTimer ? t('pause') : t('play'), onclick: togglePlay },
+          svgIcon(playTimer ? 'pause' : 'play', 18)),
+        el('div', { class: 'x3d-track' }, slider,
+          el('div', { class: 'x3d-ticks' }, ...years.map((y) => el('button', { class: y === state.h3Year ? 'on' : '', onclick: () => { stopPlay(); setHeatYear(y); } }, String(y)))))),
+      el('div', { class: 'x3d-dk' },
+        kpi(`${f.format(py.trench_km)} km`, `${t('trench')}${py.trench_km_optional ? ` (+${f.format(py.trench_km_optional)} km ${t('trenchOpt')})` : ''}`, true),
         kpi(f.format(py.buildings_connected + (py.buildings_connected_optional || 0)), t('connected')),
-        kpi(`${f.format(Math.round(py.heat_connected_mwh_a + (py.heat_connected_optional_mwh_a || 0)))} MWh/a`,
-          `${t('heatConnected')} (${f.format(Math.round(100 * (py.heat_connected_mwh_a + (py.heat_connected_optional_mwh_a || 0)) / Math.max(H3.heat_total_mwh_a, 1)))} % ${t('ofModel')})`),
-        pt ? kpi(`${f.format(Math.round(pt.co2_t))} t/a`, `${t('co2')}${pt.year !== state.h3Year ? ` (${t('baseYear')} ${pt.year})` : ''} · −${f.format(pt.reduction_vs_base_pct)} %`) : kpi('–', t('co2'))),
-      ps ? el('label', { class: 'x3d-note' }, `${t('preset')}: `, ps) : null,
-      el('div', { class: 'x3d-note', title: t('wendeNote') }, el('span', { class: 'x3d-assume' }, t('assumption')), ' ', t('wendeShort')),
-    ].filter((c) => c != null));
+        el('div', { class: 'x3d-kpi', title: `${f0(100 * heatOn / Math.max(H3.heat_total_mwh_a, 1))} % ${t('ofModel')}` }, el('b', {}, `${f.format(Math.round(heatOn / 100) / 10)} GWh/a`),
+          el('span', {}, `${t('heatConnected')} · ${f0(100 * heatOn / Math.max(H3.heat_total_mwh_a, 1))} %`)),
+        pt ? kpi(`${f0(pt.co2_t)} t/a`, `${t('co2')}${pt.year !== state.h3Year ? ` (${t('baseYear')} ${pt.year})` : ''} · −${f.format(pt.reduction_vs_base_pct)} %`) : kpi('–', t('co2'))),
+      el('div', { class: 'x3d-df' }, ps ? el('span', { style: 'white-space:nowrap' }, t('presetShort')) : null, ps, el('span', { class: 'x3d-spacer', style: 'flex:1' }),
+        el('span', { title: t('wendeNote') }, A(), ' ', t('wendeShort'))));
+  }
+  function renderBplanScenario(s, hasB) {
+    const y = s.years[state.yearIdx];
+    const f = nf();
+    const q = s.parameters.specific_heat_demand_kwh_m2a.value;
+    const slider = el('input', { type: 'range', class: 'x3d-slider', min: '0', max: String(s.years.length - 1), step: '1',
+      'aria-label': t('year'), oninput: (e) => { state.yearIdx = Number(e.target.value); renderScenario(); } });
+    slider.value = String(state.yearIdx);
+    const zoneId = state.selected?.kind === 'zone' ? state.selected.feature.getProperty('zone_id') : null;
+    const kpi = (v, l, assume) => el('div', { class: 'x3d-kpi' }, el('b', {}, v), el('span', {}, l, assume ? A() : null));
+    dock.replaceChildren(
+      dockHead(hasB, el('span', { class: 'x3d-dt' }, t('scenario')), el('span', { class: 'x3d-year' }, String(y.year))),
+      el('div', { class: 'x3d-tl' }, el('div', { class: 'x3d-track' }, slider,
+        el('div', { class: 'x3d-ticks' }, ...s.years.map((v, i) => el('button', { class: i === state.yearIdx ? 'on' : '', onclick: () => { state.yearIdx = i; renderScenario(); } }, String(v.year)))))),
+      el('div', { class: 'x3d-dk' },
+        kpi(`${f.format(y.buildout_fraction * 100)} %`, t('buildout'), true),
+        kpi(`${f.format(q)} kWh/(m²·a)`, t('specDemand'), true),
+        kpi(`${f0(y.additional_gfa_m2)} m²`, t('addGfa')),
+        kpi(`${f.format(y.additional_heat_mwh_a)} MWh/a`, zoneId && y.per_zone_mwh_a?.[zoneId] !== undefined
+          ? `${t('addHeat')} · ${t('selectedZone')}: ${f.format(y.per_zone_mwh_a[zoneId])}` : t('addHeat'))),
+      el('div', { class: 'x3d-df' }, el('span', {}, t('scenarioNote'))));
   }
   function renderScenario() {
     const s = state.summary?.heat_scenario;
     const hasB = !!(s && s.years?.length);
-    if (H3) {
-      scn.style.display = '';
-      const tabs = hasB ? el('div', { class: 'x3d-tabs' },
-        el('button', { class: state.scnTab === 'wende' ? 'on' : '', onclick: () => { state.scnTab = 'wende'; renderScenario(); renderSun(); } }, t('tabWende')),
-        el('button', { class: state.scnTab === 'bplan' ? 'on' : '', onclick: () => { state.scnTab = 'bplan'; renderScenario(); renderSun(); } }, t('tabBplan'))) : null;
-      if (!hasB || state.scnTab === 'wende') { renderWende(tabs); fitPanels(); return; }
-      renderBplanScenario(s, tabs);
-      fitPanels();
+    if (!H3 && !hasB) { dock.style.display = 'none'; return; }
+    dock.style.display = '';
+    dock.classList.toggle('min', !state.dockOpen);
+    if (!state.dockOpen) {
+      const showW = H3 && (!hasB || state.scnTab === 'wende');
+      dock.replaceChildren(el('button', { class: 'x3d-tab on', style: 'display:flex;align-items:center;gap:8px',
+        'aria-label': t('expand'), onclick: () => { state.dockOpen = true; renderScenario(); } },
+      svgIcon('play', 12), showW ? `${t('wende')} · ${state.h3Year}` : t('scenario')));
       return;
     }
-    if (!hasB) { scn.replaceChildren(); scn.style.display = 'none'; return; }
-    renderBplanScenario(s, null);
-  }
-  function renderBplanScenario(s, tabs) {
-    scn.style.display = '';
-    const y = s.years[state.yearIdx];
-    const f = nf();
-    const q = s.parameters.specific_heat_demand_kwh_m2a.value;
-    const slider = el('input', {
-      type: 'range', min: '0', max: String(s.years.length - 1), step: '1',
-      'aria-label': t('year'), oninput: (e) => { state.yearIdx = Number(e.target.value); renderScenario(); },
-    });
-    slider.value = String(state.yearIdx);
-    const zoneId = state.selected?.kind === 'zone' ? state.selected.feature.getProperty('zone_id') : null;
-    const rows = [
-      [t('year'), el('span', { class: 'x3d-big' }, String(y.year))],
-      [el('span', {}, t('buildout'), el('span', { class: 'x3d-assume' }, t('assumption'))), `${f.format(y.buildout_fraction * 100)} %`],
-      [el('span', {}, t('specDemand'), el('span', { class: 'x3d-assume' }, t('assumption'))), `${f.format(q)} kWh/(m²·a)`],
-      [t('addGfa'), `${f.format(Math.round(y.additional_gfa_m2))} m²`],
-      [t('addHeat'), el('b', {}, `${f.format(y.additional_heat_mwh_a)} MWh/a`)],
-    ];
-    if (zoneId && y.per_zone_mwh_a?.[zoneId] !== undefined) rows.push([`${t('selectedZone')} (${zoneId})`, `${f.format(y.per_zone_mwh_a[zoneId])} MWh/a`]);
-    scn.replaceChildren(...[
-      tabs,
-      el('h1', {}, t('scenario')),
-      slider,
-      el('div', { class: 'x3d-ticks' }, ...s.years.map((v) => el('span', {}, String(v.year)))),
-      table(rows),
-      el('div', { class: 'x3d-note' }, t('scenarioNote')),
-    ].filter((c) => c != null));
+    if (H3 && (!hasB || state.scnTab === 'wende')) renderWende(hasB);
+    else renderBplanScenario(s, hasB);
   }
 
-  const sunPanel = el('div', { class: 'x3d-panel x3d-sun' });
-  container.append(sunPanel);
+  // ---- map controls, hint
+  function renderMapCtl() {
+    const b = (icon, label, fn, on) => el('button', { class: `x3d-ibtn${on ? ' on' : ''}`, 'aria-label': label, title: label, onclick: fn }, svgIcon(icon, 17));
+    mapctl.replaceChildren(...[
+      b('home', t('home'), () => goHome(1.0)),
+      H3 ? b('under', t('underView'), () => setUnderground(!state.under), state.under) : null,
+      H3 ? b('dive', t('flyUnder'), () => flyUnder()) : null,
+      document.fullscreenEnabled ? b('full', t('fullscreen'), () => {
+        if (document.fullscreenElement) document.exitFullscreen(); else container.requestFullscreen?.();
+      }) : null,
+    ].filter(Boolean));
+    hint.replaceChildren(svgIcon('pointer', 14), t('hintClick'));
+  }
+
+  // ---- guided tour (spotlight on the real UI)
+  function tourSteps() {
+    return [
+      { el: null, title: t('tour1T'), text: t('tour1') },
+      { el: side, title: t('tour2T'), text: t('tour2') },
+      { el: globeDiv, title: t('tour3T'), text: t('tour3'), pad: -120 },
+      H3 && dock.style.display !== 'none' ? { el: dock, title: t('tour4T'), text: t('tour4') } : null,
+      H3 ? { el: mapctl, title: t('tour5T'), text: t('tour5') } : null,
+    ].filter(Boolean);
+  }
+  let tourLayer = null;
+  function endTour() {
+    tourLayer?.remove(); tourLayer = null;
+    try { localStorage.setItem('x3d-tour-v2', '1'); } catch { /* storage unavailable */ }
+  }
+  function startTour(i) {
+    const steps = tourSteps();
+    const st = steps[i];
+    if (!st) { endTour(); return; }
+    container.classList.toggle('sideopen', st.el === side);
+    if (!tourLayer) { tourLayer = el('div', { class: 'x3d-tour', role: 'dialog', 'aria-modal': 'true' }); container.append(tourLayer); }
+    const root = container.getBoundingClientRect();
+    const hole = el('div', { class: 'x3d-hole' });
+    const tip = el('div', { class: 'x3d-glass x3d-tip' },
+      el('div', { class: 'x3d-step' }, `${t('step')} ${i + 1} ${t('of')} ${steps.length}`),
+      el('h3', {}, st.title), el('p', {}, st.text),
+      el('div', { class: 'x3d-tb' },
+        el('button', { class: 'x3d-skip', onclick: endTour }, t('tourSkip')), el('span', { class: 'x3d-spacer' }),
+        i > 0 ? el('button', { onclick: () => startTour(i - 1) }, t('tourBack')) : null,
+        el('button', { class: 'pri', onclick: () => startTour(i + 1) }, i === steps.length - 1 ? t('tourDone') : t('tourNext'))));
+    tourLayer.replaceChildren(hole, tip);
+    const W = root.width; const H = root.height;
+    let r;
+    if (st.el) {
+      const b = st.el.getBoundingClientRect();
+      const pad = st.pad ?? 6;
+      r = { x: b.left - root.left - pad, y: b.top - root.top - pad, w: b.width + 2 * pad, h: b.height + 2 * pad };
+      if (st.el === globeDiv) r = { x: W * 0.36, y: H * 0.3, w: W * 0.28, h: H * 0.34 };
+    } else r = { x: W / 2, y: H / 2, w: 0, h: 0 };
+    Object.assign(hole.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px`, opacity: st.el ? '1' : '0' });
+    // tooltip next to the spotlight, inside the container
+    const tw = Math.min(330, W - 20); const th = 190;
+    let x; let y;
+    if (!st.el) { x = (W - tw) / 2; y = (H - th) / 2; } else if (r.x + r.w + tw + 20 < W) { x = r.x + r.w + 14; y = r.y + 10; } else if (r.y > th + 20) { x = r.x; y = r.y - th - 14; } else { x = r.x; y = r.y + r.h + 14; }
+    x = Math.max(10, Math.min(W - tw - 10, x)); y = Math.max(10, Math.min(H - th - 10, y));
+    Object.assign(tip.style, { left: `${x}px`, top: `${y}px` });
+    tip.querySelector('.pri')?.focus();
+  }
+
   function applySun() {
     const [md, tz] = SUN_DATES.find(([d]) => d === state.sun.date) || SUN_DATES[1];
     const [m, d] = md.split('-').map(Number);
@@ -1390,23 +1819,6 @@ export async function mountXPlan3D(container, options = {}) {
     viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date(Date.UTC(new Date().getFullYear(), m - 1, d, h - tz, min)));
     viewer.shadows = !!state.sun.on;
     viewer.scene.requestRender();
-  }
-  function renderSun() {
-    if (!L2) { sunPanel.style.display = 'none'; return; }
-    sunPanel.style.display = '';
-    sunPanel.style.left = scn.style.display === 'none' || !scn.childElementCount ? '10px' : '440px';
-    const cb = el('input', { type: 'checkbox', onchange: (e) => { state.sun.on = e.target.checked; applySun(); } });
-    cb.checked = state.sun.on;
-    const ds = el('select', { 'aria-label': t('date'), onchange: (e) => { state.sun.date = e.target.value; applySun(); } },
-      ...SUN_DATES.map(([d]) => el('option', { value: d }, lang === 'de' ? `${d.slice(3)}.${d.slice(0, 2)}.` : d)));
-    ds.value = state.sun.date;
-    const fmtH = (x) => `${String(Math.floor(x)).padStart(2, '0')}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`;
-    const lbl = el('b', {}, fmtH(state.sun.hour));
-    const sl = el('input', { type: 'range', min: '5', max: '21', step: '0.25', 'aria-label': t('time'),
-      oninput: (e) => { state.sun.hour = Number(e.target.value); lbl.textContent = fmtH(state.sun.hour); applySun(); } });
-    sl.value = String(state.sun.hour);
-    sunPanel.replaceChildren(el('h1', {}, t('sun')), el('div', { class: 'x3d-note' }, t('sunNote')),
-      el('label', {}, cb, t('shadows')), el('label', {}, `${t('date')} `, ds), el('div', {}, `${t('time')}: `, lbl), sl);
   }
   function median(a) { const v = [...a].sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : NaN; }
   function upShift(ts, dh) {
@@ -1507,6 +1919,7 @@ export async function mountXPlan3D(container, options = {}) {
     }
     // the ground drape is for the surface view; below ground the zone volumes show the same zones
     if (zonesDs) zonesDs.show = !state.under && h3Show.subsurface;
+    else if (!state.under && h3Show.subsurface) ensureZones();
     renderControls(); viewer.scene.requestRender();
   }
   async function flyUnder() {
@@ -1519,37 +1932,47 @@ export async function mountXPlan3D(container, options = {}) {
     viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(dv.lon, dv.lat, g - 45), 40),
       { offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(dv.heading_deg + 35), Cesium.Math.toRadians(3), 480), duration: 1.6 });
   }
-  function fitPanels() {
-    const h = scn.style.display === 'none' ? 0 : scn.offsetHeight;
-    ctl.style.maxHeight = h ? `calc(100% - ${h + 48}px)` : '';
+  function renderAll() { renderControls(); renderInfo(); renderScenario(); renderMapCtl(); }
+  function setLang(l) {
+    if (!I18N[l]) return;
+    lang = l;
+    try {   // keep the language in the address, so a shared link opens in the same language
+      document.documentElement.lang = l;
+      const u = new URL(window.location.href);
+      if (u.searchParams.has('lang') || opts.syncUrl) { u.searchParams.set('lang', l); window.history.replaceState(null, '', u); }
+    } catch { /* not in a browser page */ }
+    renderAll();
   }
-  function renderAll() { renderControls(); renderInfo(); renderScenario(); renderSun(); }
-  function setLang(l) { if (I18N[l]) { lang = l; renderAll(); } }
   function setYear(year) {
     const i = (state.summary?.heat_scenario?.years ?? []).findIndex((v) => v.year === year);
     if (i >= 0) { state.yearIdx = i; renderScenario(); }
   }
+  // small screens: start with the timeline folded so the model stays visible
+  try { if (container.clientWidth <= 760) state.dockOpen = false; } catch { /* no layout */ }
   renderAll();
   applySun();
 
   // --- camera
   const target = envelopes || buildings || lod2;
   const dv = L2?.default_view;
+  let goHome = async () => {};
   if (dv && lod2) {
     const flyHome = async (duration) => viewer.camera.flyToBoundingSphere(
       new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(dv.lon, dv.lat, await groundAt(dv.lon, dv.lat)), 50),
       { offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(dv.heading_deg), Cesium.Math.toRadians(dv.pitch_deg), dv.range_m), duration });
     flyHomeFn = flyHome;
-    viewer.homeButton?.viewModel.command.beforeExecute.addEventListener((e) => { e.cancel = true; flyHome(1.0); });
+    goHome = (d = 1.0) => { if (state.under) setUnderground(false); return flyHome(d); };
     flyHome(0);
   } else if (target) {
     const r = target.boundingSphere.radius;
-    viewer.homeButton?.viewModel.command.beforeExecute.addEventListener((e) => {
-      e.cancel = true;
-      viewer.zoomTo(target, new Cesium.HeadingPitchRange(0.3, -0.6, r * 2.6));
-    });
-    await viewer.zoomTo(target, new Cesium.HeadingPitchRange(0.3, -0.6, r * 2.6));
+    goHome = () => viewer.zoomTo(target, new Cesium.HeadingPitchRange(0.3, -0.6, r * 2.6));
+    await goHome();
   }
+  loader.classList.add('hide');
+  setTimeout(() => loader.remove(), 500);
+  let seenTour = false;
+  try { seenTour = localStorage.getItem('x3d-tour-v2') === '1'; } catch { /* storage unavailable */ }
+  if (opts.tour && !seenTour) setTimeout(() => startTour(0), 700);
 
   return {
     viewer, setLang, setYear, setColorBy, setTerrain, setSun, setHeatYear, setUnderground, flyUnder,
