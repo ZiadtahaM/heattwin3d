@@ -1,6 +1,6 @@
-"""Tests for XPlan3D: parsing, GRZ/GFZ/Z logic, headroom, GLB/tileset validity.
+"""Tests for HeatTwin3D: parsing, GRZ/GFZ/Z logic, headroom, GLB/tileset validity.
 
-Run:  python3 -m pytest -q tests     (or: python3 tests/test_xplan3d.py)
+Run:  python3 -m pytest -q tests     (or: python3 tests/test_heattwin3d.py)
 """
 
 from __future__ import annotations
@@ -17,14 +17,14 @@ from shapely.geometry import box
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from xplan3d.cli import main as cli_main  # noqa: E402
-from xplan3d.envelope import Building, compute_plan, storeys_from_height  # noqa: E402
-from xplan3d.geo import LocalFrame, enu_to_gltf, gltf_to_enu  # noqa: E402
-from xplan3d.glb import accessor_array, read_glb  # noqa: E402
-from xplan3d.mesh import MeshBuilder  # noqa: E402
-from xplan3d.scenario import heat_scenario, parse_buildout  # noqa: E402
-from xplan3d.tiles import check_tileset_contains_content  # noqa: E402
-from xplan3d.xplan import parse_xplan  # noqa: E402
+from heattwin3d.cli import main as cli_main  # noqa: E402
+from heattwin3d.envelope import Building, compute_plan, storeys_from_height  # noqa: E402
+from heattwin3d.geo import LocalFrame, enu_to_gltf, gltf_to_enu  # noqa: E402
+from heattwin3d.glb import accessor_array, read_glb  # noqa: E402
+from heattwin3d.mesh import MeshBuilder  # noqa: E402
+from heattwin3d.scenario import heat_scenario, parse_buildout  # noqa: E402
+from heattwin3d.tiles import check_tileset_contains_content  # noqa: E402
+from heattwin3d.xplan import parse_xplan  # noqa: E402
 
 X0, Y0 = 553800.0, 5347900.0  # synthetic location near Ehingen (Donau), EPSG:25832
 

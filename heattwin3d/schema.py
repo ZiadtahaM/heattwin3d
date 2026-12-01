@@ -1,7 +1,7 @@
 """The "Auditable 3D Tiles" metadata profile (EXT_structural_metadata schema).
 
 Single source of truth: :data:`SCHEMA` is embedded in every GLB and written
-to ``schema/xplan_zone.schema.json`` (``python3 -m xplan3d schema``).
+to ``schema/xplan_zone.schema.json`` (``python3 -m heattwin3d schema``).
 
 Profile rule: every feature class carries the four audit properties
 ``source``, ``legal_ref`` (zones), ``confidence`` and ``data_gap`` so a
@@ -32,8 +32,8 @@ def _f64(desc, required=True):
 
 
 SCHEMA = {
-    "id": "xplan3d_auditable",
-    "name": "XPlan3D Auditable 3D Tiles profile",
+    "id": "heattwin3d_auditable",
+    "name": "HeatTwin3D Auditable 3D Tiles profile",
     "description": "Regulatory envelopes derived from XPlanGML Bebauungspläne and existing buildings, "
                    "with per-feature provenance. Units: metres, square metres, cubic metres.",
     "version": __version__,
@@ -196,8 +196,8 @@ def _str(desc, required=True):
 
 
 LOD2_SCHEMA = {
-    "id": "xplan3d_lod2",
-    "name": "XPlan3D LoD2 heat-planning city model",
+    "id": "heattwin3d_lod2",
+    "name": "HeatTwin3D LoD2 heat-planning city model",
     "description": "AdV LoD2 CityGML buildings with real roof shapes, joined to building-level heat demand and a "
                    "simple roof-face PV screening model. Every building carries source, confidence and data_gap. "
                    "Units: m, m², kWh/a, kWh/(m²·a), degrees.",

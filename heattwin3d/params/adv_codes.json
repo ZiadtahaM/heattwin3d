@@ -1,5 +1,5 @@
 {
- "$comment": "AdV code lists used by xplan3d.lod2_build to label bldg:function and bldg:roofType of AdV LoD2 CityGML.",
+ "$comment": "AdV code lists used by heattwin3d.lod2_build to label bldg:function and bldg:roofType of AdV LoD2 CityGML.",
  "source": {
   "function": "AdV code list BuildingFunctionTypeAdV.xml, http://repository.gdi-de.org/schemas/adv/citygml/Codelisten/BuildingFunctionTypeAdV.xml",
   "roofType": "AdV code list RoofTypeTypeAdV.xml, http://repository.gdi-de.org/schemas/adv/citygml/Codelisten/RoofTypeTypeAdV.xml",

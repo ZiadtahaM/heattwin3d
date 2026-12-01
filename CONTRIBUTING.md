@@ -6,5 +6,5 @@ tiles from other German states), corrections of German regulatory rules, and vie
 * Run `pytest -q` before opening a pull request; outputs must stay at 0 errors / 0 warnings in the Khronos
   glTF-Validator and the 3d-tiles-validator (`tools/validate.mjs`).
 * Every derived value needs provenance: fill `source`, `confidence` and `data_gap`; put assumptions into the
-  `xplan3d/params/*.json` files, never as constants in code.
+  `heattwin3d/params/*.json` files, never as constants in code.
 * Real data: only openly licensed data sets; keep the licence attribution in the output.

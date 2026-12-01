@@ -77,7 +77,7 @@ def _property_table(binb: _Bin, schema: dict, class_name: str, records: list[dic
 
 def build_glb(positions: np.ndarray, normals: np.ndarray, feature_ids: np.ndarray,
               indices: np.ndarray, schema: dict, class_name: str, records: list[dict],
-              base_color=(0.8, 0.8, 0.8, 1.0), name: str = "xplan3d") -> bytes:
+              base_color=(0.8, 0.8, 0.8, 1.0), name: str = "heattwin3d") -> bytes:
     """Return GLB bytes (one feature-ID set, one property table, float feature IDs, uint32 indices).
 
     ``positions`` / ``normals`` are already in glTF Y-up space.
@@ -89,7 +89,7 @@ def build_glb(positions: np.ndarray, normals: np.ndarray, feature_ids: np.ndarra
 
 def build_glb_multi(positions: np.ndarray, normals: np.ndarray, feature_sets: list[tuple],
                     indices: np.ndarray, schema: dict, tables: list[tuple[str, list[dict]]],
-                    base_color=(0.8, 0.8, 0.8, 1.0), name: str = "xplan3d", compact: bool = True,
+                    base_color=(0.8, 0.8, 0.8, 1.0), name: str = "heattwin3d", compact: bool = True,
                     double_sided: bool = False) -> bytes:
     """GLB with several feature-ID sets.
 
@@ -134,7 +134,7 @@ def build_glb_multi(positions: np.ndarray, normals: np.ndarray, feature_sets: li
     prop_tables = [_property_table(b, schema, cls, recs) for cls, recs in tables]
 
     gltf = {
-        "asset": {"version": "2.0", "generator": "XPlan3D"},
+        "asset": {"version": "2.0", "generator": "HeatTwin3D"},
         "extensionsUsed": ["EXT_mesh_features", "EXT_structural_metadata"],
         "scene": 0,
         "scenes": [{"nodes": [0]}],

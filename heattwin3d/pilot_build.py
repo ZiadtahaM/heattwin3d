@@ -83,7 +83,7 @@ def build_pilot(args) -> int:
                                  radius_m=round(0.5 * float(np.hypot(maxx - minx, maxy - miny)), 1)))
 
     summary = {
-        "generator": f"XPlan3D {__version__}",
+        "generator": f"HeatTwin3D {__version__}",
         "dataset": "bplan_pilot",
         "data_notice": "",  # not synthetic
         "legal_status": label,

@@ -1,15 +1,24 @@
 # Changelog
 
+## v0.3.0 – 2026-12
+
+- **Renamed from XPlan3D to HeatTwin3D.** The project started as an XPlanung → 3D Tiles converter and grew into a
+  full 3D heat-planning twin; the new name says what it is. Python package, command and viewer are now
+  `heattwin3d` (`pip install heattwin3d`, `heattwin3d --help`, `viewer/heattwin3d-viewer.js`,
+  `mountHeatTwin3D()`); metadata class names and environment variables use the `heattwin3d` / `HEATTWIN3D` prefix.
+  The old `xplan3d` package on PyPI stays at v0.2.0 and is no longer updated.
+- **Viewer:** English translations of the remaining data texts (supply verdict, levelised cost of heat).
+
 ## v0.2.0 – 2026-12
 
-First public release.
+First public release (published on PyPI as `xplan3d`).
 
 - **LoD2 → 3D Tiles 1.1:** AdV LoD2 CityGML to OGC 3D Tiles 1.1 with `EXT_mesh_features` and
   `EXT_structural_metadata`; two feature-ID sets (building, roof face); heat demand joined by cadastral ID;
   PV screening per roof face.
 - **Auditable 3D Tiles profile (draft):** every feature carries `source`, `confidence` and `data_gap`;
   assumptions live in parameter files and are labelled in the viewer.
-- **3D heat planning (`xplan3d heat3d`):** water protection zones as underground volumes, borehole fields per
+- **3D heat planning (`heattwin3d heat3d`):** water protection zones as underground volumes, borehole fields per
   cadastral parcel (VDI 4640 spacing), heat-network scenario 2025–2045 with a CO₂ path, reported waste heat as
   sources, development-plan envelopes on terrain with a check of the geothermal rule against the official zones.
 - **Attribute enrichment:** add properties to existing 3D Tiles content without re-tiling.

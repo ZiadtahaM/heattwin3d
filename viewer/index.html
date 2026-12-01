@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XPlan3D – Planungsrecht & Stadtmodell in 3D / Planning Law & City Model in 3D</title>
+  <title>HeatTwin3D – Planungsrecht & Stadtmodell in 3D / Planning Law & City Model in 3D</title>
   <style>
     html, body { margin: 0; height: 100%; background: #0b0f17; }
-    #xplan3d { position: absolute; inset: 0; }
+    #heattwin3d { position: absolute; inset: 0; }
   </style>
 </head>
 <body>
-  <div id="xplan3d"></div>
+  <div id="heattwin3d"></div>
   <script type="module">
-    import { mountXPlan3D } from './xplan3d-viewer.js';
+    import { mountHeatTwin3D } from './heattwin3d-viewer.js';
     // URL parameters:
     //   ?data=<base url of the build output>  (default '..' = viewer copied into <out>/viewer/)
     //   ?city=<slug>   -> data = 'data/<slug>' (layout used by the Atlas blueprint: /3d/data/<slug>/)
@@ -30,7 +30,7 @@
     const layers = (q.get('layers') || 'bplan,lod2').split(',');
     const bplan = layers.includes('bplan');
     const terrain = q.get('terrain') || '';
-    const app = await mountXPlan3D(document.getElementById('xplan3d'), {
+    const app = await mountHeatTwin3D(document.getElementById('heattwin3d'), {
       envelopesUrl: bplan ? `${data}/envelopes/tileset.json` : null,
       buildingsUrl: bplan ? `${data}/buildings/tileset.json` : null,
       summaryUrl: bplan ? `${data}/summary.json` : null,
@@ -47,7 +47,7 @@
       ...(/^\/(?!\/)[\w\-./?=&%]*$/.test(back) ? { backUrl: back } : {}),
       ...(q.get('cesiumBase') ? { cesiumBaseUrl: q.get('cesiumBase') } : {}),
     });
-    window.xplan3d = app; // for debugging in the console
+    window.heattwin3d = app; // for debugging in the console
   </script>
 </body>
 </html>

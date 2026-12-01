@@ -1,23 +1,23 @@
 /**
- * XPlan3D viewer - ES module.
+ * HeatTwin3D viewer - ES module.
  *
- *   import { mountXPlan3D } from './xplan3d-viewer.js';
- *   const app = await mountXPlan3D(document.getElementById('map3d'), {
- *     envelopesUrl: '/static/xplan3d/envelopes/tileset.json',
- *     buildingsUrl: '/static/xplan3d/buildings/tileset.json',
- *     summaryUrl:   '/static/xplan3d/summary.json',
+ *   import { mountHeatTwin3D } from './heattwin3d-viewer.js';
+ *   const app = await mountHeatTwin3D(document.getElementById('map3d'), {
+ *     envelopesUrl: '/static/heattwin3d/envelopes/tileset.json',
+ *     buildingsUrl: '/static/heattwin3d/buildings/tileset.json',
+ *     summaryUrl:   '/static/heattwin3d/summary.json',
  *     lang: 'de',            // 'de' | 'en'
  *   });
  *   // app.setLang('en'); app.setYear(2035); app.destroy();
  *
- * LoD2 city model (Deliverable D1, output of `xplan3d lod2`):
- *   lod2BaseUrl: '/static/xplan3d/lod2'   // loads summary.json + tileset_ellipsoid.json | tileset.json
+ * LoD2 city model (Deliverable D1, output of `heattwin3d lod2`):
+ *   lod2BaseUrl: '/static/heattwin3d/lod2'   // loads summary.json + tileset_ellipsoid.json | tileset.json
  *   terrainUrl:  'https://…/layer.json-dir' // optional quantized-mesh terrain (CesiumTerrainProvider)
  *   // app.setColorBy('lod2_pv'); app.setTerrain('ellipsoid'); app.setSun({on: true, hour: 15});
  * Set envelopesUrl / buildingsUrl / summaryUrl to null to show the LoD2 model alone.
  *
- * 3D heat-planning layers (Deliverable D3, output of `xplan3d heat3d`):
- *   heat3dBaseUrl: '/static/xplan3d/heat3d' // network/, probes/, subsurface/, drilling_zones.json, summary.json
+ * 3D heat-planning layers (Deliverable D3, output of `heattwin3d heat3d`):
+ *   heat3dBaseUrl: '/static/heattwin3d/heat3d' // network/, probes/, subsurface/, drilling_zones.json, summary.json
  *   // app.setHeatYear(2035); app.setUnderground(true); app.setColorBy('lod2_scenario');
  *
  * CesiumJS is taken from window.Cesium if already present, otherwise loaded
@@ -456,7 +456,7 @@ const I18N_UI = {
     line_density_mwh_m_a: 'Linear heat density', co2: 'Heating CO₂ emissions (whole town)',
     fit_passt_tiefer: 'only with probes > 100 m (notification under the Federal Mining Act)',
     path_netz_option: 'Network option (area under review) – connected', path_netz_option_later: 'Network option (area under review) – later',
-    trenchOpt: 'optional (areas under review)', optional: 'optional (area under review)',
+    trenchOpt: 'optional (areas under review)', lcohDez: 'Levelised cost of heat, decentralised', optional: 'optional (area under review)',
     h3Subsurface: 'Water protection zones (subsurface)', envelopes: 'Regulatory building envelopes (B-Plan)',
     h3Network: 'Heat network build-out (scenario)', titleLod2: 'City model & planning law in 3D',
   },
@@ -528,11 +528,11 @@ const NODATA_KEYS = new Set(['z_max', 'height_limit_min_m', 'height_limit_max_m'
 function loadCesium(base) {
   if (window.Cesium) return Promise.resolve(window.Cesium);
   window.CESIUM_BASE_URL = base;
-  if (!document.querySelector('link[data-xplan3d-cesium]')) {
+  if (!document.querySelector('link[data-heattwin3d-cesium]')) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = `${base}Widgets/widgets.css`;
-    css.dataset.xplan3dCesium = '1';
+    css.dataset.heattwin3dCesium = '1';
     document.head.appendChild(css);
   }
   return new Promise((resolve, reject) => {
@@ -563,7 +563,7 @@ function quantileBreaks(values, n) {
   return [...new Set(out)];
 }
 
-const STYLE_ID = 'xplan3d-style-v2';
+const STYLE_ID = 'heattwin3d-style-v2';
 // Dark theme applies to the UI only - the basemap / 3D canvas is never filtered.
 const CSS = `
 .x3d-root{position:relative;width:100%;height:100%;overflow:hidden;color-scheme:dark;
@@ -741,7 +741,7 @@ const CSS = `
 `;
 
 // ------------------------------------------------------------------ main
-export async function mountXPlan3D(container, options = {}) {
+export async function mountHeatTwin3D(container, options = {}) {
   const opts = {
     envelopesUrl: 'envelopes/tileset.json',
     buildingsUrl: 'buildings/tileset.json',
@@ -755,7 +755,7 @@ export async function mountXPlan3D(container, options = {}) {
     terrainCredit: '',
     basemapTerrain: true,      // offer the basemap.de preset in the terrain list (off by default)
     lod2MaxSse: 16,
-    heat3dBaseUrl: null,       // D3 layers (xplan3d heat3d output); optional
+    heat3dBaseUrl: null,       // D3 layers (heattwin3d heat3d output); optional
     tour: true,                // guided tour on the first visit (remembered in localStorage)
     syncUrl: false,            // write ?lang= into the address on language change even if absent
     ...options,
@@ -851,7 +851,7 @@ export async function mountXPlan3D(container, options = {}) {
   }
   let buildings = opts.buildingsUrl ? await loadTileset(opts.buildingsUrl) : null;
   let envelopes = opts.envelopesUrl ? await loadTileset(opts.envelopesUrl) : null;
-  // B-Plan layers exist in a terrain variant (xplan3d heat3d: placed on the local ground)
+  // B-Plan layers exist in a terrain variant (heattwin3d heat3d: placed on the local ground)
   const planTerrain = !!state.summary?.georeference?.terrain_variant;
   async function swapTileset(old, url) {
     const show = old ? old.show : true;
@@ -1362,7 +1362,7 @@ export async function mountXPlan3D(container, options = {}) {
     });
     const scroll = el('div', { class: 'x3d-scroll' }, ...secs,
       ...state.errors.map((msg) => el('div', { class: 'x3d-err' }, `${t('loadError')}: ${msg}`)));
-    side.replaceChildren(scroll, el('div', { class: 'x3d-foot' }, el('span', {}, t('builtWith')), el('span', {}, `XPlan3D`)));
+    side.replaceChildren(scroll, el('div', { class: 'x3d-foot' }, el('span', {}, t('builtWith')), el('span', {}, `HeatTwin3D`)));
     renderTop();
   }
   function renderSun() { renderControls(); }
@@ -1506,7 +1506,7 @@ export async function mountXPlan3D(container, options = {}) {
         b.probe_fit && b.probe_fit !== 'nicht_relevant' ? [t('probe_fit'), fitBadge(b.probe_fit)] : null,
         b.probes_needed > 0 ? [t('probes_placed'), String(b.probes_needed)] : null,
         area ? [t('heat_area_id'), `${area.area_id} – ${area.name}`] : null,
-        area ? [t('areaVerdict'), area.status || area.verdict || ''] : null,
+        area ? [t('areaVerdict'), areaVerdict(area)] : null,
       ].filter(Boolean))] });
     }
     secs.push({ title: t('allFigures'), open: !pk && !face, body: [table([
@@ -1536,6 +1536,21 @@ export async function mountXPlan3D(container, options = {}) {
     });
   }
 
+  // area verdict / supply come from the German heat-planning model: English via the verdict key and a term list
+  const VERDICT_EN = {
+    netz_tendenz: 'A heat network is cheaper on average, but the cost ranges overlap – needs a feasibility study',
+    dezentral_tendenz: 'Dense enough for a network, but economic only with a low-cost heat source – check sources',
+    netz: 'Heat network recommended', dezentral: 'Decentralised supply recommended',
+  };
+  function areaVerdict(a) {
+    if (lang === 'de') return a.status || a.verdict || '';
+    return VERDICT_EN[a.verdict] || a.status || a.verdict || '';
+  }
+  function areaSupply(a) {
+    if (!a.supply || lang === 'de') return a.supply || '';
+    return a.supply.replace(/Groß-WP/g, 'large-scale heat pump').replace(/Elektrodenkessel/g, 'electrode boiler')
+      .replace(/Abwärme/g, 'waste heat').replace(/Biomasse/g, 'biomass').replace(/Solarthermie/g, 'solar thermal');
+  }
   function renderH3Info(kind, p) {
     const f = nf();
     const audit = () => provenance([[t('confidence'), p.confidence ? confidenceBadge(p.confidence) : t('none')], [t('source'), fmt('source', p.source)]], p.data_gap);
@@ -1551,8 +1566,8 @@ export async function mountXPlan3D(container, options = {}) {
           [fmt('connected_buildings', p.connected_buildings), t('kpiBuild')], [fmt('connected_heat_mwh_a', p.connected_heat_mwh_a), t('kpiConn')],
         ],
         sections: [{ title: t('areaVerdict'), open: true, body: table([
-          [t('areaVerdict'), area.status || area.verdict || t('none')],
-          [t('areaSupply'), area.supply || t('none')],
+          [t('areaVerdict'), areaVerdict(area) || t('none')],
+          [t('areaSupply'), areaSupply(area) || t('none')],
           area.lcoh_net_eur_mwh ? [t('lcohNet'), `${f.format(area.lcoh_net_eur_mwh)} €/MWh`] : null,
           area.lcoh_dez_eur_mwh ? [t('lcohDez'), `${f.format(area.lcoh_dez_eur_mwh)} €/MWh`] : null,
           [el('span', {}, t('build_year'), A()), `${p.build_year}${p.optional ? ` – ${t('optional')}` : ''}`],

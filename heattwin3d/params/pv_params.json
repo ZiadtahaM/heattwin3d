@@ -1,5 +1,5 @@
 {
-  "$comment": "XPlan3D LoD2 roof-face PV screening model v1. Every value is a parameter, not a measurement. status: assumption = chosen by us, not verified for the site; convention = modelling convention. Edit this file (or pass --pv-params) to change the model; the values used are copied into lod2/summary.json.",
+  "$comment": "HeatTwin3D LoD2 roof-face PV screening model v1. Every value is a parameter, not a measurement. status: assumption = chosen by us, not verified for the site; convention = modelling convention. Edit this file (or pass --pv-params) to change the model; the values used are copied into lod2/summary.json.",
   "model": "pv_v1_no_shading",
   "ASSUMPTION": true,
   "description": "Per LoD2 roof face: suitable if area >= min_face_area_m2, tilt <= max_tilt_deg and (tilt <= flat_tilt_deg or the face does not point north, i.e. azimuth outside north +/- north_exclusion_half_width_deg). Yield = area_m2 * module_coverage * kwp_per_m2 * specific_yield(tilt class, azimuth sector). No shading, no obstacles (chimneys, dormers, windows), no structural or heritage checks. A screening indicator for heat planning, not a solar cadastre.",

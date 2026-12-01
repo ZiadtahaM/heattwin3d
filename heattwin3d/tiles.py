@@ -32,7 +32,7 @@ def write_tileset(out_dir: Path, frame: LocalFrame, builder: MeshBuilder, class_
     box = bounding_box(enu)
     diag = float(np.linalg.norm(enu.max(axis=0) - enu.min(axis=0)))
     tileset = {
-        "asset": {"version": "1.1", "generator": f"XPlan3D {__version__}", "extras": extras},
+        "asset": {"version": "1.1", "generator": f"HeatTwin3D {__version__}", "extras": extras},
         # Tileset error: large enough that the root is always selected when in view.
         "geometricError": round(max(diag, 1.0), 2),
         "root": {
