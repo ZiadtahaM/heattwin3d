@@ -306,6 +306,18 @@
           "required": true,
           "description": "Parcel area minus boundary strip and building footprints (+ clearance)."
         },
+        "lon": {
+          "type": "SCALAR",
+          "componentType": "FLOAT64",
+          "required": true,
+          "description": "Longitude WGS84 of the field centre (lets a viewer show only nearby fields)."
+        },
+        "lat": {
+          "type": "SCALAR",
+          "componentType": "FLOAT64",
+          "required": true,
+          "description": "Latitude WGS84 of the field centre."
+        },
         "source": {
           "type": "STRING",
           "required": true,

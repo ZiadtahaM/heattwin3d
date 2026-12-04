@@ -145,6 +145,8 @@ HEAT3D_SCHEMA = {
             "coverage_share": _n("FLOAT32", "Share of the needed borehole length the placed probes provide (<= 1)."),
             "parcel_area_m2": _n("FLOAT32", "Parcel area (ALKIS)."),
             "free_area_m2": _n("FLOAT32", "Parcel area minus boundary strip and building footprints (+ clearance)."),
+            "lon": _n("FLOAT64", "Longitude WGS84 of the field centre (lets a viewer show only nearby fields)."),
+            "lat": _n("FLOAT64", "Latitude WGS84 of the field centre."),
             **_AUDIT}},
         "HeatSource": {"description": "Heat source for the heat network (reported waste heat, wastewater plant).",
                        "properties": {
@@ -814,7 +816,8 @@ def build_heat3d(args) -> int:
                                       "status": a.get("status"), "supply": a.get("supply"),
                                       "lcoh_net_eur_mwh": a.get("lcoh_net_eur_mwh"),
                                       "lcoh_dez_eur_mwh": a.get("lcoh_dez_eur_mwh")} for a in areas]},
-        "probes": {"fields": len(fields),
+        "probes": {"fields": len(fields), "focus_lonlat": True,
+                   "kind": "potential: ground-source heat pump assumed for every heated building outside the network scenario",
                    "probes_placed": int(sum(f["rec"]["probes_placed"] for f in fields)),
                    "by_fit": {k: {"fields": sum(1 for f in fields if f["rec"]["probe_fit"] == k),
                                   "buildings": sum(len(f["buildings"]) for f in fields if f["rec"]["probe_fit"] == k),
@@ -887,6 +890,7 @@ def _probe_fields(args, blds, P, ground, zone_attr, gaps_common, log) -> list:
     spacing, edge, clear = Pp["spacing_m"], Pp["parcel_boundary_m"], Pp["building_clearance_m"]
     dmax, ddeep, dmin = Pp["max_depth_m"], Pp["max_depth_deep_m"], Pp["min_depth_m"]
     fields = []
+    to_wgs = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
 
     def one(bs, parcel):
         heat = sum(b["heat"] for b in bs)
@@ -961,6 +965,8 @@ def _probe_fields(args, blds, P, ground, zone_attr, gaps_common, log) -> list:
                "coverage_share": round(min(1.0, n * depth / need_len), 3) if need_len else 1.0,
                "parcel_area_m2": round(float(parcel["geometry"].area), 1) if parcel is not None else 0.0,
                "free_area_m2": round(free_area, 1),
+               "lon": round(float(to_wgs.transform(*pos.mean(0))[0]), 7),
+               "lat": round(float(to_wgs.transform(*pos.mean(0))[1]), 7),
                "source": f"ALKIS Flurstücke + LoD2 (LGL, dl-de/by-2-0) | heat demand: Wärmeatlas BW (calibrated) | "
                          f"{zone_attr} | sizing rules: VDI 4640 Blatt 2",
                "confidence": "medium", "data_gap": " | ".join([*gaps, *gaps_common])}

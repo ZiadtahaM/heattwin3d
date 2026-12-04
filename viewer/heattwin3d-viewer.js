@@ -203,7 +203,7 @@ const I18N = {
     borehole_length_m: 'benötigte Bohrlänge', probes_placed: 'Sonden auf dem Flurstück', probes_fit_max: 'freie Sondenplätze (6-m-Raster)',
     coverage_share: 'Deckung der Bohrlänge', parcel_area_m2: 'Flurstücksfläche', free_area_m2: 'freie Fläche',
     probeRule: 'Regeln: 6 m Sondenabstand (VDI 4640), 3 m zur Flurstücksgrenze, 1 m zu Gebäuden; 50 W/m bei 1800 h (VDI 4640 Standardwert, Geologie nicht geprüft).',
-    h3Group: 'Wärmeplanung 3D', h3Network: 'Wärmenetz-Ausbau (Szenario)', h3Probes: 'Erdwärmesonden',
+    h3Group: 'Wärmeplanung 3D', h3Network: 'Wärmenetz-Ausbau (Szenario)', h3Probes: 'Erdwärmesonden (Potenzial)',
     h3Subsurface: 'Wasserschutzgebiete (Untergrund)', underground: 'Untergrund-Ansicht (Gelände durchsichtig)',
     flyUnder: 'Blick unter die Stadt', lod2_scenario: 'Wärmewende-Szenario (Jahr)', grpScenario: 'Wärmeplanung',
     wende: 'Wärmewende 2025–2045', tabWende: 'Wärmewende', tabBplan: 'Neubau (B-Plan)',
@@ -220,7 +220,7 @@ const I18N = {
     drill_frei: 'keine WSG-Zone (Geologie nicht geprüft)', drill_pruefen: 'WSG Zone III: Einzelfallprüfung',
     drill_eingeschraenkt: 'WSG Zone IIB: i. d. R. unzulässig', drill_verboten: 'WSG Zone I/II: ausgeschlossen',
     legendScenario: 'Versorgungspfad der Gebäude im Jahr', legendNetwork: 'Trassen nach Ausbaujahr', stageOption: 'Option 2045',
-    legendProbes: 'Erdwärmesonden je Flurstück (echte Lage und Tiefe):',
+    legendProbes: 'Erdwärmesonden je Flurstück – Potenzial, keine bestehenden Sonden (berechnete Lage und Tiefe):',
     h3Info: 'Wärmeplanung (Szenario)', heat_path: 'Versorgungspfad', connect_year: 'Netzanschluss im Jahr',
     drill_class: 'Erdwärmesonde (WSG)', probes_needed: 'Sonden nötig (Annahme)', heat_area_id: 'Wärmeversorgungsgebiet',
     seg: 'Wärmenetz-Trasse', probe: 'Erdwärmesondenfeld', zoneWsg: 'Wasserschutzgebietszone',
@@ -365,7 +365,7 @@ const I18N = {
     borehole_length_m: 'Borehole length needed', probes_placed: 'Probes on the parcel', probes_fit_max: 'Free probe positions (6 m grid)',
     coverage_share: 'Share of the length covered', parcel_area_m2: 'Parcel area', free_area_m2: 'Free area',
     probeRule: 'Rules: 6 m between probes (VDI 4640), 3 m to the parcel boundary, 1 m to buildings; 50 W/m at 1800 h (VDI 4640 standard value, geology not checked).',
-    h3Group: 'Heat planning in 3D', h3Network: 'Heat network expansion (scenario)', h3Probes: 'Borehole heat exchangers',
+    h3Group: 'Heat planning in 3D', h3Network: 'Heat network expansion (scenario)', h3Probes: 'Borehole heat exchangers (potential)',
     h3Subsurface: 'Water protection zones (underground)', underground: 'Underground view (transparent ground)',
     flyUnder: 'Look below the city', lod2_scenario: 'Heat transition scenario (year)', grpScenario: 'Heat planning',
     wende: 'Heat transition 2025–2045', tabWende: 'Heat transition', tabBplan: 'New build (B-Plan)',
@@ -382,7 +382,7 @@ const I18N = {
     drill_frei: 'no protection zone (geology not checked)', drill_pruefen: 'Zone III: case-by-case permit',
     drill_eingeschraenkt: 'Zone IIB: as a rule not permitted', drill_verboten: 'Zone I/II: excluded',
     legendScenario: 'Supply path of the buildings in', legendNetwork: 'Trenches by build year', stageOption: 'option 2045',
-    legendProbes: 'Borehole fields per parcel (actual position and depth):',
+    legendProbes: 'Borehole fields per parcel – potential, not existing probes (computed position and depth):',
     h3Info: 'Heat planning (scenario)', heat_path: 'Supply path', connect_year: 'Network connection in',
     drill_class: 'Borehole (protection zone)', probes_needed: 'Probes needed (assumption)', heat_area_id: 'Heat supply area',
     seg: 'Heat network trench', probe: 'Borehole field', zoneWsg: 'Water protection zone',
@@ -439,6 +439,7 @@ const I18N_UI = {
     profileHint: 'Linie mit zwei oder mehr Punkten zeichnen, Doppelklick berechnet das Profil.', pSurface: 'Oberfläche (Gebäude, Gelände)',
     pGround: 'Gelände (basemap.de)', pLength: 'Länge', pGroundRange: 'Gelände', pUpDown: 'Anstieg / Gefälle',
     pNoteTerrain: 'Höhen in m NHN (Gelände: basemap.de DGM, Näherung über konstanten Geoid-Offset).',
+    probeFocus: 'Nur Umgebung zeigen (150 m um Auswahl bzw. Bildmitte)',
     pNoteEllipsoid: 'Ohne Gelände: Höhen über dem eigenen Gelände (Gelände = 0 m). Für echte Höhen über NHN unter „Ansicht & Gelände“ das basemap.de-Gelände wählen.',
     shareHint: 'Der Link öffnet genau diese Ansicht: Blickwinkel, Einfärbung, Jahr und Ebenen.', copyLink: 'Link kopieren',
     copied: 'Link kopiert.', copyManual: 'Link markiert – mit Strg/⌘+C kopieren.', shareNative: 'Teilen …',
@@ -487,6 +488,7 @@ const I18N_UI = {
     profileHint: 'Draw a line with two or more points, double-click computes the profile.', pSurface: 'Surface (buildings, terrain)',
     pGround: 'Terrain (basemap.de)', pLength: 'Length', pGroundRange: 'Terrain', pUpDown: 'Ascent / descent',
     pNoteTerrain: 'Heights in m above sea level (NHN; terrain: basemap.de DEM, approximated with a constant geoid offset).',
+    probeFocus: 'Only nearby (150 m around the selection or view centre)',
     pNoteEllipsoid: 'Without terrain, heights are above the local ground (ground = 0 m). For real heights above sea level choose the basemap.de terrain under “View & terrain”.',
     shareHint: 'The link opens exactly this view: camera, colouring, year and layers.', copyLink: 'Copy link',
     copied: 'Link copied.', copyManual: 'Link selected – press Ctrl/⌘+C to copy.', shareNative: 'Share …',
@@ -715,6 +717,7 @@ const CSS = `
 .x3d-tbl td{padding:5px 0;border-bottom:1px solid var(--x-line);vertical-align:top;color:var(--x-mute)}
 .x3d-tbl tr:last-child td{border-bottom:0}
 .x3d-tbl td:first-child{width:44%;padding-right:10px}
+.x3d-subrow{margin:-4px 0 2px 18px;font-size:12px;color:var(--x-mute)}
 .x3d-tbl td:last-child{text-align:left;padding-left:0;font-variant-numeric:tabular-nums;word-break:break-word;color:var(--x-fg)}
 .x3d-ztbl{width:100%;border-collapse:collapse;font-size:11.5px}.x3d-ztbl th{color:var(--x-mute);font-weight:600;text-align:left}
 .x3d-ztbl td,.x3d-ztbl th{padding:4px 6px 4px 0;border-bottom:1px solid var(--x-line);vertical-align:top}
@@ -1015,6 +1018,21 @@ export async function mountHeatTwin3D(container, options = {}) {
       await viewer.dataSources.add(zonesDs);
     } catch (e) { state.errors.push(`drilling_zones.json: ${e.message || e}`); }
   }
+  // probes near the selection or the view centre (see the tools block); 'true' when off or without field centres
+  function probeShowExpr() {
+    if (state.probeFocus === false || !H3?.probes?.focus_lonlat) return 'true';
+    let ll = state.selected ? state.focusLL : null;
+    if (!ll) {
+      try {
+        const cv = viewer.scene.canvas;
+        const p = viewer.camera.pickEllipsoid(new Cesium.Cartesian2(cv.clientWidth / 2, cv.clientHeight / 2));
+        const c = p ? Cesium.Cartographic.fromCartesian(p) : viewer.camera.positionCartographic;
+        ll = [Cesium.Math.toDegrees(c.longitude), Cesium.Math.toDegrees(c.latitude)];
+      } catch { return 'true'; }
+    }
+    const r = 150, dLat = r / 111320, dLon = r / (111320 * Math.cos(Cesium.Math.toRadians(ll[1])));
+    return `abs(\${lon} - ${ll[0].toFixed(7)}) <= ${dLon.toFixed(7)} && abs(\${lat} - ${ll[1].toFixed(7)}) <= ${dLat.toFixed(7)}`;
+  }
   function h3Style() {
     const Y = state.h3Year;
     const c = (hex, a = 1.0) => `color("${hex}", ${a})`;
@@ -1026,7 +1044,7 @@ export async function mountHeatTwin3D(container, options = {}) {
           ['true', c(STAGE_COLORS[2040])]] } });
     }
     if (h3.probes) {
-      h3.probes.style = new Cesium.Cesium3DTileStyle({ color: { conditions: [
+      h3.probes.style = new Cesium.Cesium3DTileStyle({ show: probeShowExpr(), color: { conditions: [
         ...Object.entries(FIT_COLORS).map(([k, v]) => [`\${probe_fit} === "${k}"`, c(v)]), ['true', c('#9ca3af')]] } });
     }
     if (h3.sources) {
@@ -1187,6 +1205,7 @@ export async function mountHeatTwin3D(container, options = {}) {
         kind: (lod2 && picked.tileset === lod2) ? 'lod2' : (h3k ? `h3_${h3k}` : (picked.tileset === envelopes ? 'zone' : 'building')),
         face: (lod2 && picked.tileset === lod2 && lod2.featureIdLabel === 'roof_surface') };
       picked.color = Cesium.Color.fromCssColorString('#22d3ee').withAlpha(0.9);
+      state.focusLL = focusFromPick(picked, ev.position);
     } else if (zonesDs && picked?.id instanceof Cesium.Entity && zonesDs.entities.contains(picked.id)) {
       const pr = picked.id.properties;
       const props = {};
@@ -1195,6 +1214,7 @@ export async function mountHeatTwin3D(container, options = {}) {
     }
     renderInfo();
     renderScenario();
+    refreshProbeFocus();
     viewer.scene.requestRender();
   }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
@@ -1355,7 +1375,10 @@ export async function mountHeatTwin3D(container, options = {}) {
         on ? modeLegend() : null,
         lbl(t('layersLbl')),
         h3Row('network', t('h3Network'), STAGE_COLORS[2030]), h3Row('sources', t('h3Sources'), SOURCE_COLORS.abwaerme),
-        h3Row('probes', t('h3Probes'), FIT_COLORS.passt), h3Row('subsurface', t('h3Subsurface'), DRILL_COLORS.pruefen),
+        h3Row('probes', t('h3Probes'), FIT_COLORS.passt),
+        h3.probes?.show && H3?.probes?.focus_lonlat ? el('div', { class: 'x3d-subrow' }, toggleRow(t('probeFocus'), state.probeFocus !== false, (v) => {
+          state.probeFocus = v; h3Style(); renderControls(); viewer.scene.requestRender(); })) : null,
+        h3Row('subsurface', t('h3Subsurface'), DRILL_COLORS.pruefen),
         toggleRow(t('underground'), state.under, (v) => setUnderground(v)),
         el('button', { class: 'x3d-btn', onclick: () => flyUnder() }, svgIcon('dive', 15), t('flyUnder')),
         state.under ? el('div', { class: 'x3d-note' }, t('undergroundHint')) : null,
@@ -2158,7 +2181,7 @@ export async function mountHeatTwin3D(container, options = {}) {
     // the building's tile may still be loading: look for the feature for up to 6 s
     for (let i = 0; i < 20; i++) {
       const f = findBuilding(h.id);
-      if (f) { selectFeature(f); return; }
+      if (f) { selectFeature(f, [h.lon, h.lat]); return; }
       viewer.scene.requestRender();
       await new Promise((r) => setTimeout(r, 300));
     }
@@ -2179,11 +2202,12 @@ export async function mountHeatTwin3D(container, options = {}) {
     }
     return null;
   }
-  function selectFeature(f) {
+  function selectFeature(f, ll) {
     clearSelection();
+    state.focusLL = ll || null;
     state.selected = { feature: f, color: Cesium.Color.clone(f.color), kind: 'lod2', face: lod2.featureIdLabel === 'roof_surface' };
     f.color = Cesium.Color.fromCssColorString('#22d3ee').withAlpha(0.9);
-    renderInfo(); renderScenario(); viewer.scene.requestRender();
+    renderInfo(); renderScenario(); refreshProbeFocus(); viewer.scene.requestRender();
   }
 
   // ---------------------------------------------------------------- picking points (measure, profile)
@@ -2616,6 +2640,25 @@ export async function mountHeatTwin3D(container, options = {}) {
     const toHM = (mins) => { const x = ((mins % 1440) + 1440) % 1440; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(Math.round(x % 60)).padStart(2, '0')}`; };
     return [toHM(720 - 4 * (lon + ha) - eqt + tz * 60), toHM(720 - 4 * (lon - ha) - eqt + tz * 60)];
   }
+
+  // ---------------------------------------------------------------- probes around the selection / view centre
+  // The probe layer is a POTENTIAL (every heated building outside the network scenario with a ground-source heat
+  // pump, ~16 000 probes in Ehingen). All at once they hide each other, so by default only the fields within
+  // 150 m of the selected object - or of the view centre when nothing is selected - are drawn.
+  function focusFromPick(picked, pos) {
+    try {
+      const lon = picked?.getProperty?.('lon'), lat = picked?.getProperty?.('lat');
+      if (Number.isFinite(lon) && Number.isFinite(lat)) return [lon, lat];
+      const p = viewer.scene.pickPosition(pos);
+      if (!p) return null;
+      const c = Cesium.Cartographic.fromCartesian(p);
+      return [Cesium.Math.toDegrees(c.longitude), Cesium.Math.toDegrees(c.latitude)];
+    } catch { return null; }
+  }
+  function refreshProbeFocus() {
+    if (h3.probes?.show && state.probeFocus !== false && H3?.probes?.focus_lonlat) { h3Style(); viewer.scene.requestRender(); }
+  }
+  viewer.camera.moveEnd.addEventListener(() => { if (!state.selected) refreshProbeFocus(); });
   function renderAll() { renderControls(); renderInfo(); renderScenario(); renderMapCtl(); }
   function setLang(l) {
     if (!I18N[l]) return;

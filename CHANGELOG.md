@@ -8,6 +8,9 @@
   tile by its median ground, which let buildings on slopes float or sink and look shifted from the side. The
   heat layers (network, probes, protection zones, sources) follow the same rule.
 - **Feature card:** values are left-aligned.
+- **Borehole layer is labelled as a potential:** the probes are computed for every heated building outside the
+  network scenario, not existing boreholes. They are drawn thinner (0.25 m instead of 0.6 m) and, by default, only
+  within 150 m of the selection or the view centre (switch in the layer list). Probe fields carry `lon` / `lat`.
 - **Viewer tools:** address search, measure (distance, area, height difference), height profile, share this view
   (link restores camera, colour mode, year, layers, underground view, terrain), image export (PNG with title,
   legend and data credits) and print / PDF.
