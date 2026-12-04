@@ -2275,7 +2275,7 @@ export async function mountHeatTwin3D(container, options = {}) {
     const kv = (k, v) => el('div', { class: 'x3d-kv' }, el('span', {}, k), el('b', {}, v));
     const rows = [];
     if (r && TOOL.mode === 'dist') {
-      rows.push(kv(t('mTotal'), fmtM(r.d3)), kv(t('mHoriz'), fmtM(r.d2)), kv(t('mHeight'), `${r.dh >= 0 ? '+' : '−'}${fmtM(Math.abs(r.dh))}`));
+      rows.push(kv(t('mTotal'), fmtM(r.d3)), kv(t('mHoriz'), fmtM(r.d2)), kv(t('mHeight'), `${Math.round(Math.abs(r.dh) * 10) === 0 ? '' : r.dh > 0 ? '+' : '−'}${fmtM(Math.abs(r.dh))}`));
     }
     if (r && TOOL.mode === 'area') {
       rows.push(r.area != null ? kv(t('mArea'), fmtA(r.area)) : null, r.perim != null ? kv(t('mPerim'), fmtM(r.perim)) : null);
@@ -2311,9 +2311,12 @@ export async function mountHeatTwin3D(container, options = {}) {
     // surface = highest rendered surface (buildings, terrain); planning volumes and measurement lines excluded
     const exclude = [h3?.subsurface, h3?.probes, h3?.network, h3?.sources, envelopes].filter(Boolean);
     let surf = null;
+    // hide our own line while sampling, otherwise the samples hit the drawn polyline instead of the roofs
+    const dsShown = measureDs.show;
+    measureDs.show = false;
     try {
       surf = (await viewer.scene.sampleHeightMostDetailed(cartos.map((c) => c.clone()), exclude)).map((c) => (Number.isFinite(c?.height) ? c.height : null));
-    } catch { surf = null; }
+    } catch { surf = null; } finally { measureDs.show = dsShown; viewer.scene.requestRender(); }
     const off = terrainOn ? geoidOffset : 0;
     // the surface never lies below the ground (samples that miss every object fall back to the ground)
     const base = cartos.map((c, i) => (ground ? ground[i] : 0));
@@ -2533,8 +2536,8 @@ export async function mountHeatTwin3D(container, options = {}) {
       }
     }
     // footer: data credits as shown in the viewer
-    const credits = (viewer.cesiumWidget.creditContainer?.innerText || '').split(/\n+/).map((x) => x.trim())
-      .filter((x) => x && !/^(data attribution|datenquellen?)$/i.test(x)).join(' · ');
+    const credits = (viewer.cesiumWidget.creditContainer?.innerText || '').replace(/data attribution|datenquellen?(?![:\w])/gi, '\n')
+      .split(/\n+/).map((x) => x.trim().replace(/[·,;]+$/, '').trim()).filter(Boolean).join(' · ');
     g.fillStyle = '#97a1b3'; g.font = font(10.5);
     g.fillText(`${credits ? `${credits} · ` : ''}${t('exportFoot')}`.slice(0, 260), 16 * s, head + Hm + foot / 2);
     return cv;
