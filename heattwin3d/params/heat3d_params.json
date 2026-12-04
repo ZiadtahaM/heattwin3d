@@ -41,9 +41,10 @@
     "max_depth_m": 100.0,
     "max_depth_deep_m": 200.0,
     "min_depth_m": 30.0,
-    "radius_vis_m": 0.6,
+    "radius_vis_m": 0.25,
+    "radius_vis_note": "Drawn radius; a real borehole is about 0.15 m wide. Kept slightly thicker so single probes stay visible.",
     "blocked_stub_m": 12.0,
-    "note": "Rules, not estimates of the data: borehole length = Q * (1 - 1/SPF) / (W/m * h/a); 50 W/m at 1800 h/a is the VDI 4640 Blatt 2 standard value for average ground (no open geology in BW). Probes are placed on the free area of the ALKIS parcel (parcel minus boundary strip minus LoD2 footprints + clearance) on a grid with the VDI 4640 minimum spacing of 6 m; 3 m to the parcel boundary is a common recommendation (e.g. Bavarian State Office for Environment), some districts require 5 m. Deeper than 100 m needs a notification under BBergG § 127.",
+    "note": "Rules, not estimates of the data: borehole length = Q * (1 - 1/SPF) / (W/m * h/a); 50 W/m at 1800 h/a is the VDI 4640 Blatt 2 standard value for average ground (no open geology in BW). Probes are placed on the free area of the ALKIS parcel (parcel minus boundary strip minus LoD2 footprints + clearance) on a grid with the VDI 4640 minimum spacing of 6 m; 3 m to the parcel boundary is a common recommendation (e.g. Bavarian State Office for Environment), some districts require 5 m. Deeper than 100 m needs a notification under BBergG § 127. POTENTIAL, not existing probes: every heated building outside the heat-network scenario is assumed to use a ground-source heat pump.",
     "sources": [
       "VDI 4640 Blatt 2 (2019)",
       "Senatsverwaltung Berlin, Merkblatt Geothermie: 6 m minimum spacing per VDI 4640",
