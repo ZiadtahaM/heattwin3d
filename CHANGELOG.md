@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Buildings stand on their footprints:** the viewer starts with the basemap.de terrain (BKG, CC BY 4.0) and
+  falls back to the flat model if the service does not answer. The flat model (`tileset_ellipsoid.json`, new
+  `tiles_flat/`) now sets every building with its own ground onto the map plane, instead of lowering each 1 km
+  tile by its median ground, which let buildings on slopes float or sink and look shifted from the side. The
+  heat layers (network, probes, protection zones, sources) follow the same rule.
+- **Feature card:** values are left-aligned.
 - **Viewer tools:** address search, measure (distance, area, height difference), height profile, share this view
   (link restores camera, colour mode, year, layers, underground view, terrain), image export (PNG with title,
   legend and data credits) and print / PDF.

@@ -285,10 +285,21 @@ def test_lod2_end_to_end(tmp_path, gml_dir):
     grp = ts["root"]["children"][0]
     assert grp["extras"]["delivery_tile"] == "LoD2_32_553_5348_2_bw"
     leaf, leaf_e = grp["children"][0], te["root"]["children"][0]["children"][0]
-    assert leaf["content"]["uri"] == leaf_e["content"]["uri"] == "tiles/LoD2_32_553_5348_1_BW.glb"
-    # terrain variant: origin at median ground NHN + offset; ellipsoid variant: origin at h = 0
+    assert leaf["content"]["uri"] == "tiles/LoD2_32_553_5348_1_BW.glb"
+    assert leaf_e["content"]["uri"] == "tiles_flat/LoD2_32_553_5348_1_BW.glb"
+    # terrain variant: origin at median ground NHN + offset; flat variant: origin at h = 0
     shift = np.linalg.norm(np.array(leaf["transform"][12:15]) - np.array(leaf_e["transform"][12:15]))
     assert shift == pytest.approx(Z0 + 48.0, abs=1e-3)       # both buildings' ground at 510 m NHN
+    # flat variant: every building's lowest point lies on the ellipsoid (= the 2D basemap)
+    from pyproj import Transformer
+    jf, bf = read_glb((out / leaf_e["content"]["uri"]).read_bytes())
+    pf = jf["meshes"][0]["primitives"][0]
+    enu = gltf_to_enu(accessor_array(jf, bf, pf["attributes"]["POSITION"]).astype(np.float64))
+    fid = accessor_array(jf, bf, pf["attributes"]["_FEATURE_ID_0"]).astype(np.int64)
+    m = np.array(leaf_e["transform"]).reshape(4, 4).T
+    ecef = enu @ m[:3, :3].T + m[:3, 3]
+    h = Transformer.from_crs("EPSG:4978", "EPSG:4979", always_xy=True).transform(*ecef.T)[2]
+    assert [float(h[fid == k].min()) for k in (0, 1)] == pytest.approx([0.0, 0.0], abs=0.01)
 
     js, binary = read_glb((out / leaf["content"]["uri"]).read_bytes())
     prim = js["meshes"][0]["primitives"][0]

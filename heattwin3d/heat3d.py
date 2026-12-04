@@ -21,8 +21,8 @@ source / confidence / data_gap on every feature):
                    the municipal heat-planning model, all parameters (ASSUMPTION) and provenance
 
 Every tileset exists twice like the LoD2 model: ``tileset.json`` (ellipsoidal heights = NHN + geoid
-offset, for a terrain provider) and ``tileset_ellipsoid.json`` (shifted per LoD2 1 km leaf like
-``lod2/tileset_ellipsoid.json``, for the bare ellipsoid). Ground heights come from the LoD2 building
+offset, for a terrain provider) and ``tileset_ellipsoid.json`` (flat: the local ground is height 0 on the
+bare ellipsoid, like ``lod2/tileset_ellipsoid.json``, so everything lines up with the 2D basemap). Ground heights come from the LoD2 building
 ground heights (inverse-distance interpolation) - no DGM is needed.
 """
 
@@ -295,7 +295,9 @@ class Heights:
         g = self.ground(x, y) if ground_nhn is None else np.asarray(ground_nhn, float)
         if mode == "terrain":
             return g + self.off + dz
-        return g - self.leaf_median(x, y) + dz
+        # flat variant (no terrain): the local ground is the map plane, so every object keeps its depth or
+        # height below / above its own ground and sits on the basemap like the flat LoD2 buildings
+        return np.zeros_like(g, dtype=float) + dz
 
 
 # ---------------------------------------------------------------- mesh primitives (local ENU, Z-up)
@@ -832,6 +834,9 @@ def build_heat3d(args) -> int:
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    from .lod2_build import write_flat_variant
+    fl = write_flat_variant(lod2_dir)      # after the enrichment, so the flat copies carry the new attributes
+    log(f"  LoD2 flat variant: {fl['leaves']} leaves, building bases on the map plane (max |base| {fl['max_base_m']} m)")
     log(f"  heat3d done in {summary['build_seconds']} s -> {out}")
     for y in years:
         log(f"    {y['year']}: {y['trench_km']} km (+{y['trench_km_optional']} opt.), "
