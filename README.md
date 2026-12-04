@@ -187,6 +187,31 @@ drawer and the card a bottom sheet. Only the interface is dark; the 3D scene and
 - **Tour:** `tour: false` (or `?tour=0` on `index.html`) skips the guided tour; it is shown once per browser
   (`localStorage` key `x3d-tour-v2`) and can be reopened with the **?** button.
 
+**Tools** (buttons below the map controls, one tool at a time, `Esc` closes):
+
+- **Find address:** searches `<lod2>/search_index.json` (written by `heattwin3d search-index --lod2 <dir>`, one
+  row per address with a house number), flies to the building and opens its card.
+- **Measure:** distance (3D length, horizontal length, height difference) and area (horizontal area, perimeter);
+  click points on buildings or ground, double-click to finish.
+- **Height profile:** draw a line; the profile shows the surface (buildings) and, with the basemap.de terrain
+  switched on, the terrain in m NHN with ascent and descent.
+- **Share this view:** a link with camera, colour mode, year, visible layers, underground view and terrain
+  (`?cam=lon,lat,height,heading,pitch&colorBy=…&yr=…&h3=…&und=1&ter=basemapde`); opening it restores the view.
+- **Image & print:** PNG of the current view with title, colour mode, year, legend and the data credits, or the
+  browser's print dialog (A4 landscape, save as PDF).
+- **Sun & shadows** (View & terrain): any day of the year and time of day (CET/CEST) with sunrise and sunset.
+
+**Heat data on photorealistic 3D Tiles (prototype).** `heattwin3d footprints --lod2 <dir> --out footprints.geojson
+[--bbox lon_min,lat_min,lon_max,lat_max]` writes the building footprints with heat demand, specific heat demand
+and confidence, read back from the LoD2 tiles. [`examples/photorealistic-heat/`](examples/photorealistic-heat/)
+drapes them onto Google Photorealistic 3D Tiles with CesiumJS classification (`ClassificationType.CESIUM_3D_TILE`);
+it needs a Cesium ion token or a Google Map Tiles API key.
+
+![Specific heat demand of the old town of Ehingen (Donau) draped onto Google Photorealistic 3D Tiles](docs/img/photorealistic_heat_ehingen.jpg)
+
+*Specific heat demand from official open data (LoD2: LGL Baden-Württemberg, heat demand: Wärmeatlas BW,
+dl-de/by-2-0) on Google Photorealistic 3D Tiles (imagery © Google). Prototype.*
+
 
 - CesiumJS **1.147.0** from jsDelivr (pinned). Pass `cesiumBaseUrl` to use a self-hosted copy (offline use or a
   strict CSP). No ion token: OSM tiles via `UrlTemplateImageryProvider`, `EllipsoidTerrainProvider`.
@@ -574,13 +599,16 @@ Verified in the build environment (Python 3.13, Node 22):
 
 ## 13. Roadmap (proposed grant deliverables)
 
-| Milestone | Duration | Deliverables |
+Six months, one checkable release per month:
+
+| Milestone | Month | Deliverable |
 |---|---|---|
-| **M1: Robust XPlanung ingest** | months 1–2 | XPlanung 5.x and 6.0, curves/arcs, `BP_Bereich` handling, GR/GF/BMZ, XPlanValidator integration, test corpus with real open plans (e.g. Baden-Württemberg/NRW open data) |
-| **M2: Scalable 3D Tiles** | months 2–4 | LoD2 CityGML input (**prototype done: D1**), implicit tiling and LOD for whole municipalities, GCG2016-based heights and DEM draping, published schema v1.0 of the Auditable 3D Tiles profile |
-| **M3: Viewer and integration** | months 3–5 | npm package for the viewer, 2D↔3D sync with Leaflet, integration in the Wärme-Kälte-Atlas (pilots Ehingen (Donau) and Lippstadt), accessibility review |
-| **M4: Heat-planning link** | months 5–7 | **prototype done: D3** (subsurface, boreholes, network scenario, LoD2 enrichment); next: GCG2016/DGM ground, geology layers where licensed, network routing instead of street lines, scenario export (CityGML/ADE, GeoPackage) |
-| **M5: Community and sustainability** | months 6–8 | documentation site, tutorials, examples with Cesium Sandcastle, conference talk, maintenance plan |
+| **M1 Release v1.0** | 1 | v1.0 on PyPI, documentation site, one command rebuilds the public Ehingen demo from the open source data |
+| **M2 Auditable 3D Tiles profile v1.0** | 2 | specification, JSON schemas, `heattwin3d check` for any tileset, feedback round in the Cesium community forum |
+| **M3 Scale** | 3 | 3D Tiles 1.1 implicit tiling and level of detail for a whole district (Alb-Donau-Kreis), local ground clipping to look at boreholes and protection zones below the surface, published load-time benchmark |
+| **M4 Second state** | 4 | Lippstadt (North Rhine-Westphalia) with the same commands and a documented data adapter |
+| **M5 XPlanung 6 + enrichment** | 5 | XPlanung 6 ingest of real open plans; `heattwin3d enrich` joins attributes by building ID into existing 3D Tiles 1.1, shown on the national basemap.de tiles |
+| **M6 Learn and share** | 6 | three tutorials (LoD2 → 3D Tiles; enriching tiles; heat planning on photorealistic 3D Tiles via Cesium ion), viewer as npm package, blog post, final report |
 
 ## 14. Repository layout
 
@@ -590,10 +618,12 @@ heattwin3d/        Python package (xplan.py parser, envelope.py rules, mesh.py e
                 pilot.py + pilot_build.py B-Plan pilot adapter, gpkg.py GeoPackage reader,
                 D1: citygml.py, lod2_geom.py, lod2_join.py, pv.py, lod2_build.py,
                 params/adv_codes.json + params/pv_params.json,
-                D3: heat3d.py + params/heat3d_params.json)
+                D3: heat3d.py + params/heat3d_params.json,
+                viewer files: search_index.py (address search), footprints.py (GeoJSON footprints))
 schema/         xplan_zone.schema.json (Auditable 3D Tiles profile), lod2_building.schema.json (D1),
                 heat3d.schema.json (D3)
 viewer/         index.html, heattwin3d-viewer.js (ES module)
+examples/       photorealistic-heat/ (heat data draped onto Google Photorealistic 3D Tiles)
 sample/         SYNTHETIC test data (+ generator script)
 tests/          pytest tests
 tools/          validate.mjs (Khronos glTF-Validator runner)

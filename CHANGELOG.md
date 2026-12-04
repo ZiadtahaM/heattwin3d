@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Viewer tools:** address search, measure (distance, area, height difference), height profile, share this view
+  (link restores camera, colour mode, year, layers, underground view, terrain), image export (PNG with title,
+  legend and data credits) and print / PDF.
+- **Sun & shadows:** any day of the year with local time (CET/CEST), sunrise and sunset.
+- **New commands:** `heattwin3d search-index` (address index for the viewer) and `heattwin3d footprints`
+  (building footprints with heat attributes as GeoJSON, read back from the LoD2 tiles).
+- **Example:** heat data draped onto Google Photorealistic 3D Tiles (`examples/photorealistic-heat/`).
+
 ## v0.3.0 – 2026-12
 
 - **Renamed from XPlan3D to HeatTwin3D.** The project started as an XPlanung → 3D Tiles converter and grew into a

@@ -143,3 +143,31 @@ def test_grid_points_spacing_and_small_parcel():
     d = np.sqrt(((pts[:, None, :] - pts[None, :, :]) ** 2).sum(-1)) + np.eye(len(pts)) * 1e9
     assert d.min() >= 6.0 - 1e-9                                   # VDI 4640 minimum spacing
     assert len(_grid_points(b(0, 0, 4, 4).buffer(-3.0), 6.0)) == 0   # nothing left after the boundary strip
+
+
+def test_search_index_and_footprints(tmp_path):
+    """Viewer side files read back from the LoD2 tiles: address index and footprints with heat attributes."""
+    from shapely.geometry import shape
+    d = tmp_path / "gml" / "LoD2_32_553_5348_2_bw"
+    d.mkdir(parents=True)
+    (d / "LoD2_32_553_5348_1_BW.gml").write_text(citygml(), encoding="utf-8")
+    hp, ap = _heat_gpkg(tmp_path)
+    lod2 = tmp_path / "lod2"
+    assert cli_main(["lod2", "--gml-dir", str(tmp_path / "gml"), "--out", str(lod2), "--heat-gpkg", str(hp),
+                     "--buildings-gpkg", str(ap), "--quiet"]) == 0
+    assert cli_main(["search-index", "--lod2", str(lod2)]) == 0
+    idx = json.loads((lod2 / "search_index.json").read_text(encoding="utf-8"))
+    assert idx["fields"] == ["address", "lon", "lat", "building_id"]
+    for a, lon, lat, bid in idx["rows"]:
+        assert any(ch.isdigit() for ch in a) and bid.startswith("DEBW_") and 5 < lon < 16 and 47 < lat < 56
+    fp = tmp_path / "fp.geojson"
+    assert cli_main(["footprints", "--lod2", str(lod2), "--out", str(fp)]) == 0
+    gj = json.loads(fp.read_text(encoding="utf-8"))
+    ids = sorted(f["properties"]["building_id"] for f in gj["features"])
+    assert ids == ["DEBW_B0000TEST1", "DEBW_B0000TEST2"]
+    for f in gj["features"]:
+        g = shape(f["geometry"])
+        assert g.is_valid and g.area > 0 and "specific_heat_kwh_m2a" in f["properties"]
+    # bbox filter: a box far away keeps nothing
+    assert cli_main(["footprints", "--lod2", str(lod2), "--out", str(fp), "--bbox", "0,0,1,1"]) == 0
+    assert json.loads(fp.read_text(encoding="utf-8"))["features"] == []

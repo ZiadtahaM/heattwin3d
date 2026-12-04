@@ -230,6 +230,22 @@ def heat3d(args) -> int:
     return rc
 
 
+def search_index(args) -> int:
+    from .search_index import build_search_index
+    out = build_search_index(args.lod2)
+    n = len(json.loads(out.read_text(encoding="utf-8"))["rows"])
+    print(f"search index: {n} addresses -> {out}")
+    return 0
+
+
+def footprints(args) -> int:
+    from .footprints import build_footprints
+    bbox = tuple(float(v) for v in args.bbox.split(",")) if args.bbox else None
+    n = build_footprints(args.lod2, args.out, bbox)
+    print(f"footprints: {n} buildings -> {args.out}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="heattwin3d", description="Official German planning data -> auditable 3D Tiles 1.1 for heat planning")
     ap.add_argument("--version", action="version", version=__version__)
@@ -308,6 +324,17 @@ def main(argv=None) -> int:
     h3.add_argument("--city", default="", help="city label")
     h3.add_argument("--quiet", action="store_true")
     h3.set_defaults(func=heat3d)
+
+    si = sub.add_parser("search-index", help="address search index for the viewer (<lod2>/search_index.json)")
+    si.add_argument("--lod2", required=True, help="output directory of 'heattwin3d lod2'")
+    si.set_defaults(func=search_index)
+
+    fp = sub.add_parser("footprints", help="building footprints with heat attributes as GeoJSON (for draping onto "
+                                           "other 3D models, e.g. photorealistic 3D Tiles)")
+    fp.add_argument("--lod2", required=True, help="output directory of 'heattwin3d lod2'")
+    fp.add_argument("--out", required=True, help="GeoJSON file to write")
+    fp.add_argument("--bbox", help="lon_min,lat_min,lon_max,lat_max (WGS84) - only buildings inside")
+    fp.set_defaults(func=footprints)
 
     s = sub.add_parser("schema", help="write the metadata schema JSON")
     s.add_argument("--out", default=str(_resource_dir("schema") / "xplan_zone.schema.json"))
