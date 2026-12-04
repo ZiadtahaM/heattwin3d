@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HeatTwin3D – heat demand on photorealistic 3D Tiles</title>
+  <!-- prototype: building footprints with heat attributes (heattwin3d footprints) draped onto
+       Google Photorealistic 3D Tiles with CesiumJS classification -->
+  <link href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+  <style>
+    html, body, #map { margin: 0; width: 100%; height: 100%; background: #0b0f17; }
+    .box { position: absolute; z-index: 2; left: 12px; top: 12px; max-width: 320px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(13,18,28,.86); color: #e8ecf3; font: 13px/1.45 system-ui, sans-serif; }
+    .box h1 { font-size: 14px; margin: 0 0 6px; } .box p { margin: 6px 0; color: #97a1b3; font-size: 12px; }
+    .ramp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; margin-top: 6px; }
+    .ramp i { height: 10px; border-radius: 2px; } .lab { display: flex; justify-content: space-between; font-size: 10.5px; color: #97a1b3; }
+    input { width: 100%; box-sizing: border-box; margin: 4px 0; padding: 6px 8px; border-radius: 8px; border: 1px solid #334; background: #0b0f17; color: #e8ecf3; }
+    button { padding: 6px 12px; border-radius: 8px; border: 0; background: #38bdf8; color: #06121f; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<div class="box" id="box">
+  <h1>Heat demand on photorealistic 3D Tiles</h1>
+  <div id="legend"></div>
+  <p id="msg">Footprints and heat data: official open data (LGL Baden-Württemberg LoD2, Wärmeatlas BW, dl-de/by-2-0),
+    exported with <code>heattwin3d footprints</code>. 3D mesh: Google Photorealistic 3D Tiles via Cesium ion.</p>
+  <div id="setup" hidden>
+    <p>A Cesium ion access token (free account) or a Google Map Tiles API key is needed for the photorealistic tiles.</p>
+    <input id="tok" placeholder="Cesium ion access token" autocomplete="off">
+    <input id="gkey" placeholder="… or Google Map Tiles API key" autocomplete="off">
+    <button id="go">Load</button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<script type="module">
+  // URL parameters: ?geojson=<footprints GeoJSON, default footprints.geojson next to this page>
+  //                 &ionToken=<Cesium ion token> or &googleKey=<Google Map Tiles API key>
+  //                 &field=specific_heat_kwh_m2a | heat_demand_cal_kwh_a
+  const q = new URLSearchParams(location.search);
+  const field = q.get('field') === 'heat_demand_cal_kwh_a' ? 'heat_demand_cal_kwh_a' : 'specific_heat_kwh_m2a';
+  const COLORS = ['#1a9850', '#91cf60', '#d9ef8b', '#fee08b', '#fc8d59', '#d73027'];
+  const BREAKS = field === 'specific_heat_kwh_m2a' ? [50, 100, 150, 200, 250] : [20000, 40000, 80000, 150000, 300000];
+  const unit = field === 'specific_heat_kwh_m2a' ? 'kWh/(m²·a)' : 'kWh/a';
+  document.getElementById('legend').innerHTML = `<b>${field === 'specific_heat_kwh_m2a' ? 'Specific heat demand' : 'Heat demand'}</b> (${unit})`
+    + `<div class="ramp">${COLORS.map((c) => `<i style="background:${c}"></i>`).join('')}</div>`
+    + `<div class="lab"><span>0</span>${BREAKS.map((b) => `<span>${b.toLocaleString('en')}</span>`).join('')}</div>`;
+
+  async function start(ionToken, googleKey) {
+    if (ionToken) Cesium.Ion.defaultAccessToken = ionToken;
+    if (googleKey) Cesium.GoogleMaps.defaultApiKey = googleKey;
+    const viewer = new Cesium.Viewer('map', { globe: false, timeline: false, animation: false, geocoder: false,
+      baseLayerPicker: false, sceneModePicker: false, navigationHelpButton: false, homeButton: false });
+    viewer.scene.primitives.add(await Cesium.createGooglePhotorealistic3DTileset({ onlyUsingWithGoogleGeocoder: true }));
+    const gj = await fetch(q.get('geojson') || 'footprints.geojson').then((r) => r.json());
+    const colorOf = (v) => Cesium.Color.fromCssColorString(COLORS[BREAKS.filter((b) => v > b).length]).withAlpha(0.7);
+    let sx = 0; let sy = 0; let n = 0;
+    for (const f of gj.features) {
+      const v = Number(f.properties[field]);
+      if (!(v > 0) || f.geometry?.type !== 'Polygon') continue;   // -1 = no heat data
+      const ring = f.geometry.coordinates[0];
+      ring.forEach(([x, y]) => { sx += x; sy += y; n++; });
+      const p = f.properties;
+      viewer.entities.add({ name: p.address || p.building_id,
+        description: `Heat demand: ${Math.round(p.heat_demand_cal_kwh_a / 100) / 10} MWh/a<br>Specific: ${Math.round(p.specific_heat_kwh_m2a)} kWh/(m²·a)<br>Confidence: ${p.confidence}<br>Source: LoD2 LGL BW, Wärmeatlas BW (dl-de/by-2-0)`,
+        polygon: { hierarchy: Cesium.Cartesian3.fromDegreesArray(ring.flat()),
+          classificationType: Cesium.ClassificationType.CESIUM_3D_TILE, material: colorOf(v) } });
+    }
+    if (n) {
+      // look at the centre of the buildings from the south; the height is above the ellipsoid (ground ~570 m in Ehingen)
+      viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(sx / n + 0.0005, sy / n - 0.0035, 900),
+        orientation: { heading: Cesium.Math.toRadians(-8), pitch: Cesium.Math.toRadians(-45) } });
+    }
+  }
+  const ionToken = q.get('ionToken'); const googleKey = q.get('googleKey');
+  if (ionToken || googleKey) start(ionToken, googleKey);
+  else {
+    const s = document.getElementById('setup'); s.hidden = false;
+    document.getElementById('go').onclick = () => { s.hidden = true;
+      start(document.getElementById('tok').value.trim(), document.getElementById('gkey').value.trim()); };
+  }
+</script>
+</body>
+</html>

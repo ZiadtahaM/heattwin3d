@@ -428,6 +428,23 @@ const I18N_UI = {
     chip_lod2_heat: 'Wärmebedarf', chip_lod2_spec: 'Spez. Wärmebedarf', chip_lod2_age: 'Baualter', chip_lod2_pv: 'PV je Dachfläche',
     chip_lod2_function: 'Funktion', chip_lod2_scenario: 'Versorgungspfad', chip_height_limit: 'Höhengrenze', chip_height_check: 'Höhenvergleich',
     chip_heat: 'Wärmebedarf', chip_headroom: 'Volumenreserve', chip_confidence: 'Konfidenz',
+    // tools
+    tools: 'Werkzeuge', toolSearch: 'Adresse suchen', toolMeasure: 'Messen', toolProfile: 'Höhenprofil', toolShare: 'Ansicht teilen',
+    toolExport: 'Bild & Druck', searchPh: 'Straße und Hausnummer …', searchNone: 'Für diese Stadt gibt es noch keinen Adressindex.',
+    noResults: 'Keine Treffer.', searchNote: 'Adressen aus den amtlichen Gebäudedaten (ALKIS / Wärmeatlas). Treffer öffnet die Gebäudekarte.',
+    loadingShort: 'Wird geladen …', measureDist: 'Strecke', measureArea: 'Fläche',
+    measureHint: 'Punkte auf Gebäude oder Gelände klicken, Doppelklick beendet.', measureHintArea: 'Eckpunkte klicken, Doppelklick schließt die Fläche.',
+    mTotal: 'Länge (3D)', mHoriz: 'Länge horizontal', mHeight: 'Höhenunterschied', mArea: 'Fläche (horizontal)', mPerim: 'Umfang',
+    mNew: 'Neu messen', finish: 'Beenden', measureNote: 'Messung im 3D-Modell, Genauigkeit etwa ±1 m. Keine amtliche Vermessung.',
+    profileHint: 'Linie mit zwei oder mehr Punkten zeichnen, Doppelklick berechnet das Profil.', pSurface: 'Oberfläche (Gebäude, Gelände)',
+    pGround: 'Gelände (basemap.de)', pLength: 'Länge', pGroundRange: 'Gelände', pUpDown: 'Anstieg / Gefälle',
+    pNoteTerrain: 'Höhen in m NHN (Gelände: basemap.de DGM, Näherung über konstanten Geoid-Offset).',
+    pNoteEllipsoid: 'Ohne Gelände: Höhen relativ zur mittleren Geländehöhe der 1-km-Kachel. Für echte Geländehöhen unter „Ansicht & Gelände“ basemap.de-Gelände wählen.',
+    shareHint: 'Der Link öffnet genau diese Ansicht: Blickwinkel, Einfärbung, Jahr und Ebenen.', copyLink: 'Link kopieren',
+    copied: 'Link kopiert.', copyManual: 'Link markiert – mit Strg/⌘+C kopieren.', shareNative: 'Teilen …',
+    exportHint: 'Speichert die aktuelle Ansicht mit Titel, Legende und Quellenangaben, z. B. für Gemeinderatsvorlagen.',
+    exportPng: 'Bild (PNG)', printPdf: 'Drucken / PDF', exportDone: 'Fertig.', exportFoot: 'HeatTwin3D · Szenario-Werte sind illustrativ',
+    sunrise: 'Sonnenaufgang', sunset: 'Sonnenuntergang', day: 'Tag',
   },
   en: {
     grpCity: 'City model', grpHeat: 'Heat planning in 3D', grpPlanS: 'Development plan', grpView: 'View & terrain',
@@ -459,6 +476,23 @@ const I18N_UI = {
     trenchOpt: 'optional (areas under review)', lcohDez: 'Levelised cost of heat, decentralised', optional: 'optional (area under review)',
     h3Subsurface: 'Water protection zones (subsurface)', envelopes: 'Regulatory building envelopes (B-Plan)',
     h3Network: 'Heat network build-out (scenario)', titleLod2: 'City model & planning law in 3D',
+    // tools
+    tools: 'Tools', toolSearch: 'Find address', toolMeasure: 'Measure', toolProfile: 'Height profile', toolShare: 'Share this view',
+    toolExport: 'Image & print', searchPh: 'Street and house number …', searchNone: 'No address index for this town yet.',
+    noResults: 'No results.', searchNote: 'Addresses from the official building data (ALKIS / heat atlas). A result opens the building card.',
+    loadingShort: 'Loading …', measureDist: 'Distance', measureArea: 'Area',
+    measureHint: 'Click points on buildings or ground, double-click to finish.', measureHintArea: 'Click the corners, double-click closes the area.',
+    mTotal: 'Length (3D)', mHoriz: 'Horizontal length', mHeight: 'Height difference', mArea: 'Area (horizontal)', mPerim: 'Perimeter',
+    mNew: 'Measure again', finish: 'Finish', measureNote: 'Measured in the 3D model, accuracy about ±1 m. Not an official survey.',
+    profileHint: 'Draw a line with two or more points, double-click computes the profile.', pSurface: 'Surface (buildings, terrain)',
+    pGround: 'Terrain (basemap.de)', pLength: 'Length', pGroundRange: 'Terrain', pUpDown: 'Ascent / descent',
+    pNoteTerrain: 'Heights in m above sea level (NHN; terrain: basemap.de DEM, approximated with a constant geoid offset).',
+    pNoteEllipsoid: 'Without terrain, heights are relative to the median ground height of each 1 km tile. For real terrain heights choose the basemap.de terrain under “View & terrain”.',
+    shareHint: 'The link opens exactly this view: camera, colouring, year and layers.', copyLink: 'Copy link',
+    copied: 'Link copied.', copyManual: 'Link selected – press Ctrl/⌘+C to copy.', shareNative: 'Share …',
+    exportHint: 'Saves the current view with title, legend and data credits, e.g. for a council report.',
+    exportPng: 'Image (PNG)', printPdf: 'Print / PDF', exportDone: 'Done.', exportFoot: 'HeatTwin3D · scenario values are illustrative',
+    sunrise: 'Sunrise', sunset: 'Sunset', day: 'Day',
   },
 };
 for (const l of ['de', 'en']) Object.assign(I18N[l], I18N_UI[l]);
@@ -481,6 +515,15 @@ const ICONS = {
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   back: '<path d="M15 6l-6 6 6 6"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  ruler: '<path d="M3 17L17 3l4 4L7 21l-4-4ZM7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  profile: '<path d="M3 19h18M3 16l4-5 3 3 4-7 3 5 4-2"/>',
+  share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/>',
+  print: '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7v-7Z"/>',
+  pin: '<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   pointer: '<path d="M6 3l12 7-5 1.5L10.5 17 6 3Z"/>',
 };
 function svgIcon(name, size = 16) {
@@ -705,6 +748,29 @@ const CSS = `
 .x3d-loader div{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--x-mute);font-size:13px}
 .x3d-spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--x-acc);animation:x3dspin 1s linear infinite}
 @keyframes x3dspin{to{transform:rotate(360deg)}}
+/* ---------------------------------------------------------------- tools panel */
+.x3d-mapctl .x3d-sep{height:1px;background:var(--x-line);margin:2px 4px}
+.x3d-toolp{position:absolute;z-index:6;left:calc(var(--x-side) + 76px);top:calc(var(--x-top) + 20px);width:318px;max-height:calc(100% - var(--x-top) - 54px);
+  display:flex;flex-direction:column;overflow:hidden;transition:opacity .18s,transform .18s}
+.x3d-toolp.hide{opacity:0;transform:translateX(-10px);pointer-events:none}
+.x3d-th{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 12px;border-bottom:1px solid var(--x-line)}
+.x3d-th b{font-size:13.5px}
+.x3d-ibtn.x3d-sm{width:28px;height:28px;border-radius:8px}
+.x3d-tb2{padding:10px 12px 12px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.x3d-in{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--x-line);background:rgba(0,0,0,.25);color:var(--x-fg);font:inherit}
+.x3d-in:focus{outline:2px solid rgba(56,189,248,.5);outline-offset:0}
+.x3d-sres{display:flex;flex-direction:column;gap:2px}
+.x3d-sitem{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;border-radius:8px;border:0;background:none;cursor:pointer}
+.x3d-sitem:hover,.x3d-sitem:focus{background:var(--x-el2)}
+.x3d-sitem .x3d-ico-i{color:var(--x-acc)}
+.x3d-trow{display:flex;gap:8px;flex-wrap:wrap}
+.x3d-btn2{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;border:1px solid var(--x-line);background:var(--x-el);cursor:pointer;font-size:12.5px}
+.x3d-btn2:hover{background:var(--x-el2)}
+.x3d-btn2.pri{background:var(--x-acc);border-color:var(--x-acc);color:#06121f;font-weight:700}
+.x3d-toolp .x3d-kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;border-bottom:1px dashed var(--x-line)}
+.x3d-toolp .x3d-kv span{color:var(--x-mute)}
+.x3d-prof{width:100%;height:auto;background:rgba(0,0,0,.2);border-radius:9px}
+.x3d-root.tooling .x3d-hint{opacity:0}
 /* ---------------------------------------------------------------- tour */
 .x3d-tour{position:absolute;inset:0;z-index:30}
 .x3d-hole{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,6,12,.62);border:2px solid var(--x-acc);transition:all .25s;pointer-events:none}
@@ -735,6 +801,7 @@ const CSS = `
   .x3d-dk{gap:6px}.x3d-dk .x3d-kpi b{font-size:15px}
   .x3d-year{font-size:18px}
   .x3d-mapctl{left:auto;right:10px}
+  .x3d-toolp{left:10px;right:70px;width:auto;max-height:55%}
   .x3d-back b{display:none}
   .x3d-tip{left:10px!important;right:10px;width:auto}
 }
@@ -1090,6 +1157,7 @@ export async function mountHeatTwin3D(container, options = {}) {
     return all.length ? all.reduce((a, o) => (rank(o) < rank(a) ? o : a)) : undefined;
   }
   handler.setInputAction((ev) => {
+    if (toolClick(ev)) return;   // measure / profile take the click
     const picked = pickBest(ev.position);
     clearSelection();
     if (picked instanceof Cesium.Cesium3DTileFeature) {
@@ -1320,19 +1388,36 @@ export async function mountHeatTwin3D(container, options = {}) {
           state.envShift === 'terrain' ? el('div', { class: 'x3d-note' }, t('envShiftTerrain'))
             : (state.envShift != null ? el('div', { class: 'x3d-note' }, `${t('envShift')} (+${f.format(state.envShift)} m)`) : null),
           el('div', { class: 'x3d-note' }, t('heightNote')))));
-      // sun & shadows
-      const ds = el('select', { 'aria-label': t('date'), onchange: (e) => { state.sun.date = e.target.value; applySun(); } },
-        ...SUN_DATES.map(([d]) => el('option', { value: d }, lang === 'de' ? `${d.slice(3)}.${d.slice(0, 2)}.` : d)));
-      ds.value = state.sun.date;
+      // sun & shadows: any day of the year, time in local time (CET/CEST)
+      const [sm, sd] = state.sun.date.split('-').map(Number);
+      const doy = mdToDoy(sm, sd);
+      const fmtD = (m, d) => (lang === 'de' ? `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.`
+        : new Date(Date.UTC(2026, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }));
       const fmtH = (x) => `${String(Math.floor(x)).padStart(2, '0')}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`;
+      const dv = el('b', {}, fmtD(sm, sd));
       const hv = el('b', {}, fmtH(state.sun.hour));
-      const sl = el('input', { type: 'range', class: 'x3d-slider', min: '5', max: '21', step: '0.25', 'aria-label': t('time'),
+      const ref = L2?.default_view || { lon: 9.72, lat: 48.28 };
+      const st = el('div', { class: 'x3d-note' });
+      const upd = () => {
+        const [m, d] = state.sun.date.split('-').map(Number);
+        const tt = sunTimes(mdToDoy(m, d), ref.lat, ref.lon, berlinUtcOffset(new Date().getFullYear(), m, d));
+        st.textContent = tt ? `${t('sunrise')} ${tt[0]} · ${t('sunset')} ${tt[1]}` : '';
+      };
+      const dsl = el('input', { type: 'range', class: 'x3d-slider', min: '1', max: '365', step: '1', 'aria-label': t('day'),
+        oninput: (e) => {
+          const [m, d] = doyToMd(Number(e.target.value));
+          state.sun.date = `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          dv.textContent = fmtD(m, d); upd(); applySun();
+        } });
+      dsl.value = String(doy);
+      const sl = el('input', { type: 'range', class: 'x3d-slider', min: '4', max: '22', step: '0.25', 'aria-label': t('time'),
         oninput: (e) => { state.sun.hour = Number(e.target.value); hv.textContent = fmtH(state.sun.hour); applySun(); } });
       sl.value = String(state.sun.hour);
+      upd();
       out.push(lbl(t('sun')), toggleRow(t('shadows'), state.sun.on, (v) => { state.sun.on = v; applySun(); renderControls(); }),
-        el('div', { class: 'x3d-kv', style: 'margin:4px 0' }, el('span', {}, t('date')), el('span', {}, t('time'))),
-        el('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center' }, ds, el('div', { style: 'text-align:right' }, hv)),
-        sl, el('div', { class: 'x3d-note' }, t('sunNote')));
+        el('div', { class: 'x3d-kv', style: 'margin:6px 0 0' }, el('span', {}, t('day')), dv), dsl,
+        el('div', { class: 'x3d-kv', style: 'margin:6px 0 0' }, el('span', {}, t('time')), hv), sl,
+        st, el('div', { class: 'x3d-note' }, t('sunNote')));
     }
     return out;
   }
@@ -1773,6 +1858,12 @@ export async function mountHeatTwin3D(container, options = {}) {
       document.fullscreenEnabled ? b('full', t('fullscreen'), () => {
         if (document.fullscreenElement) document.exitFullscreen(); else container.requestFullscreen?.();
       }) : null,
+      el('div', { class: 'x3d-sep', role: 'separator' }),
+      lod2 ? b('search', t('toolSearch'), () => openTool('search'), TOOL.name === 'search') : null,
+      b('ruler', t('toolMeasure'), () => openTool('measure'), TOOL.name === 'measure'),
+      b('profile', t('toolProfile'), () => openTool('profile'), TOOL.name === 'profile'),
+      b('share', t('toolShare'), () => openTool('share'), TOOL.name === 'share'),
+      b('camera', t('toolExport'), () => openTool('export'), TOOL.name === 'export'),
     ].filter(Boolean));
     hint.replaceChildren(svgIcon('pointer', 14), t('hintClick'));
   }
@@ -1827,8 +1918,8 @@ export async function mountHeatTwin3D(container, options = {}) {
   }
 
   function applySun() {
-    const [md, tz] = SUN_DATES.find(([d]) => d === state.sun.date) || SUN_DATES[1];
-    const [m, d] = md.split('-').map(Number);
+    const [m, d] = String(state.sun.date || '06-21').split('-').map(Number);
+    const tz = berlinUtcOffset(new Date().getFullYear(), m, d);
     const h = Math.floor(state.sun.hour);
     const min = Math.round((state.sun.hour - h) * 60);
     viewer.clock.currentTime = Cesium.JulianDate.fromDate(new Date(Date.UTC(new Date().getFullYear(), m - 1, d, h - tz, min)));
@@ -1947,6 +2038,561 @@ export async function mountHeatTwin3D(container, options = {}) {
     viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(dv.lon, dv.lat, g - 45), 40),
       { offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(dv.heading_deg + 35), Cesium.Math.toRadians(3), 480), duration: 1.6 });
   }
+  // ================================================================ tools: search, measure, profile, share, export
+  // One tool at a time, in a small panel next to the map buttons. While a tool that takes clicks on the map is
+  // active (measure, profile), clicks set points instead of selecting features.
+  const toolp = el('section', { class: 'x3d-glass x3d-toolp hide', 'aria-live': 'polite' });
+  container.append(toolp);
+  var TOOL = { name: null, pts: [], done: false, move: null, result: null, busy: false };
+  const measureDs = new Cesium.CustomDataSource('x3d-measure');
+  viewer.dataSources.add(measureDs);
+  // Cesium's own double-click zooms to entities - we use double-click to finish a line
+  viewer.screenSpaceEventHandler.removeInputAction(Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+
+  function openTool(name) {
+    const same = TOOL.name === name;
+    closeTool();
+    if (same) return;
+    TOOL.name = name;
+    if (name === 'measure') TOOL.mode = TOOL.mode || 'dist';
+    toolp.classList.remove('hide');
+    container.classList.add('tooling');
+    if (container.clientWidth <= 760) container.classList.remove('sideopen');
+    renderTool(); renderMapCtl();
+    if (name === 'search') setTimeout(() => toolp.querySelector('input')?.focus(), 30);
+  }
+  function closeTool() {
+    TOOL.name = null; TOOL.pts = []; TOOL.done = false; TOOL.move = null; TOOL.result = null;
+    measureDs.entities.removeAll();
+    toolp.classList.add('hide'); toolp.replaceChildren();
+    container.classList.remove('tooling');
+    renderMapCtl(); viewer.scene.requestRender();
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && TOOL.name) closeTool(); });
+
+  function toolHead(icon, title, extra) {
+    return el('div', { class: 'x3d-th' }, svgIcon(icon, 16), el('b', {}, title), el('span', { class: 'x3d-spacer' }), extra || null,
+      el('button', { class: 'x3d-ibtn x3d-sm', 'aria-label': t('close'), title: t('close'), onclick: closeTool }, svgIcon('close', 14)));
+  }
+  function renderTool() {
+    const n = TOOL.name;
+    if (!n) return;
+    const body = n === 'search' ? searchBody() : n === 'measure' ? measureBody() : n === 'profile' ? profileBody()
+      : n === 'share' ? shareBody() : exportBody();
+    const icon = { search: 'search', measure: 'ruler', profile: 'profile', share: 'share', export: 'camera' }[n];
+    const title = { search: t('toolSearch'), measure: t('toolMeasure'), profile: t('toolProfile'), share: t('toolShare'), export: t('toolExport') }[n];
+    toolp.replaceChildren(toolHead(icon, title), el('div', { class: 'x3d-tb2' }, ...body));
+  }
+
+  // ---------------------------------------------------------------- address search
+  let searchIdx = null;
+  let searchLoad = null;
+  const norm = (s) => String(s).toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+    .replace(/strasse\b|str\.|str\b/g, 'str').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function loadSearch() {
+    if (!opts.lod2BaseUrl) return Promise.resolve(null);
+    searchLoad ??= fetch(`${opts.lod2BaseUrl}/search_index.json`).then((r) => (r.ok ? r.json() : null))
+      .then((j) => { searchIdx = j?.rows ? j.rows.map((r) => ({ a: r[0], lon: r[1], lat: r[2], id: r[3], k: norm(r[0]) })) : null; return searchIdx; })
+      .catch(() => null);
+    return searchLoad;
+  }
+  function searchFind(q) {
+    const toks = norm(q).split(' ').filter(Boolean);
+    if (!toks.length || !searchIdx) return [];
+    const out = searchIdx.filter((r) => toks.every((tk) => r.k.includes(tk)));
+    // street-name hits first, then natural house-number order; one row per address text
+    const first = toks[0];
+    out.sort((a, b) => (b.k.startsWith(first) - a.k.startsWith(first)) || a.a.localeCompare(b.a, lang, { numeric: true }));
+    const seenA = new Set();
+    return out.filter((r) => (seenA.has(r.a) ? false : seenA.add(r.a))).slice(0, 8);
+  }
+  function searchBody() {
+    const list = el('div', { class: 'x3d-sres', role: 'listbox' });
+    const status = el('div', { class: 'x3d-note' });
+    let hits = [];
+    const show = () => {
+      list.replaceChildren(...hits.map((h, i) => el('button', { class: 'x3d-sitem', role: 'option', onclick: () => goAddress(h) },
+        svgIcon('pin', 14), el('span', {}, h.a))));
+    };
+    const inp = el('input', { type: 'search', class: 'x3d-in', placeholder: t('searchPh'), 'aria-label': t('toolSearch'),
+      autocomplete: 'off',
+      oninput: async (e) => {
+        const q = e.target.value;
+        if (!searchIdx) { status.textContent = t('loadingShort'); await loadSearch(); }
+        if (!searchIdx) { status.textContent = t('searchNone'); return; }
+        hits = q.trim().length >= 2 ? searchFind(q) : [];
+        status.textContent = q.trim().length >= 2 && !hits.length ? t('noResults') : '';
+        show();
+      },
+      onkeydown: (e) => { if (e.key === 'Enter' && hits[0]) goAddress(hits[0]); } });
+    loadSearch().then((ix) => { if (!ix) status.textContent = t('searchNone'); });
+    return [inp, status, list, el('div', { class: 'x3d-note' }, t('searchNote'))];
+  }
+  async function goAddress(h) {
+    const ground = await groundAt(h.lon, h.lat);
+    const cam = viewer.camera;
+    await new Promise((res) => cam.flyToBoundingSphere(
+      new Cesium.BoundingSphere(Cesium.Cartesian3.fromDegrees(h.lon, h.lat, ground + 6), 18),
+      { offset: new Cesium.HeadingPitchRange(cam.heading, Cesium.Math.toRadians(-38), 170), duration: 1.4, complete: res, cancel: res }));
+    // the building's tile may still be loading: look for the feature for up to 6 s
+    for (let i = 0; i < 20; i++) {
+      const f = findBuilding(h.id);
+      if (f) { selectFeature(f); return; }
+      viewer.scene.requestRender();
+      await new Promise((r) => setTimeout(r, 300));
+    }
+  }
+  function findBuilding(id) {
+    if (!lod2) return null;
+    const stack = [lod2.root];
+    while (stack.length) {
+      const tile = stack.pop();
+      const c = tile.content;
+      if (c && c.featuresLength) {
+        for (let i = 0; i < c.featuresLength; i++) {
+          const f = c.getFeature(i);
+          if (f.getProperty('building_id') === id) return f;
+        }
+      }
+      if (tile.children) stack.push(...tile.children);
+    }
+    return null;
+  }
+  function selectFeature(f) {
+    clearSelection();
+    state.selected = { feature: f, color: Cesium.Color.clone(f.color), kind: 'lod2', face: lod2.featureIdLabel === 'roof_surface' };
+    f.color = Cesium.Color.fromCssColorString('#22d3ee').withAlpha(0.9);
+    renderInfo(); renderScenario(); viewer.scene.requestRender();
+  }
+
+  // ---------------------------------------------------------------- picking points (measure, profile)
+  function groundPick(pos) {
+    const s = viewer.scene;
+    // without terrain the ground is the ellipsoid itself: intersect it exactly (coarse globe tiles can sag below it)
+    if (state.terrain === 'ellipsoid') return viewer.camera.pickEllipsoid(pos, s.globe.ellipsoid);
+    return s.globe.pick(viewer.camera.getPickRay(pos), s) || viewer.camera.pickEllipsoid(pos, s.globe.ellipsoid);
+  }
+  function pickPoint(pos) {
+    const s = viewer.scene;
+    const g = groundPick(pos);
+    // on a building or other 3D object: the depth-buffer position; it must lie in front of the ground hit
+    let p = null;
+    const hit = s.pick(pos);
+    if (hit && s.pickPositionSupported && !(hit.id && measureDs.entities.contains(hit.id))) {
+      const q = s.pickPosition(pos);
+      if (q && (!g || Cesium.Cartesian3.distance(viewer.camera.positionWC, q) <= Cesium.Cartesian3.distance(viewer.camera.positionWC, g) + 2)) p = q;
+    }
+    p = p || g;
+    return p ? Cesium.Cartesian3.clone(p) : null;
+  }
+  // called by the map click handler before feature selection; true = the click was used by a tool
+  function toolClick(ev) {
+    if (TOOL.name !== 'measure' && TOOL.name !== 'profile') return false;
+    if (TOOL.done) { TOOL.pts = []; TOOL.done = false; TOOL.result = null; }
+    const p = pickPoint(ev.position);
+    if (p) { TOOL.pts.push(p); drawLine(); }
+    if (TOOL.name === 'measure') TOOL.result = measureNow();
+    renderTool();
+    return true;
+  }
+  const toolHandler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+  toolHandler.setInputAction(() => {
+    if ((TOOL.name !== 'measure' && TOOL.name !== 'profile') || TOOL.done) return;
+    // the two clicks of a double-click have both added the same point
+    if (TOOL.pts.length >= 2 && Cesium.Cartesian3.distance(TOOL.pts.at(-1), TOOL.pts.at(-2)) < 0.01) TOOL.pts.pop();
+    try { window.getSelection()?.removeAllRanges(); } catch { /* no selection API */ }
+    finishLine();
+  }, Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+  toolHandler.setInputAction((m) => {
+    if ((TOOL.name !== 'measure' && TOOL.name !== 'profile') || TOOL.done || !TOOL.pts.length) return;
+    TOOL.move = pickPoint(m.endPosition);
+    viewer.scene.requestRender();
+  }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+  function finishLine() {
+    const need = TOOL.name === 'measure' && TOOL.mode === 'area' ? 3 : 2;
+    if (TOOL.pts.length < need) return;
+    TOOL.done = true; TOOL.move = null;
+    drawLine();
+    if (TOOL.name === 'measure') { TOOL.result = measureNow(); renderTool(); } else runProfile();
+  }
+  function drawLine() {
+    measureDs.entities.removeAll();
+    const col = Cesium.Color.fromCssColorString('#fde047');
+    const closed = TOOL.name === 'measure' && TOOL.mode === 'area';
+    const positions = new Cesium.CallbackProperty(() => {
+      const ps = TOOL.pts.slice();
+      if (!TOOL.done && TOOL.move) ps.push(TOOL.move);
+      if (closed && ps.length >= 3) ps.push(ps[0]);
+      return ps;
+    }, false);
+    measureDs.entities.add({ polyline: { positions, width: 3, arcType: Cesium.ArcType.NONE, material: col,
+      depthFailMaterial: new Cesium.PolylineDashMaterialProperty({ color: col.withAlpha(0.7) }) } });
+    if (closed) {
+      measureDs.entities.add({ polygon: { hierarchy: new Cesium.CallbackProperty(() => new Cesium.PolygonHierarchy(
+        TOOL.pts.length >= 3 ? TOOL.pts : []), false), perPositionHeight: true, material: col.withAlpha(0.22) } });
+    }
+    TOOL.pts.forEach((p) => measureDs.entities.add({ position: p,
+      point: { pixelSize: 8, color: col, outlineColor: Cesium.Color.BLACK, outlineWidth: 1.5, disableDepthTestDistance: Number.POSITIVE_INFINITY } }));
+    viewer.scene.requestRender();
+  }
+  function enuOf(pts) {
+    const m = Cesium.Transforms.eastNorthUpToFixedFrame(pts[0]);
+    const inv = Cesium.Matrix4.inverseTransformation(m, new Cesium.Matrix4());
+    return pts.map((p) => Cesium.Matrix4.multiplyByPoint(inv, p, new Cesium.Cartesian3()));
+  }
+  function measureNow() {
+    const P = TOOL.pts;
+    if (P.length < 2) return null;
+    const E = enuOf(P);
+    let d3 = 0; let d2 = 0;
+    for (let i = 1; i < E.length; i++) {
+      const dx = E[i].x - E[i - 1].x; const dy = E[i].y - E[i - 1].y; const dz = E[i].z - E[i - 1].z;
+      d3 += Math.hypot(dx, dy, dz); d2 += Math.hypot(dx, dy);
+    }
+    const dh = E.at(-1).z - E[0].z;
+    let area = null; let perim = null;
+    if (TOOL.mode === 'area' && E.length >= 3) {
+      let a = 0;
+      for (let i = 0; i < E.length; i++) { const p = E[i]; const q = E[(i + 1) % E.length]; a += p.x * q.y - q.x * p.y; }
+      area = Math.abs(a) / 2;
+      perim = d2 + Math.hypot(E.at(-1).x - E[0].x, E.at(-1).y - E[0].y);
+    }
+    return { d3, d2, dh, area, perim, n: P.length };
+  }
+  const fmtM = (v) => {
+    const f = nf();
+    return v >= 1000 ? `${f.format(Math.round(v / 10) / 100)} km` : `${f.format(Math.round(v * 10) / 10)} m`;
+  };
+  const fmtA = (v) => {
+    const f = nf();
+    return v >= 10000 ? `${f.format(Math.round(v / 100) / 100)} ha` : `${f.format(Math.round(v))} m²`;
+  };
+  function measureBody() {
+    const r = TOOL.result;
+    const seg = el('div', { class: 'x3d-seg', role: 'group', 'aria-label': t('toolMeasure') },
+      ...[['dist', t('measureDist')], ['area', t('measureArea')]].map(([k, l]) => el('button', { class: TOOL.mode === k ? 'on' : '',
+        'aria-pressed': String(TOOL.mode === k), onclick: () => { TOOL.mode = k; TOOL.pts = []; TOOL.done = false; TOOL.result = null; drawLine(); renderTool(); } }, l)));
+    const kv = (k, v) => el('div', { class: 'x3d-kv' }, el('span', {}, k), el('b', {}, v));
+    const rows = [];
+    if (r && TOOL.mode === 'dist') {
+      rows.push(kv(t('mTotal'), fmtM(r.d3)), kv(t('mHoriz'), fmtM(r.d2)), kv(t('mHeight'), `${r.dh >= 0 ? '+' : '−'}${fmtM(Math.abs(r.dh))}`));
+    }
+    if (r && TOOL.mode === 'area') {
+      rows.push(r.area != null ? kv(t('mArea'), fmtA(r.area)) : null, r.perim != null ? kv(t('mPerim'), fmtM(r.perim)) : null);
+    }
+    return [seg, el('div', { class: 'x3d-note' }, TOOL.mode === 'area' ? t('measureHintArea') : t('measureHint')), ...rows.filter(Boolean),
+      TOOL.pts.length ? el('div', { class: 'x3d-trow' },
+        !TOOL.done ? el('button', { class: 'x3d-btn2', onclick: () => finishLine() }, t('finish')) : null,
+        el('button', { class: 'x3d-btn2', onclick: () => { TOOL.pts = []; TOOL.done = false; TOOL.result = null; drawLine(); renderTool(); } }, t('mNew'))) : null,
+      el('div', { class: 'x3d-note' }, t('measureNote'))];
+  }
+
+  // ---------------------------------------------------------------- height profile
+  async function runProfile() {
+    TOOL.busy = true; TOOL.result = null; renderTool();
+    const P = TOOL.pts;
+    const E = enuOf(P);
+    const seglen = E.slice(1).map((p, i) => Math.hypot(p.x - E[i].x, p.y - E[i].y));
+    const L = seglen.reduce((a, b) => a + b, 0);
+    const N = Math.min(240, Math.max(40, Math.round(L / 2)));
+    const cartos = []; const dist = [];
+    for (let k = 0; k <= N; k++) {
+      let s = (k / N) * L; let i = 0;
+      while (i < seglen.length - 1 && s > seglen[i]) { s -= seglen[i]; i++; }
+      const f = seglen[i] ? Math.min(1, s / seglen[i]) : 0;
+      const c = Cesium.Cartographic.fromCartesian(Cesium.Cartesian3.lerp(P[i], P[i + 1], f, new Cesium.Cartesian3()));
+      cartos.push(c); dist.push((k / N) * L);
+    }
+    const terrainOn = state.terrain !== 'ellipsoid';
+    let ground = null;
+    if (terrainOn) {
+      try { ground = (await Cesium.sampleTerrainMostDetailed(viewer.terrainProvider, cartos.map((c) => c.clone()))).map((c) => c.height); } catch { ground = null; }
+    }
+    // surface = highest rendered surface (buildings, terrain); planning volumes and measurement lines excluded
+    const exclude = [h3?.subsurface, h3?.probes, h3?.network, h3?.sources, envelopes].filter(Boolean);
+    let surf = null;
+    try {
+      surf = (await viewer.scene.sampleHeightMostDetailed(cartos.map((c) => c.clone()), exclude)).map((c) => (Number.isFinite(c?.height) ? c.height : null));
+    } catch { surf = null; }
+    const off = terrainOn ? geoidOffset : 0;
+    // the surface never lies below the ground (samples that miss every object fall back to the ground)
+    const base = cartos.map((c, i) => (ground ? ground[i] : 0));
+    surf = cartos.map((c, i) => (surf && Number.isFinite(surf[i]) && surf[i] > base[i] - 1 ? Math.max(surf[i], base[i]) : base[i]));
+    TOOL.result = { L, dist, ground: ground && ground.map((h) => h - off), surf: surf.map((h) => h - off), terrainOn };
+    TOOL.busy = false;
+    renderTool();
+  }
+  function profileSvg(r) {
+    const W = 300; const H = 150; const pl = 34; const pb = 18; const pt = 8; const pr = 6;
+    const vals = [...(r.surf || []), ...(r.ground || [])].filter((v) => Number.isFinite(v));
+    if (!vals.length) return el('div', { class: 'x3d-note' }, t('noResults'));
+    let lo = Math.min(...vals); let hi = Math.max(...vals);
+    if (hi - lo < 5) { hi += 2.5; lo -= 2.5; }
+    const X = (d) => pl + (d / r.L) * (W - pl - pr);
+    const Y = (h) => pt + (1 - (h - lo) / (hi - lo)) * (H - pt - pb);
+    const pathOf = (arr) => arr.map((h, i) => (Number.isFinite(h) ? `${i && Number.isFinite(arr[i - 1]) ? 'L' : 'M'}${X(r.dist[i]).toFixed(1)},${Y(h).toFixed(1)}` : '')).join('');
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'x3d-prof'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', t('toolProfile'));
+    const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); svg.append(e); return e; };
+    const f = nf();
+    for (const v of [lo, (lo + hi) / 2, hi]) {
+      mk('line', { x1: pl, x2: W - pr, y1: Y(v), y2: Y(v), stroke: 'rgba(255,255,255,.08)' });
+      mk('text', { x: pl - 4, y: Y(v) + 3, 'text-anchor': 'end', 'font-size': 9, fill: '#97a1b3' }).textContent = f.format(Math.round(v));
+    }
+    mk('text', { x: pl, y: H - 4, 'font-size': 9, fill: '#97a1b3' }).textContent = '0';
+    mk('text', { x: W - pr, y: H - 4, 'text-anchor': 'end', 'font-size': 9, fill: '#97a1b3' }).textContent = fmtM(r.L);
+    if (r.surf) {
+      const s = r.surf;
+      const area = `${pathOf(s)}L${X(r.L)},${H - pb}L${X(0)},${H - pb}Z`;
+      mk('path', { d: area, fill: 'rgba(56,189,248,.18)', stroke: 'none' });
+      mk('path', { d: pathOf(s), fill: 'none', stroke: '#38bdf8', 'stroke-width': 1.6 });
+    }
+    if (r.ground) mk('path', { d: pathOf(r.ground), fill: 'none', stroke: '#fb923c', 'stroke-width': 1.6 });
+    return svg;
+  }
+  function profileBody() {
+    const r = TOOL.result;
+    const out = [el('div', { class: 'x3d-note' }, t('profileHint'))];
+    if (TOOL.busy) out.push(el('div', { class: 'x3d-note' }, t('loadingShort')));
+    if (r) {
+      const f = nf();
+      const g = r.ground || r.surf || [];
+      let up = 0; let down = 0;
+      for (let i = 1; i < g.length; i++) {
+        if (!Number.isFinite(g[i]) || !Number.isFinite(g[i - 1])) continue;
+        const d = g[i] - g[i - 1]; if (d > 0) up += d; else down -= d;
+      }
+      const fin = (a) => (a || []).filter(Number.isFinite);
+      const kv = (k, v) => el('div', { class: 'x3d-kv' }, el('span', {}, k), el('b', {}, v));
+      out.push(profileSvg(r),
+        el('div', { class: 'x3d-li' }, el('i', { style: 'background:#38bdf8' }), t('pSurface')),
+        r.ground ? el('div', { class: 'x3d-li' }, el('i', { style: 'background:#fb923c' }), t('pGround')) : null,
+        kv(t('pLength'), fmtM(r.L)),
+        r.ground ? kv(t('pGroundRange'), `${f.format(Math.round(Math.min(...fin(r.ground))))}–${f.format(Math.round(Math.max(...fin(r.ground))))} m NHN`) : null,
+        r.ground ? kv(t('pUpDown'), `+${f.format(Math.round(up))} m / −${f.format(Math.round(down))} m`) : null,
+        el('div', { class: 'x3d-note' }, r.terrainOn ? t('pNoteTerrain') : t('pNoteEllipsoid')));
+    }
+    if (TOOL.pts.length && !TOOL.done) out.push(el('div', { class: 'x3d-trow' }, el('button', { class: 'x3d-btn2', onclick: () => finishLine() }, t('finish'))));
+    if (TOOL.done) out.push(el('div', { class: 'x3d-trow' }, el('button', { class: 'x3d-btn2', onclick: () => { TOOL.pts = []; TOOL.done = false; TOOL.result = null; drawLine(); renderTool(); } }, t('mNew'))));
+    return out;
+  }
+
+  // ---------------------------------------------------------------- share this view
+  function shareUrl() {
+    const u = new URL(window.location.href);
+    const c = viewer.camera.positionCartographic;
+    const r5 = (x) => Math.round(x * 1e6) / 1e6;
+    u.searchParams.set('cam', [r5(Cesium.Math.toDegrees(c.longitude)), r5(Cesium.Math.toDegrees(c.latitude)), Math.round(c.height * 10) / 10,
+      Math.round(Cesium.Math.toDegrees(viewer.camera.heading) * 10) / 10, Math.round(Cesium.Math.toDegrees(viewer.camera.pitch) * 10) / 10].join(','));
+    u.searchParams.set('colorBy', state.colorBy);
+    u.searchParams.set('lang', lang);
+    u.searchParams.set('tour', '0');
+    if (H3) {
+      u.searchParams.set('yr', String(state.h3Year));
+      u.searchParams.set('h3', H3_LAYERS.filter((k) => h3[k]?.show).join(',') || 'none');
+      if (state.under) u.searchParams.set('und', '1'); else u.searchParams.delete('und');
+    }
+    if (state.terrain === 'basemapde') u.searchParams.set('ter', 'basemapde'); else u.searchParams.delete('ter');
+    u.searchParams.delete('back');   // a shared link never points into a protected area
+    return u.toString();
+  }
+  function shareBody() {
+    const url = shareUrl();
+    const msg = el('div', { class: 'x3d-note' }, t('shareHint'));
+    const inp = el('input', { class: 'x3d-in', readonly: 'readonly', value: url, 'aria-label': t('toolShare'), onfocus: (e) => e.target.select() });
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(url); msg.textContent = t('copied'); } catch { inp.focus(); inp.select(); msg.textContent = t('copyManual'); }
+    };
+    return [msg, inp, el('div', { class: 'x3d-trow' },
+      el('button', { class: 'x3d-btn2 pri', onclick: copy }, svgIcon('copy', 14), t('copyLink')),
+      navigator.share ? el('button', { class: 'x3d-btn2', onclick: () => navigator.share({ title: document.title, url }).catch(() => {}) }, t('shareNative')) : null)];
+  }
+  function shareCam() {
+    try {
+      const c = (new URLSearchParams(window.location.search).get('cam') || '').split(',').map(Number);
+      return c.length === 5 && c.every(Number.isFinite) && Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90 ? c : null;
+    } catch { return null; }
+  }
+  // a shared link restores camera, colour mode, year, layers, underground view and terrain
+  async function applyShareParams() {
+    let q;
+    try { q = new URLSearchParams(window.location.search); } catch { return false; }
+    if (H3 && q.get('h3')) {
+      const on = q.get('h3').split(',');
+      for (const k of H3_LAYERS) {
+        if (!h3[k]) continue;
+        h3[k].show = on.includes(k); h3Show[k] = h3[k].show;
+        if (k === 'subsurface' && h3[k].show) ensureZones();
+      }
+    }
+    if (H3 && q.get('yr') && H3.years.includes(Number(q.get('yr')))) state.h3Year = Number(q.get('yr'));
+    if (q.get('ter') === 'basemapde' && opts.basemapTerrain) await setTerrain('basemapde');
+    if (H3 && q.get('und') === '1') setUnderground(true);
+    applyStyle(); renderAll();
+    const cam = shareCam();
+    if (cam) {
+      viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(cam[0], cam[1], cam[2]),
+        orientation: { heading: Cesium.Math.toRadians(cam[3]), pitch: Cesium.Math.toRadians(cam[4]), roll: 0 } });
+      viewer.scene.requestRender();
+      return true;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------- export image / print
+  function captureCanvas() {
+    return new Promise((resolve) => {
+      const s = viewer.scene;
+      const rm = s.postRender.addEventListener(() => { rm(); resolve(s.canvas.toDataURL('image/png')); });
+      s.requestRender();
+    });
+  }
+  function legendData() {
+    // reuse the panel legends: the DOM nodes carry colours and labels
+    const boxes = [];
+    const roots = [];
+    const add = (x) => { if (Array.isArray(x)) x.forEach(add); else if (x && x.nodeType === 1) roots.push(x); };
+    if (L2 && MODES.includes(state.colorBy)) add(modeLegend());
+    if (H3) add(h3LayerLegend());
+    for (const r of roots) {
+      const legends = r.classList?.contains('x3d-legend') ? [r] : [...r.querySelectorAll('.x3d-legend')];
+      for (const lg of legends) {
+        const box = { title: lg.querySelector('.x3d-lt')?.textContent || '', ramp: [], rampLabels: [], rows: [] };
+        lg.querySelectorAll('.x3d-ramp').forEach((d) => {
+          const cols = String(d.style.background || d.style.backgroundColor || '').match(/#[0-9a-f]{3,8}|rgba?\([^)]*\)/gi) || [];
+          box.ramp.push(...cols);
+        });
+        lg.querySelectorAll('.x3d-rampl').forEach((d) => {
+          const spans = d.children.length ? [...d.children].map((s) => s.textContent) : [d.textContent];
+          box.rampLabels.push(...spans);
+        });
+        lg.querySelectorAll('.x3d-li').forEach((d) => {
+          const i = d.querySelector('i');
+          box.rows.push([i?.style.background || '#888', d.textContent.trim()]);
+        });
+        if (box.ramp.length || box.rows.length) boxes.push(box);
+      }
+    }
+    return boxes;
+  }
+  async function composeImage() {
+    const src = await captureCanvas();
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+    const W = img.width; const Hm = img.height;
+    const s = Math.max(1, W / 1600);
+    const head = Math.round(64 * s); const foot = Math.round(34 * s);
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = Hm + head + foot;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#0f1520'; g.fillRect(0, 0, W, cv.height);
+    g.drawImage(img, 0, head);
+    const font = (px, w = 400) => `${w} ${Math.round(px * s)}px Inter,"Segoe UI",system-ui,sans-serif`;
+    g.fillStyle = '#e8ecf3'; g.font = font(20, 700); g.textBaseline = 'middle';
+    const title = `${L2 ? t(state.summary ? 'titleLod2' : 'titleLod2Only') : t('title')}${L2?.city ? ` – ${L2.city}` : ''}`;
+    g.fillText(title, 16 * s, head * 0.36);
+    g.fillStyle = '#97a1b3'; g.font = font(13);
+    const mode = t(`chip_${state.colorBy}`) !== `chip_${state.colorBy}` ? t(`chip_${state.colorBy}`) : state.colorBy;
+    const when = new Date().toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB');
+    g.fillText(`${t('colourMode')}: ${mode}${H3 ? ` · ${t('year')} ${state.h3Year}` : ''} · ${when}`, 16 * s, head * 0.72);
+    // legend box, bottom left of the map
+    const boxes = legendData();
+    if (boxes.length) {
+      const pad = 10 * s; const rowH = 16 * s;
+      let tw = 230 * s;
+      for (const b of boxes) {
+        g.font = font(11.5, 600); tw = Math.max(tw, g.measureText(b.title).width);
+        g.font = font(10.5); for (const [, txt] of b.rows) tw = Math.max(tw, g.measureText(txt).width + 16 * s);
+      }
+      const lw = Math.min(Math.round(tw + 2 * pad), Math.round(W * 0.45));
+      let lh = pad;
+      for (const b of boxes) lh += rowH + (b.ramp.length ? rowH * 2 : 0) + b.rows.length * rowH + pad;
+      const x0 = 12 * s; let y = head + Hm - lh - 12 * s;
+      g.fillStyle = 'rgba(13,18,28,.86)'; g.fillRect(x0, y, lw, lh);
+      y += pad;
+      for (const b of boxes) {
+        g.fillStyle = '#e8ecf3'; g.font = font(11.5, 600); g.fillText(b.title, x0 + pad, y + rowH / 2, lw - 2 * pad); y += rowH;
+        if (b.ramp.length) {
+          const bw = (lw - 2 * pad) / b.ramp.length;
+          b.ramp.forEach((c, i) => { g.fillStyle = c; g.fillRect(x0 + pad + i * bw, y + 2 * s, bw - 1, rowH - 6 * s); });
+          y += rowH;
+          g.fillStyle = '#97a1b3'; g.font = font(10);
+          const n = b.rampLabels.length;
+          b.rampLabels.forEach((l, i) => {
+            const x = n > 1 ? x0 + pad + (i / (n - 1)) * (lw - 2 * pad) : x0 + pad;
+            g.textAlign = n > 1 && i === n - 1 ? 'right' : (i === 0 ? 'left' : 'center'); g.fillText(l, x, y + rowH / 2);
+          });
+          g.textAlign = 'left'; y += rowH;
+        }
+        for (const [c, txt] of b.rows) {
+          g.fillStyle = c; g.fillRect(x0 + pad, y + 4 * s, 10 * s, 10 * s);
+          g.fillStyle = '#c9d1de'; g.font = font(10.5); g.fillText(txt, x0 + pad + 16 * s, y + rowH / 2, lw - 2 * pad - 16 * s); y += rowH;
+        }
+        y += pad;
+      }
+    }
+    // footer: data credits as shown in the viewer
+    const credits = (viewer.cesiumWidget.creditContainer?.innerText || '').split(/\n+/).map((x) => x.trim())
+      .filter((x) => x && !/^(data attribution|datenquellen?)$/i.test(x)).join(' · ');
+    g.fillStyle = '#97a1b3'; g.font = font(10.5);
+    g.fillText(`${credits ? `${credits} · ` : ''}${t('exportFoot')}`.slice(0, 260), 16 * s, head + Hm + foot / 2);
+    return cv;
+  }
+  async function exportPng() {
+    const cv = await composeImage();
+    const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+    const a = el('a', { href: URL.createObjectURL(blob), download: `${(L2?.city || 'view').replace(/[^\w-]+/g, '_')}_${state.colorBy}.png` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  async function printView() {
+    const cv = await composeImage();
+    const src = cv.toDataURL('image/png');
+    const fr = el('iframe', { style: 'position:fixed;right:0;bottom:0;width:0;height:0;border:0', 'aria-hidden': 'true' });
+    document.body.append(fr);
+    const d = fr.contentDocument;
+    d.open();
+    d.write('<!DOCTYPE html><html><head><title></title><style>@page{size:A4 landscape;margin:10mm}html,body{margin:0}img{width:100%;height:auto;display:block}</style></head><body></body></html>');
+    d.close();
+    const im = d.createElement('img');
+    im.src = src;
+    im.onload = () => { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(() => fr.remove(), 1500); };
+    d.body.append(im);
+  }
+  function exportBody() {
+    const msg = el('div', { class: 'x3d-note' }, t('exportHint'));
+    const run = (fn) => async () => { msg.textContent = t('loadingShort'); try { await fn(); msg.textContent = t('exportDone'); } catch (e) { msg.textContent = String(e.message || e); } };
+    return [msg, el('div', { class: 'x3d-trow' },
+      el('button', { class: 'x3d-btn2 pri', onclick: run(exportPng) }, svgIcon('camera', 14), t('exportPng')),
+      el('button', { class: 'x3d-btn2', onclick: run(printView) }, svgIcon('print', 14), t('printPdf')))];
+  }
+
+  // ---------------------------------------------------------------- sun: any day of the year, local time incl. DST
+  function berlinUtcOffset(y, m, d) {
+    // CET/CEST: summer time from the last Sunday in March to the last Sunday in October (01:00 UTC)
+    const lastSun = (mm) => { const x = new Date(Date.UTC(y, mm, 0)); return x.getUTCDate() - x.getUTCDay(); };
+    const v = m * 100 + d;
+    return v > 300 + lastSun(3) && v < 1000 + lastSun(10) ? 2 : 1;
+  }
+  function doyToMd(doy) {
+    const dt = new Date(Date.UTC(2026, 0, doy));
+    return [dt.getUTCMonth() + 1, dt.getUTCDate()];
+  }
+  function mdToDoy(m, d) { return Math.round((Date.UTC(2026, m - 1, d) - Date.UTC(2026, 0, 0)) / 864e5); }
+  function sunTimes(doy, lat, lon, tz) {
+    // NOAA approximation, ±2 min
+    const g = (2 * Math.PI / 365) * (doy - 1);
+    const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g)
+      - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const la = lat * Math.PI / 180;
+    const c = (Math.cos(90.833 * Math.PI / 180) / (Math.cos(la) * Math.cos(decl))) - Math.tan(la) * Math.tan(decl);
+    if (c < -1 || c > 1) return null;
+    const ha = Math.acos(c) * 180 / Math.PI;
+    const toHM = (mins) => { const x = ((mins % 1440) + 1440) % 1440; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(Math.round(x % 60)).padStart(2, '0')}`; };
+    return [toHM(720 - 4 * (lon + ha) - eqt + tz * 60), toHM(720 - 4 * (lon - ha) - eqt + tz * 60)];
+  }
   function renderAll() { renderControls(); renderInfo(); renderScenario(); renderMapCtl(); }
   function setLang(l) {
     if (!I18N[l]) return;
@@ -1977,12 +2623,14 @@ export async function mountHeatTwin3D(container, options = {}) {
       { offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(dv.heading_deg), Cesium.Math.toRadians(dv.pitch_deg), dv.range_m), duration });
     flyHomeFn = flyHome;
     goHome = (d = 1.0) => { if (state.under) setUnderground(false); return flyHome(d); };
-    flyHome(0);
+    if (!shareCam()) flyHome(0);
   } else if (target) {
     const r = target.boundingSphere.radius;
     goHome = () => viewer.zoomTo(target, new Cesium.HeadingPitchRange(0.3, -0.6, r * 2.6));
-    await goHome();
+    if (!shareCam()) await goHome();
   }
+  // a shared link (?cam=…) restores its view on top of the home view
+  await applyShareParams();
   loader.classList.add('hide');
   setTimeout(() => loader.remove(), 500);
   let seenTour = false;
@@ -1990,7 +2638,7 @@ export async function mountHeatTwin3D(container, options = {}) {
   if (opts.tour && !seenTour) setTimeout(() => startTour(0), 700);
 
   return {
-    viewer, setLang, setYear, setColorBy, setTerrain, setSun, setHeatYear, setUnderground, flyUnder,
+    viewer, setLang, setYear, setColorBy, openTool, closeTool, goAddress, shareUrl, composeImage, searchFind, loadSearch, toolState: () => TOOL, setTerrain, setSun, setHeatYear, setUnderground, flyUnder,
     get envelopes() { return envelopes; }, get buildings() { return buildings; },
     get lod2() { return lod2; }, get heat3d() { return h3; }, get zones() { return zonesDs; }, lod2Summary: L2, heat3dSummary: H3, state,
     destroy() { handler.destroy(); viewer.destroy(); container.replaceChildren(); container.classList.remove('x3d-root'); },
