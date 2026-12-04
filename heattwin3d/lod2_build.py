@@ -531,6 +531,7 @@ def build_lod2(args) -> int:
                                     "geoid_offset_m": off, "attribution": args.attribution or ATTRIBUTION_BW,
                                     "source": lod2_src})
         ok &= ts
+    write_flat_variant(out)
     total_bytes = sum(p.stat().st_size for p in out.rglob("*") if p.is_file() and p.name != "summary.json")
 
     # ---------------- summary
@@ -556,9 +557,9 @@ def build_lod2(args) -> int:
                                   "available offline, so the value is approximate (expect 1-2 m). The viewer can "
                                   "re-align to an active terrain provider and shows the applied offset."),
             "tileset.json": "ellipsoidal heights = NHN + geoid_offset_m (for use with terrain)",
-            "tileset_ellipsoid.json": "each 1 km leaf shifted down by its median ground (NHN + offset): buildings "
-                                      "sit on the bare ellipsoid; relative heights inside a leaf are kept, so on "
-                                      "slopes buildings float/sink by their ground difference to the leaf median",
+            "tileset_ellipsoid.json": "flat variant (tiles_flat/): every building moved vertically so its ground "
+                                      "(lowest point) lies on the bare ellipsoid, i.e. on the 2D basemap; building "
+                                      "heights are kept, terrain differences between buildings are dropped",
             "ellipsoid_mode_abs_ground_offset_m": {"median": round(float(np.median(dev)), 2),
                                                    "p90": round(float(np.percentile(dev, 90)), 2),
                                                    "max": round(float(dev.max()), 2)},
@@ -657,6 +658,81 @@ def _write_tileset(path: Path, tile_infos: list[dict], mode: str, off: float, ex
     }
     path.write_text(json.dumps(ts, indent=1, ensure_ascii=False), encoding="utf-8")
     return ok
+
+
+def write_flat_variant(out: Path) -> dict:
+    """Rewrite ``tileset_ellipsoid.json`` to flat copies of the leaf GLBs in ``tiles_flat/``.
+
+    Without a terrain provider the basemap lies on the bare ellipsoid. A building whose ground is above or
+    below that plane floats or sinks and, seen from the side, no longer stands on its footprint in the map.
+    Each building is therefore moved vertically so its lowest point (= LoD2 ground) is at height 0; roof
+    heights above the ground are unchanged. Reads the GLBs of ``tileset.json`` (also after the heat3d
+    enrichment), so it can be re-run at any time.
+    """
+    from .geo import gltf_to_enu
+    from .glb import accessor_array, read_glb, write_glb
+
+    to_geo = Transformer.from_crs("EPSG:4978", "EPSG:4979", always_xy=True)
+    to_ecef = Transformer.from_crs("EPSG:4979", "EPSG:4978", always_xy=True)
+    to_utm = Transformer.from_crs("EPSG:4978", "EPSG:25832", always_xy=True)
+    ts = json.loads((out / "tileset_ellipsoid.json").read_text(encoding="utf-8"))
+    (out / "tiles_flat").mkdir(exist_ok=True)
+    all_corners, origins, n_leaves, max_base = [], [], 0, 0.0
+    for grp in ts["root"]["children"]:
+        g_corners, g_orig = [], []
+        for leaf in grp["children"]:
+            name = Path(leaf["content"]["uri"]).name
+            raw = (out / "tiles" / name).read_bytes()
+            js, binary = read_glb(raw)
+            prim = js["meshes"][0]["primitives"][0]
+            ai = prim["attributes"]["POSITION"]
+            enu = gltf_to_enu(accessor_array(js, binary, ai).astype(np.float64))
+            fid = accessor_array(js, binary, prim["attributes"]["_FEATURE_ID_0"]).astype(np.int64)
+            m = np.array(leaf["transform"]).reshape(4, 4).T
+            ecef = enu @ m[:3, :3].T + m[:3, 3]
+            lon, lat, h = to_geo.transform(ecef[:, 0], ecef[:, 1], ecef[:, 2])
+            base = np.full(int(fid.max()) + 1, np.inf)
+            np.minimum.at(base, fid, h)
+            base[~np.isfinite(base)] = 0.0
+            h2 = h - base[fid]
+            ex, ey, ez = to_ecef.transform(lon, lat, h2)
+            enu2 = (np.column_stack([ex, ey, ez]) - m[:3, 3]) @ m[:3, :3]
+            p2 = np.ascontiguousarray(enu_to_gltf(enu2), np.float32)
+            acc = js["accessors"][ai]
+            bv = js["bufferViews"][acc["bufferView"]]
+            if acc["componentType"] != 5126 or bv.get("byteStride", 12) != 12:
+                raise ValueError(f"{name}: unexpected POSITION layout")
+            b = bytearray(binary)
+            o = bv["byteOffset"] + acc.get("byteOffset", 0)
+            b[o:o + p2.nbytes] = p2.tobytes()
+            acc["min"], acc["max"] = [float(v) for v in p2.min(0)], [float(v) for v in p2.max(0)]
+            (out / "tiles_flat" / name).write_bytes(write_glb(js, bytes(b)))
+            lo, hi = enu2.min(0) - 0.5, enu2.max(0) + 0.5
+            c, hh = (lo + hi) / 2, (hi - lo) / 2
+            leaf["boundingVolume"] = {"box": [*map(float, c), float(hh[0]), 0.0, 0.0, 0.0, float(hh[1]), 0.0,
+                                              0.0, 0.0, float(hh[2])]}
+            leaf["content"]["uri"] = f"tiles_flat/{name}"
+            corners = _box_corners(leaf["boundingVolume"]["box"])
+            g_corners.append((m @ np.column_stack([corners, np.ones(8)]).T).T[:, :3])
+            ox, oy, _ = to_utm.transform(m[0, 3], m[1, 3], m[2, 3])
+            g_orig.append((ox, oy))
+            b2 = np.full(len(base), np.inf)
+            np.minimum.at(b2, fid, h2)
+            max_base = max(max_base, float(np.abs(b2[np.isfinite(b2)]).max(initial=0.0)))
+            n_leaves += 1
+        gc = np.vstack(g_corners)
+        go = np.mean(g_orig, axis=0)
+        grp["boundingVolume"] = {"box": _box_from_points(gc, LocalFrame(float(go[0]), float(go[1]), 0.0))}
+        all_corners.append(gc)
+        origins.extend(g_orig)
+    ac = np.vstack(all_corners)
+    ro = np.mean(origins, axis=0)
+    ts["root"]["boundingVolume"] = {"box": _box_from_points(ac, LocalFrame(float(ro[0]), float(ro[1]), 0.0))}
+    ts["asset"].setdefault("extras", {})["height_mode"] = "flat"
+    ts["asset"]["extras"]["flat_note"] = ("tiles_flat/: every building moved so its ground lies on the bare "
+                                          "ellipsoid (= 2D basemap); heights above ground unchanged")
+    (out / "tileset_ellipsoid.json").write_text(json.dumps(ts, indent=1, ensure_ascii=False), encoding="utf-8")
+    return {"leaves": n_leaves, "max_base_m": round(max_base, 3)}
 
 
 def _box_contains(box: list[float], pts: np.ndarray, tol: float = 1e-6) -> bool:

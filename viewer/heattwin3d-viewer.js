@@ -72,7 +72,7 @@ const LGL_CREDIT_HTML = 'Datenquelle: <a href="https://www.lgl-bw.de" target="_b
 // documentation "basemap.de 3D" (sg.geodatenzentrum.de/web_public/gdz/dokumentation/deu/basemap.de_3d.pdf).
 // Licence of the 3D terrain service and CORS were NOT confirmed: off by default, check before public use.
 const BASEMAP_TERRAIN = { id: 'basemapde', url: 'https://sgx.geodatenzentrum.de/gdz_basemapde_3d_gelaende/dgm5_4326_mesh',
-  credit: '© GeoBasis-DE / <a href="https://www.bkg.bund.de" target="_blank" rel="noopener">BKG</a> (2026), basemap.de 3D Gelände (DGM5) – Lizenz prüfen' };
+  credit: '© basemap.de / <a href="https://www.bkg.bund.de" target="_blank" rel="noopener">BKG</a> (2026) <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, basemap.de 3D Gelände (DGM5)' };
 const SUN_DATES = [['03-21', 1], ['06-21', 2], ['09-21', 2], ['12-21', 1]]; // [MM-DD, UTC offset of Europe/Berlin]
 
 // ------------------------------------------------------------------ i18n
@@ -186,9 +186,9 @@ const I18N = {
     faceHint: 'Für Neigung/Ausrichtung je Dachfläche Einfärbung „PV-Potenzial je Dachfläche“ wählen.',
     pvNote: 'Einfaches Screening-Modell v1 (Fläche ≥ 10 m², Neigung ≤ 60°, nicht nach Norden; Ertrag aus Tabelle) – keine Verschattung, kein Solarkataster.',
     heightNote: 'Höhen: NHN (DHHN2016) + konstanter Geoid-Offset (Näherung).',
-    terrain: 'Gelände', terrainNone: 'Ellipsoid (ohne Gelände)', terrainBasemap: 'basemap.de 3D-Gelände (BKG) – Lizenz prüfen',
+    terrain: 'Gelände', terrainNone: 'Ohne Gelände (flach)', terrainBasemap: 'basemap.de 3D-Gelände (BKG, CC BY 4.0)',
     terrainCustom: 'Gelände (konfiguriert)', terrainFail: 'Gelände nicht ladbar – Ellipsoid aktiv',
-    offsetApplied: 'Höhenoffset NHN→Ellipsoid', offsetEllipsoid: 'je 1-km-Kachel auf Median-Geländehöhe abgesenkt (Ellipsoid-Modus)',
+    offsetApplied: 'Höhenoffset NHN→Ellipsoid', offsetEllipsoid: 'jedes Gebäude mit seinem Gelände auf die Kartenebene gesetzt (Höhen über Gelände bleiben)',
     offsetTerrain: 'an Gelände angepasst', samples: 'Proben', envShift: 'B-Plan-Hüllen pauschal auf mittlere Geländehöhe gehoben',
     sun: 'Sonne & Schatten', sunNote: 'nur visuell – keine Verschattungsberechnung', shadows: 'Schatten anzeigen',
     date: 'Datum', time: 'Uhrzeit (MEZ/MESZ)', lod2Credit: 'Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0',
@@ -348,9 +348,9 @@ const I18N = {
     faceHint: 'Choose the colour mode "PV potential per roof face" for tilt/orientation per roof face.',
     pvNote: 'Simple screening model v1 (area ≥ 10 m², tilt ≤ 60°, not north-facing; yield from a lookup table) – no shading, not a solar cadastre.',
     heightNote: 'Heights: NHN (DHHN2016) + constant geoid offset (approximation).',
-    terrain: 'Terrain', terrainNone: 'Ellipsoid (no terrain)', terrainBasemap: 'basemap.de 3D terrain (BKG) – check licence',
+    terrain: 'Terrain', terrainNone: 'No terrain (flat)', terrainBasemap: 'basemap.de 3D terrain (BKG, CC BY 4.0)',
     terrainCustom: 'Terrain (configured)', terrainFail: 'Terrain could not be loaded – ellipsoid active',
-    offsetApplied: 'Height offset NHN→ellipsoid', offsetEllipsoid: 'each 1 km tile lowered by its median ground height (ellipsoid mode)',
+    offsetApplied: 'Height offset NHN→ellipsoid', offsetEllipsoid: 'every building set with its ground onto the map plane (heights above ground kept)',
     offsetTerrain: 'aligned to terrain', samples: 'samples', envShift: 'B-Plan envelopes raised to the mean terrain height (approx.)',
     sun: 'Sun & shadows', sunNote: 'visual only – not a shading analysis', shadows: 'show shadows',
     date: 'Date', time: 'Time (CET/CEST)', lod2Credit: 'Data source: LGL, www.lgl-bw.de, dl-de/by-2-0',
@@ -439,7 +439,7 @@ const I18N_UI = {
     profileHint: 'Linie mit zwei oder mehr Punkten zeichnen, Doppelklick berechnet das Profil.', pSurface: 'Oberfläche (Gebäude, Gelände)',
     pGround: 'Gelände (basemap.de)', pLength: 'Länge', pGroundRange: 'Gelände', pUpDown: 'Anstieg / Gefälle',
     pNoteTerrain: 'Höhen in m NHN (Gelände: basemap.de DGM, Näherung über konstanten Geoid-Offset).',
-    pNoteEllipsoid: 'Ohne Gelände: Höhen relativ zur mittleren Geländehöhe der 1-km-Kachel. Für echte Geländehöhen unter „Ansicht & Gelände“ basemap.de-Gelände wählen.',
+    pNoteEllipsoid: 'Ohne Gelände: Höhen über dem eigenen Gelände (Gelände = 0 m). Für echte Höhen über NHN unter „Ansicht & Gelände“ das basemap.de-Gelände wählen.',
     shareHint: 'Der Link öffnet genau diese Ansicht: Blickwinkel, Einfärbung, Jahr und Ebenen.', copyLink: 'Link kopieren',
     copied: 'Link kopiert.', copyManual: 'Link markiert – mit Strg/⌘+C kopieren.', shareNative: 'Teilen …',
     exportHint: 'Speichert die aktuelle Ansicht mit Titel, Legende und Quellenangaben, z. B. für Gemeinderatsvorlagen.',
@@ -487,7 +487,7 @@ const I18N_UI = {
     profileHint: 'Draw a line with two or more points, double-click computes the profile.', pSurface: 'Surface (buildings, terrain)',
     pGround: 'Terrain (basemap.de)', pLength: 'Length', pGroundRange: 'Terrain', pUpDown: 'Ascent / descent',
     pNoteTerrain: 'Heights in m above sea level (NHN; terrain: basemap.de DEM, approximated with a constant geoid offset).',
-    pNoteEllipsoid: 'Without terrain, heights are relative to the median ground height of each 1 km tile. For real terrain heights choose the basemap.de terrain under “View & terrain”.',
+    pNoteEllipsoid: 'Without terrain, heights are above the local ground (ground = 0 m). For real heights above sea level choose the basemap.de terrain under “View & terrain”.',
     shareHint: 'The link opens exactly this view: camera, colouring, year and layers.', copyLink: 'Copy link',
     copied: 'Link copied.', copyManual: 'Link selected – press Ctrl/⌘+C to copy.', shareNative: 'Share …',
     exportHint: 'Saves the current view with title, legend and data credits, e.g. for a council report.',
@@ -714,7 +714,8 @@ const CSS = `
 .x3d-tbl{width:100%;border-collapse:collapse;font-size:12px}
 .x3d-tbl td{padding:5px 0;border-bottom:1px solid var(--x-line);vertical-align:top;color:var(--x-mute)}
 .x3d-tbl tr:last-child td{border-bottom:0}
-.x3d-tbl td:last-child{text-align:right;padding-left:10px;font-variant-numeric:tabular-nums;word-break:break-word;color:var(--x-fg)}
+.x3d-tbl td:first-child{width:44%;padding-right:10px}
+.x3d-tbl td:last-child{text-align:left;padding-left:0;font-variant-numeric:tabular-nums;word-break:break-word;color:var(--x-fg)}
 .x3d-ztbl{width:100%;border-collapse:collapse;font-size:11.5px}.x3d-ztbl th{color:var(--x-mute);font-weight:600;text-align:left}
 .x3d-ztbl td,.x3d-ztbl th{padding:4px 6px 4px 0;border-bottom:1px solid var(--x-line);vertical-align:top}
 .x3d-gaps{margin:4px 0 0 16px;padding:0;font-size:11.5px;color:var(--x-mute)}.x3d-gaps li{margin:2px 0}
@@ -820,7 +821,8 @@ export async function mountHeatTwin3D(container, options = {}) {
     lod2BaseUrl: null,
     terrainUrl: null,          // custom quantized-mesh terrain (base URL of layer.json)
     terrainCredit: '',
-    basemapTerrain: true,      // offer the basemap.de preset in the terrain list (off by default)
+    basemapTerrain: true,      // offer the basemap.de preset in the terrain list
+    terrain: 'basemapde',      // start terrain: 'basemapde' (falls back to the flat model) or 'ellipsoid' (flat)
     lod2MaxSse: 16,
     heat3dBaseUrl: null,       // D3 layers (heattwin3d heat3d output); optional
     tour: true,                // guided tour on the first visit (remembered in localStorage)
@@ -955,8 +957,27 @@ export async function mountHeatTwin3D(container, options = {}) {
     syncCredit();
     return lod2;
   }
+  // start terrain. A link with ?ter= decides; links shared before terrain became the default carry a camera
+  // height for the flat model (?cam= without ?ter=) and therefore open flat.
+  {
+    let want = opts.terrain === 'ellipsoid' ? 'ellipsoid' : 'basemapde';
+    try {
+      const q = new URLSearchParams(window.location.search);
+      if (['ellipsoid', 'basemapde'].includes(q.get('ter'))) want = q.get('ter');
+      else if (q.get('cam')) want = 'ellipsoid';
+    } catch { /* not in a browser page */ }
+    if (want === 'basemapde' && opts.basemapTerrain) {
+      try {
+        viewer.terrainProvider = await Promise.race([
+          Cesium.CesiumTerrainProvider.fromUrl(BASEMAP_TERRAIN.url, { requestVertexNormals: true, credit: BASEMAP_TERRAIN.credit }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('terrain service: no answer in 8 s')), 8000))]);
+        state.terrain = 'basemapde';
+        viewer.scene.globe.depthTestAgainstTerrain = true;
+      } catch (e) { state.terrainError = String(e.message || e); viewer.terrainProvider = new Cesium.EllipsoidTerrainProvider(); }
+    }
+  }
   if (L2) {
-    await loadLod2('tileset_ellipsoid.json');
+    await loadLod2(state.terrain === 'ellipsoid' ? 'tileset_ellipsoid.json' : 'tileset.json');
     if (buildings) buildings.show = false; // LoD1 pilot blocks would overlap the LoD2 roofs
   }
   // --- D3 heat-planning layers: network / probes / subsurface (+ draped protection zones)
@@ -1021,7 +1042,7 @@ export async function mountHeatTwin3D(container, options = {}) {
   }
   // The draped protection zones (ground primitives) are loaded on first use only: created hidden at start-up they
   // leave scene.pick / drillPick returning nothing for the whole scene (observed with CesiumJS 1.147).
-  if (H3) await loadH3('ellipsoid');
+  if (H3) await loadH3(state.terrain === 'ellipsoid' ? 'ellipsoid' : 'terrain');
   let zonesLoading = null;
   function ensureZones() {
     if (zonesDs || !H3?.subsurface?.zones) return Promise.resolve();
@@ -2397,7 +2418,7 @@ export async function mountHeatTwin3D(container, options = {}) {
       u.searchParams.set('h3', H3_LAYERS.filter((k) => h3[k]?.show).join(',') || 'none');
       if (state.under) u.searchParams.set('und', '1'); else u.searchParams.delete('und');
     }
-    if (state.terrain === 'basemapde') u.searchParams.set('ter', 'basemapde'); else u.searchParams.delete('ter');
+    u.searchParams.set('ter', state.terrain === 'basemapde' ? 'basemapde' : 'ellipsoid');
     u.searchParams.delete('back');   // a shared link never points into a protected area
     return u.toString();
   }
@@ -2431,7 +2452,6 @@ export async function mountHeatTwin3D(container, options = {}) {
       }
     }
     if (H3 && q.get('yr') && H3.years.includes(Number(q.get('yr')))) state.h3Year = Number(q.get('yr'));
-    if (q.get('ter') === 'basemapde' && opts.basemapTerrain) await setTerrain('basemapde');
     if (H3 && q.get('und') === '1') setUnderground(true);
     applyStyle(); renderAll();
     const cam = shareCam();
@@ -2616,6 +2636,12 @@ export async function mountHeatTwin3D(container, options = {}) {
   renderAll();
   applySun();
 
+  // terrain at start: B-Plan layers on the ground, then everything aligned to the terrain heights
+  if (state.terrain !== 'ellipsoid') {
+    await loadPlanLayers(true);
+    try { await alignToTerrain(); } catch (e) { state.terrainError = String(e.message || e); }
+    applyStyle(); renderAll();
+  }
   // --- camera
   const target = envelopes || buildings || lod2;
   const dv = L2?.default_view;
