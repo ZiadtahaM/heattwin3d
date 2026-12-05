@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatTwin3D tiles in three.js</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 14px/1.4 system-ui, sans-serif; background: #dfe7ef; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 320px; max-height: calc(100% - 70px); overflow-y: auto; background: #fff; border-radius: 8px;
+           box-shadow: 0 2px 10px rgba(0,0,0,.18); padding: 12px 14px; }
+  #panel h1 { font-size: 15px; margin: 0 0 4px; }
+  #panel .sub { color: #555; font-size: 12px; margin-bottom: 10px; }
+  .ramp { display: flex; gap: 2px; margin: 4px 0 2px; }
+  .ramp span { flex: 1; height: 12px; }
+  .ramp-l { display: flex; justify-content: space-between; font-size: 11px; color: #555; }
+  .na { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 6px; }
+  .na i { width: 12px; height: 12px; background: #9ca3af; display: inline-block; }
+  #info { margin-top: 10px; border-top: 1px solid #e5e7eb; padding-top: 8px; font-size: 12px; }
+  #info table { border-collapse: collapse; width: 100%; }
+  #info td { padding: 2px 0; vertical-align: top; overflow-wrap: anywhere; }
+  #info td:first-child { color: #555; width: 40%; padding-right: 8px; overflow-wrap: normal; }
+  #status { position: absolute; bottom: 10px; left: 12px; font-size: 12px; color: #333; background: rgba(255,255,255,.8);
+            padding: 3px 8px; border-radius: 4px; }
+  #credit { position: absolute; bottom: 10px; right: 12px; font-size: 11px; color: #333; background: rgba(255,255,255,.8);
+            padding: 3px 8px; border-radius: 4px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "3d-tiles-renderer": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.4/build/index.js",
+    "3d-tiles-renderer/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.4/build/index.plugins.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>HeatTwin3D in three.js</h1>
+  <div class="sub">Same OGC 3D Tiles 1.1 as the CesiumJS viewer, loaded with 3DTilesRendererJS. Colours come from the
+    <code>EXT_structural_metadata</code> property <code>specific_heat_kwh_m2a</code>. Click a building.</div>
+  <div><b>Specific heat demand</b> (kWh/m²·a)</div>
+  <div class="ramp" id="ramp"></div>
+  <div class="ramp-l" id="rampl"></div>
+  <div class="na"><i></i> no heat data</div>
+  <div id="info">Click a building to read its metadata.</div>
+</div>
+<div id="status">loading…</div>
+<div id="credit">Data: LGL BW (dl-de/by-2-0), Wärmeatlas BW · HeatTwin3D</div>
+<script type="module">
+import * as THREE from 'three';
+import { MapControls } from 'three/addons/controls/MapControls.js';
+import { TilesRenderer } from '3d-tiles-renderer';
+import { GLTFExtensionsPlugin, ReorientationPlugin } from '3d-tiles-renderer/plugins';
+
+// ?tileset=<url> to load another HeatTwin3D LoD2 tileset; ?lon=&lat= to centre the view.
+// tileset_ellipsoid.json is the variant without terrain: every building stands on the plane h = 0.
+const params = new URLSearchParams(location.search);
+const TILESET = params.get('tileset') ||
+  'https://waerme-kaelte-atlas.de/3d/data/ehingen/lod2/tileset_ellipsoid.json';
+const LON = Number(params.get('lon') ?? 9.7235), LAT = Number(params.get('lat') ?? 48.2830);
+
+// same classes and colours as the CesiumJS viewer (mode "specific heat demand")
+const BREAKS = [50, 100, 150, 200, 250];
+const COLORS = ['#1a9850', '#91cf60', '#d9ef8b', '#fee08b', '#fc8d59', '#d73027'];
+const NO_DATA = '#9ca3af';
+const colorFor = (v) => {
+  if (v === null || v === undefined || !(v >= 0)) return NO_DATA;
+  const i = BREAKS.findIndex((b) => v <= b);
+  return COLORS[i === -1 ? COLORS.length - 1 : i];
+};
+document.getElementById('ramp').innerHTML = COLORS.map((c) => `<span style="background:${c}"></span>`).join('');
+document.getElementById('rampl').innerHTML = ['0', ...BREAKS.map(String), ''].map((s) => `<span>${s}</span>`).join('');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#dfe7ef');
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(300, 600, 200);
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(4000, 64), new THREE.MeshLambertMaterial({ color: '#eef1ea' }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -0.05;
+scene.add(ground);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 1, 20000);
+camera.position.set(-380, 430, 520);
+const controls = new MapControls(camera, renderer.domElement);
+controls.target.set(0, 0, 0);
+controls.maxPolarAngle = Math.PI / 2.1;
+controls.update();
+
+const tiles = new TilesRenderer(TILESET);
+tiles.registerPlugin(new GLTFExtensionsPlugin({ metadata: true }));   // EXT_mesh_features + EXT_structural_metadata
+tiles.registerPlugin(new ReorientationPlugin({ lat: LAT * THREE.MathUtils.DEG2RAD, lon: LON * THREE.MathUtils.DEG2RAD, height: 0 }));
+tiles.setCamera(camera);
+tiles.setResolutionFromRenderer(camera, renderer);
+tiles.errorTarget = 8;
+scene.add(tiles.group);
+
+// colour each building from its metadata: feature ID set 0 = building -> property table 0 (class LoD2Building)
+let coloured = 0, buildings = 0;
+const tmp = new THREE.Color();
+tiles.addEventListener('load-model', ({ scene: model }) => {
+  model.traverse((m) => {
+    if (!m.isMesh) return;
+    const { meshFeatures, structuralMetadata } = m.userData;
+    m.material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+    const attr = m.geometry.getAttribute('_feature_id_0');
+    const pos = m.geometry.getAttribute('position');
+    const col = new Float32Array(pos.count * 3);
+    const cache = new Map();
+    for (let i = 0; i < pos.count; i++) {
+      const id = attr ? attr.getX(i) : null;
+      let hex = cache.get(id);
+      if (hex === undefined) {
+        const row = (structuralMetadata && id !== null) ? structuralMetadata.getPropertyTableData(0, id) : null;
+        hex = colorFor(row ? row.specific_heat_kwh_m2a : null);
+        cache.set(id, hex);
+        buildings++; if (hex !== NO_DATA) coloured++;
+      }
+      tmp.set(hex).convertSRGBToLinear();
+      col.set([tmp.r, tmp.g, tmp.b], i * 3);
+    }
+    m.geometry.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  });
+  status(`${tiles.stats?.loaded ?? ''}`);
+});
+tiles.addEventListener('load-error', (e) => status(`load error: ${e.error?.message || e.url}`));
+
+function status(_) {
+  document.getElementById('status').textContent =
+    `${buildings} buildings in the loaded tiles, ${coloured} with heat data`;
+}
+
+// picking: raycast -> feature ID of the hit triangle -> property table row
+const ray = new THREE.Raycaster();
+const fmt = (v, d = 0) => (typeof v === 'number' && v >= 0) ? v.toLocaleString('en', { maximumFractionDigits: d }) : '–';
+renderer.domElement.addEventListener('click', (ev) => {
+  const p = new THREE.Vector2((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(p, camera);
+  const hit = ray.intersectObject(tiles.group, true)[0];
+  const info = document.getElementById('info');
+  if (!hit || !hit.object.userData.meshFeatures) { info.textContent = 'No building at this point.'; return; }
+  const { meshFeatures, structuralMetadata } = hit.object.userData;
+  const [bid] = meshFeatures.getFeatures(hit.faceIndex, hit.barycoord);
+  if (bid === null) { info.textContent = 'No building at this point.'; return; }
+  const r = structuralMetadata.getPropertyTableData(0, bid);
+  const rows = [
+    ['Address', r.address || '–'],
+    ['Building ID', r.building_id],
+    ['Use', r.function_label || '–'],
+    ['Construction age', r.baualter || '–'],
+    ['Heat demand, calibrated', `${fmt(r.heat_demand_cal_kwh_a)} kWh/a`],
+    ['Specific heat demand', `${fmt(r.specific_heat_kwh_m2a)} kWh/(m²·a)`],
+    ['Roof area', `${fmt(r.roof_area_m2)} m²`],
+    ['PV potential', `${fmt(r.pv_potential_kwh_a)} kWh/a`],
+    ['Match confidence', r.confidence || '–'],
+    ['Source', r.source || '–'],
+  ];
+  info.innerHTML = `<table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${String(v).replace(/</g, '&lt;')}</td></tr>`).join('')}</table>`;
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  tiles.setResolutionFromRenderer(camera, renderer);
+});
+
+(function loop() {
+  requestAnimationFrame(loop);
+  controls.update();
+  camera.updateMatrixWorld();
+  tiles.update();
+  renderer.render(scene, camera);
+})();
+window.__tiles = tiles; window.__camera = camera; window.__controls = controls;
+</script>
+</body>
+</html>

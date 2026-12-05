@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatTwin3D tiles from Cesium ion</title>
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+<style>
+  html, body, #map { margin: 0; width: 100%; height: 100%; overflow: hidden; font: 14px/1.4 system-ui, sans-serif; }
+  #panel { position: absolute; top: 10px; left: 10px; width: 300px; background: rgba(255,255,255,.95); border-radius: 8px;
+           padding: 10px 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25); z-index: 2; }
+  #panel h1 { font-size: 15px; margin: 0 0 6px; }
+  .ramp { display: flex; gap: 2px; margin: 4px 0 2px; } .ramp span { flex: 1; height: 12px; }
+  .ramp-l { display: flex; justify-content: space-between; font-size: 11px; color: #555; }
+  #info { margin-top: 8px; font-size: 12px; } #info td { padding: 1px 0; vertical-align: top; overflow-wrap: anywhere; }
+  #info td:first-child { color: #555; width: 42%; padding-right: 6px; }
+  #msg { font-size: 12px; color: #a00; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1>HeatTwin3D on Cesium ion</h1>
+  <div style="font-size:12px;color:#555">A HeatTwin3D LoD2 tileset uploaded to Cesium ion, styled in CesiumJS from its
+    <code>EXT_structural_metadata</code>. Click a building.</div>
+  <div style="margin-top:8px"><b>Specific heat demand</b> (kWh/m²·a)</div>
+  <div class="ramp" id="ramp"></div><div class="ramp-l" id="rampl"></div>
+  <div id="msg"></div>
+  <div id="info"></div>
+</div>
+<script type="module">
+// Usage: index.html?token=<Cesium ion access token>&asset=<asset ID>
+//   The token needs read access to the asset (create one under "Access Tokens" in ion, limited to that asset).
+//   Package the tileset for ion with: python tools/ion_package.py <lod2>/tileset.json ehingen.zip
+// For a local test without ion: index.html?url=<path or URL to the terrain-variant tileset.json>
+const Cesium = window.Cesium;
+
+const q = new URLSearchParams(location.search);
+const BREAKS = [50, 100, 150, 200, 250];
+const COLORS = ['#1a9850', '#91cf60', '#d9ef8b', '#fee08b', '#fc8d59', '#d73027'];
+document.getElementById('ramp').innerHTML = COLORS.map((c) => `<span style="background:${c}"></span>`).join('');
+document.getElementById('rampl').innerHTML = ['0', ...BREAKS.map(String), ''].map((s) => `<span>${s}</span>`).join('');
+const msg = (t) => { document.getElementById('msg').textContent = t; };
+
+if (q.get('token')) Cesium.Ion.defaultAccessToken = q.get('token');
+const viewer = new Cesium.Viewer('map', {
+  terrain: q.get('token') ? Cesium.Terrain.fromWorldTerrain() : undefined,
+  baseLayer: q.get('token') ? undefined : false,
+  baseLayerPicker: false, geocoder: false, timeline: false, animation: false, sceneModePicker: false,
+  navigationHelpButton: false, infoBox: false, selectionIndicator: false,
+});
+viewer.scene.globe.depthTestAgainstTerrain = true;
+window.viewer = viewer;
+
+let tileset;
+try {
+  tileset = q.get('asset')
+    ? await Cesium.Cesium3DTileset.fromIonAssetId(Number(q.get('asset')))
+    : await Cesium.Cesium3DTileset.fromUrl(q.get('url') || 'tileset.json');
+} catch (e) {
+  msg(`Could not load the tileset: ${e.message}. Use ?token=…&asset=… (see the comment in this file).`);
+  throw e;
+}
+viewer.scene.primitives.add(tileset);
+window.tileset = tileset;
+
+// same classes and colours as the HeatTwin3D viewer ("specific heat demand"); -1 = no heat data
+const cond = [['${specific_heat_kwh_m2a} === undefined || ${specific_heat_kwh_m2a} < 0', 'color("#9ca3af")']];
+BREAKS.forEach((b, i) => cond.push([`\${specific_heat_kwh_m2a} <= ${b}`, `color("${COLORS[i]}")`]));
+cond.push(['true', `color("${COLORS.at(-1)}")`]);
+tileset.style = new Cesium.Cesium3DTileStyle({ color: { conditions: cond } });
+
+await viewer.zoomTo(tileset, new Cesium.HeadingPitchRange(Cesium.Math.toRadians(20), Cesium.Math.toRadians(-35), 2200));
+
+const fmt = (v) => (typeof v === 'number' && v >= 0) ? Math.round(v).toLocaleString('en') : '–';
+const esc = (s) => String(s ?? '–').replace(/[<&]/g, (c) => ({ '<': '&lt;', '&': '&amp;' }[c]));
+new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas).setInputAction((ev) => {
+  const f = viewer.scene.pick(ev.position);
+  const info = document.getElementById('info');
+  if (!(f instanceof Cesium.Cesium3DTileFeature) || !f.hasProperty('building_id')) { info.textContent = ''; return; }
+  const g = (k) => f.getProperty(k);
+  const rows = [['Address', g('address')], ['Building ID', g('building_id')], ['Use', g('function_label')],
+    ['Construction age', g('baualter')], ['Heat demand, calibrated', `${fmt(g('heat_demand_cal_kwh_a'))} kWh/a`],
+    ['Specific heat demand', `${fmt(g('specific_heat_kwh_m2a'))} kWh/(m²·a)`], ['Match confidence', g('confidence')],
+    ['Source', g('source')]];
+  info.innerHTML = `<table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
+}, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+</script>
+</body>
+</html>

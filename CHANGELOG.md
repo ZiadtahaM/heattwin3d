@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Interoperability:** the Ehingen LoD2 tileset was opened in Cesium ion (uploaded unchanged, on Cesium
+  World Terrain), three.js (3DTilesRendererJS) and QGIS 3.34 (2D and 3D). New `examples/threejs-heat/`
+  (colours and feature card from `EXT_structural_metadata`), `examples/cesium-ion/` (ion asset styled by
+  heat demand in CesiumJS), `examples/qgis/` (tiled scene layer, headless render script) and
+  `tools/ion_package.py` (zip for the ion "3D Tiles" upload with a tight bounding region). Results and
+  limits (QGIS and Cesium Stories do not style by the metadata): `docs/interoperability.md`.
 - **Buildings stand on their footprints:** the viewer starts with the basemap.de terrain (BKG, CC BY 4.0) and
   falls back to the flat model if the service does not answer. The flat model (`tileset_ellipsoid.json`, new
   `tiles_flat/`) now sets every building with its own ground onto the map plane, instead of lowering each 1 km

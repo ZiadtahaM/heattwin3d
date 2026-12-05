@@ -7,7 +7,8 @@ assumptions were made.**
 
 Status: **prototype v0.3.0** · Licence: **Apache-2.0** · Pilot: **Ehingen (Donau), Baden-Württemberg, real open data** ·
 Output: 3D Tiles 1.1 (glTF 2.0 + `EXT_mesh_features` + `EXT_structural_metadata`), 0 errors / 0 warnings in the
-Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES module, no ion token needed
+Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES module, no ion token needed ·
+Also tested in Cesium ion, three.js and QGIS ([interoperability](docs/interoperability.md))
 
 *Formerly published as `xplan3d` (v0.2.0). Renamed in v0.3.0 because the project grew from XPlanung development plans into full 3D heat planning; XPlanung remains one of its inputs.*
 
@@ -34,10 +35,11 @@ Khronos glTF-Validator and the 3d-tiles-validator · Viewer: one CesiumJS ES mod
 | **D2** | "Auditable 3D Tiles" metadata profile: `source` / `confidence` / `data_gap` on every feature, published schemas | `heattwin3d schema` | section 5, [`schema/`](schema/) |
 | **D3** | 3D heat planning: subsurface (protection zones, borehole fields per parcel), network scenario 2025–2045, heat sources, attribute enrichment of existing tilesets, B-Plan on terrain | `heattwin3d heat3d` | section 10b |
 | **Viewer** | CesiumJS module: layers, colour modes, year slider, underground view, "Why?" panels (DE/EN) | [`viewer/`](viewer/) | section 7 |
+| **Interop** | The same tileset in Cesium ion, three.js and QGIS; heat metadata read in three.js and CesiumJS | `tools/ion_package.py`, [`examples/`](examples/) | [docs/interoperability.md](docs/interoperability.md) |
 
 ```bash
 pip install heattwin3d                       # from PyPI
-pip install -e .[test] && pytest -q          # 34 tests, synthetic data
+pip install -e .[test] && pytest -q          # 35 tests, synthetic data
 python3 -m heattwin3d --help
 ```
 
@@ -623,10 +625,13 @@ heattwin3d/        Python package (xplan.py parser, envelope.py rules, mesh.py e
 schema/         xplan_zone.schema.json (Auditable 3D Tiles profile), lod2_building.schema.json (D1),
                 heat3d.schema.json (D3)
 viewer/         index.html, heattwin3d-viewer.js (ES module)
-examples/       photorealistic-heat/ (heat data draped onto Google Photorealistic 3D Tiles)
+examples/       photorealistic-heat/ (heat data draped onto Google Photorealistic 3D Tiles),
+                threejs-heat/ (3DTilesRendererJS, colours from EXT_structural_metadata),
+                cesium-ion/ (ion asset styled in CesiumJS), qgis/ (tiled scene layer, headless render)
 sample/         SYNTHETIC test data (+ generator script)
 tests/          pytest tests
-tools/          validate.mjs (Khronos glTF-Validator runner)
+tools/          validate.mjs (Khronos glTF-Validator runner), ion_package.py (zip for Cesium ion upload)
+docs/           interoperability.md (CesiumJS, Cesium ion, three.js, QGIS), img/
 ```
 
 ## Licence
