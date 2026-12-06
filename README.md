@@ -42,7 +42,7 @@ Also tested in Cesium ion, three.js and QGIS ([interoperability](docs/interopera
 | **D2** | "Auditable 3D Tiles" metadata profile: `source` / `confidence` / `data_gap` on every feature, published schemas | `heattwin3d schema` | section 5, [`schema/`](schema/) |
 | **D3** | 3D heat planning: subsurface (protection zones, borehole fields per parcel), network scenario 2025–2045, heat sources, attribute enrichment of existing tilesets, B-Plan on terrain | `heattwin3d heat3d` | section 10b |
 | **Viewer** | CesiumJS module: layers, colour modes, year slider, underground view, "Why?" panels (DE/EN) | [`viewer/`](viewer/) | section 7 |
-| **Interop** | The same tileset in Cesium ion, three.js and QGIS; heat metadata read in three.js and CesiumJS | `tools/ion_package.py`, [`examples/`](examples/) | [docs/interoperability.md](docs/interoperability.md) |
+| **Interop** | The same tileset in Cesium ion, three.js and QGIS; heat metadata read in three.js and CesiumJS; a Cesium Sandcastle | `tools/ion_package.py`, [`examples/`](examples/) | [docs/interoperability.md](docs/interoperability.md) |
 
 ```bash
 pip install heattwin3d                       # from PyPI
@@ -639,7 +639,8 @@ schema/         xplan_zone.schema.json (Auditable 3D Tiles profile), lod2_buildi
 viewer/         index.html, heattwin3d-viewer.js (ES module)
 examples/       photorealistic-heat/ (heat data draped onto Google Photorealistic 3D Tiles),
                 threejs-heat/ (3DTilesRendererJS, colours from EXT_structural_metadata),
-                cesium-ion/ (ion asset styled in CesiumJS), qgis/ (tiled scene layer, headless render)
+                cesium-ion/ (ion asset styled in CesiumJS), qgis/ (tiled scene layer, headless render),
+                sandcastle/ (self-contained Cesium Sandcastle: metadata styling, year slider, picking)
 sample/         SYNTHETIC test data (+ generator script)
 tests/          pytest tests
 tools/          validate.mjs (Khronos glTF-Validator runner), ion_package.py (zip for Cesium ion upload)
