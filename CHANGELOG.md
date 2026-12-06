@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.3.1 – 2026-12-06
+
 - **Open project infrastructure:** documentation site (MkDocs, GitHub Pages) with a tutorial "a 3D city model
   for your municipality" (tested on real LoD2 data), `CITATION.cff` and `.zenodo.json` for a DOI per release,
   code of conduct, issue templates (bug, idea, data from another municipality) and a pull-request checklist.

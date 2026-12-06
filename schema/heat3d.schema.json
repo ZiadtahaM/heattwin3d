@@ -3,7 +3,7 @@
   "id": "heattwin3d_heat3d",
   "name": "HeatTwin3D 3D heat-planning layers",
   "description": "Underground drilling restrictions, Erdwärmesonden fields and Wärmenetz trench segments with a build-year scenario. Units: metres, kWh/a, MWh/a.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "enums": {
     "DrillClass": {
       "valueType": "UINT8",
