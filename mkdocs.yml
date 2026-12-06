@@ -1,0 +1,25 @@
+site_name: HeatTwin3D
+site_description: An open 3D heat-planning twin on OGC 3D Tiles
+site_url: https://reza-geospatial.github.io/heattwin3d/
+repo_url: https://github.com/reza-geospatial/heattwin3d
+repo_name: reza-geospatial/heattwin3d
+edit_uri: edit/main/docs/
+copyright: HeatTwin3D · Apache-2.0 · Ehingen data © LGL BW and Wärmeatlas BW (dl-de/by-2-0)
+theme:
+  name: material
+  palette:
+    primary: deep orange
+  features:
+    - navigation.instant
+    - content.code.copy
+nav:
+  - Home: index.md
+  - Tutorial – your municipality: tutorial-your-municipality.md
+  - Interoperability: interoperability.md
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.highlight

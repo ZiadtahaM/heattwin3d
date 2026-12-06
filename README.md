@@ -1,5 +1,10 @@
 # HeatTwin3D – an open 3D heat-planning twin on OGC 3D Tiles
 
+[![tests](https://github.com/reza-geospatial/heattwin3d/actions/workflows/tests.yml/badge.svg)](https://github.com/reza-geospatial/heattwin3d/actions/workflows/tests.yml)
+[![docs](https://github.com/reza-geospatial/heattwin3d/actions/workflows/pages.yml/badge.svg)](https://reza-geospatial.github.io/heattwin3d/)
+[![PyPI](https://img.shields.io/pypi/v/heattwin3d)](https://pypi.org/project/heattwin3d/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **Open-source toolkit that turns official German planning and cadastral data – XPlanung development plans, AdV LoD2
 CityGML buildings, ALKIS parcels, water protection zones and the municipal heat-planning model – into auditable
 OGC 3D Tiles 1.1 for CesiumJS. Every feature says where its numbers come from, how certain they are and which
@@ -13,6 +18,7 @@ Also tested in Cesium ion, three.js and QGIS ([interoperability](docs/interopera
 *Formerly published as `xplan3d` (v0.2.0). Renamed in v0.3.0 because the project grew from XPlanung development plans into full 3D heat planning; XPlanung remains one of its inputs.*
 
 **▶ Live demo:** [waerme-kaelte-atlas.de/3d?city=ehingen&lang=en](https://waerme-kaelte-atlas.de/3d?city=ehingen&lang=en) ·
+**Docs & tutorial:** [reza-geospatial.github.io/heattwin3d](https://reza-geospatial.github.io/heattwin3d/) ·
 **Video (91 s):** [YouTube link] · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 | | |
@@ -42,6 +48,11 @@ pip install heattwin3d                       # from PyPI
 pip install -e .[test] && pytest -q          # 35 tests, synthetic data
 python3 -m heattwin3d --help
 ```
+
+**Your municipality:** [step-by-step tutorial](docs/tutorial-your-municipality.md) from official LoD2 CityGML to a
+3D view in about 15 minutes. **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md), issues labelled
+[good first issue](https://github.com/reza-geospatial/heattwin3d/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+**Citing:** [CITATION.cff](CITATION.cff).
 
 > **Data notice.** The sample data in `sample/` is **synthetic** test data placed near Ehingen (Donau) for software
 > testing only. The Ehingen pilot figures in sections 9–10b were produced from real open data (LGL, LUBW, BfEE,
@@ -631,7 +642,8 @@ examples/       photorealistic-heat/ (heat data draped onto Google Photorealisti
 sample/         SYNTHETIC test data (+ generator script)
 tests/          pytest tests
 tools/          validate.mjs (Khronos glTF-Validator runner), ion_package.py (zip for Cesium ion upload)
-docs/           interoperability.md (CesiumJS, Cesium ion, three.js, QGIS), img/
+docs/           documentation site (MkDocs, published to GitHub Pages): index.md,
+                tutorial-your-municipality.md, interoperability.md, img/
 ```
 
 ## Licence

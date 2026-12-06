@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Open project infrastructure:** documentation site (MkDocs, GitHub Pages) with a tutorial "a 3D city model
+  for your municipality" (tested on real LoD2 data), `CITATION.cff` and `.zenodo.json` for a DOI per release,
+  code of conduct, issue templates (bug, idea, data from another municipality) and a pull-request checklist.
 - **Interoperability:** the Ehingen LoD2 tileset was opened in Cesium ion (uploaded unchanged, on Cesium
   World Terrain), three.js (3DTilesRendererJS) and QGIS 3.34 (2D and 3D). New `examples/threejs-heat/`
   (colours and feature card from `EXT_structural_metadata`), `examples/cesium-ion/` (ion asset styled by

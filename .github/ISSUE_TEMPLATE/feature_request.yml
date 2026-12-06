@@ -1,0 +1,16 @@
+name: Idea or feature request
+description: Suggest a new layer, tool, metadata field or integration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need and why?
+      description: Who would use it (planner, municipality, developer) and for which task?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and standards
+      description: Which open data sets or standards (3D Tiles, CityGML, XPlanung, …) would it use?

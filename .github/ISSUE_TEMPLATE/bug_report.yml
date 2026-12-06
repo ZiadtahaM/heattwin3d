@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The heattwin3d command (or viewer URL) and the last lines of its output.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `heattwin3d --version`, operating system, browser (for viewer problems)
+  - type: textarea
+    id: data
+    attributes:
+      label: Input data
+      description: Municipality / federal state and data source (for example "LoD2 Bayern, Gemeinde X"). Only open data, please.
