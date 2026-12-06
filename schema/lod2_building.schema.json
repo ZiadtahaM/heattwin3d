@@ -3,7 +3,7 @@
   "id": "heattwin3d_lod2",
   "name": "HeatTwin3D LoD2 heat-planning city model",
   "description": "AdV LoD2 CityGML buildings with real roof shapes, joined to building-level heat demand and a simple roof-face PV screening model. Every building carries source, confidence and data_gap. Units: m, m², kWh/a, kWh/(m²·a), degrees.",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "enums": {
     "Confidence": {
       "valueType": "UINT8",

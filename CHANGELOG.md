@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## v0.3.3 – 2026-12-06
+
+- **Cesium Sandcastle example:** new `examples/sandcastle/` with a self-contained Sandcastle that streams the
+  public Ehingen (Donau) LoD2 tileset and styles it by `EXT_structural_metadata` (specific heat demand,
+  construction age, match confidence, PV per roof face), switches between the `building` and `roof_surface`
+  feature-ID sets, restyles the heat-supply scenario with a year slider (2025–2045), lists the metadata of a
+  picked feature and reports terrain or tileset errors in its panel.
+
 ## v0.3.2 – 2026-12-06
 
 - Same code as v0.3.1 with the correct version number: the v0.3.1 tag was set on the commit before the
