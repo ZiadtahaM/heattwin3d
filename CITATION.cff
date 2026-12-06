@@ -15,7 +15,12 @@ authors:
 repository-code: "https://github.com/reza-geospatial/heattwin3d"
 url: "https://reza-geospatial.github.io/heattwin3d/"
 license: Apache-2.0
-version: 0.3.1
+doi: 10.5281/zenodo.24880310
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24880310
+    description: "Zenodo concept DOI (all versions)"
+version: 0.3.2
 date-released: "2026-12-06"
 keywords:
   - 3D Tiles

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## v0.3.2 – 2026-12-06
+
+- Same code as v0.3.1 with the correct version number: the v0.3.1 tag was set on the commit before the
+  version bump, so its packages and the Zenodo v0.3.1 archive report 0.3.0 inside and v0.3.1 was not
+  published to PyPI. Use v0.3.2.
+- **DOI:** archived on Zenodo, concept DOI for all versions
+  [10.5281/zenodo.24880310](https://doi.org/10.5281/zenodo.24880310) (README badge, `CITATION.cff`).
+
 ## v0.3.1 – 2026-12-06
 
 - **Open project infrastructure:** documentation site (MkDocs, GitHub Pages) with a tutorial "a 3D city model

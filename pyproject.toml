@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "heattwin3d"
-version = "0.3.1"
+version = "0.3.2"
 description = "Planning law and city models in 3D: XPlanGML envelopes and AdV LoD2 CityGML -> auditable OGC 3D Tiles 1.1"
 readme = "README.md"
 license = { text = "Apache-2.0" }
