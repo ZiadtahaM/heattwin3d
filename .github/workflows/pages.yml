@@ -1,0 +1,44 @@
+# Documentation site on GitHub Pages: https://reza-geospatial.github.io/heattwin3d/
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "mkdocs.yml", "examples/threejs-heat/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "mkdocs>=1.6,<2" "mkdocs-material>=9.5,<10"   # MkDocs 2 drops plugins and themes
+      - run: mkdocs build --strict
+      # the three.js example loads the public Ehingen tiles from waerme-kaelte-atlas.de
+      - run: mkdir -p site/demo/threejs && cp examples/threejs-heat/index.html site/demo/threejs/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

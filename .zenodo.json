@@ -1,0 +1,14 @@
+{
+  "title": "HeatTwin3D: an open 3D heat-planning twin on OGC 3D Tiles",
+  "description": "Open-source toolkit that turns official German planning and cadastral data (XPlanung development plans, AdV LoD2 CityGML buildings, ALKIS parcels, water protection zones and the municipal heat-planning model) into auditable OGC 3D Tiles 1.1 for CesiumJS. Every feature carries its source, confidence and data gaps.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {"name": "Mohammadi, Reza", "orcid": "0000-0002-2971-4678"},
+    {"name": "Ostadabbas, Hamidreza"}
+  ],
+  "keywords": ["3D Tiles", "CesiumJS", "CityGML", "heat planning", "Wärmeplanung", "digital twin", "XPlanung"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/reza-geospatial/heattwin3d", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}

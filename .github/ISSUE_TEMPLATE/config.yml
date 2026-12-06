@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Tutorial – run HeatTwin3D for your municipality
+    url: https://reza-geospatial.github.io/heattwin3d/tutorial-your-municipality/
+    about: Step by step from official LoD2 data to a 3D heat-planning view.

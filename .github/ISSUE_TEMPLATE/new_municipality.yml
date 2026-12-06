@@ -1,0 +1,22 @@
+name: Data from another municipality or federal state
+description: Report how HeatTwin3D worked (or failed) with LoD2, XPlanung or heat data from your area
+labels: [data]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Municipality and federal state
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Data sources and licences
+      description: Download page and licence of each data set (for example "LoD2 NRW, opengeodata.nrw.de, dl-de/zero-2-0").
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Commands you ran, numbers from summary.json (buildings, heat match), screenshots, problems.

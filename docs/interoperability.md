@@ -10,10 +10,10 @@ Tested on 2026-12-06 with the Ehingen build (36 tiles, 11,937 buildings). Both t
 | Client | Geometry and position | Heat metadata | How |
 |---|---|---|---|
 | **CesiumJS** (HeatTwin3D viewer) | yes, on basemap.de terrain or flat | styled and readable (all properties) | `viewer/` |
-| **Cesium ion** + CesiumJS | yes, on Cesium World Terrain | styled and readable in CesiumJS (see note) | [`examples/cesium-ion/`](../examples/cesium-ion/), [`tools/ion_package.py`](../tools/ion_package.py) |
+| **Cesium ion** + CesiumJS | yes, on Cesium World Terrain | styled and readable in CesiumJS (see note) | [`examples/cesium-ion/`](https://github.com/reza-geospatial/heattwin3d/tree/main/examples/cesium-ion/), [`tools/ion_package.py`](https://github.com/reza-geospatial/heattwin3d/blob/main/tools/ion_package.py) |
 | **Cesium ion Stories** | yes, on Cesium World Terrain | not used: the Stories styling editor did not offer styling for this tileset | ion web app |
-| **three.js** (3DTilesRendererJS 0.5.4) | yes | styled and readable | [`examples/threejs-heat/`](../examples/threejs-heat/) |
-| **QGIS 3.34** (tiled scene layer) | yes, 2D map and 3D view | not used (QGIS draws the mesh only) | [`examples/qgis/`](../examples/qgis/) |
+| **three.js** (3DTilesRendererJS 0.5.4) | yes | styled and readable | [`examples/threejs-heat/`](https://github.com/reza-geospatial/heattwin3d/tree/main/examples/threejs-heat/) |
+| **QGIS 3.34** (tiled scene layer) | yes, 2D map and 3D view | not used (QGIS draws the mesh only) | [`examples/qgis/`](https://github.com/reza-geospatial/heattwin3d/tree/main/examples/qgis/) |
 
 "Styled and readable" means the client colours each building from `specific_heat_kwh_m2a` and shows the
 property table row (address, heat demand, construction age, source, match confidence, …) of a clicked building.
@@ -50,7 +50,7 @@ python tools/ion_package.py data/web3d/ehingen/lod2/tileset.json centre.zip \
 Upload in ion: *Add data* → the zip → *What kind of data is this?* = **3D Tiles**. ion hosts the tiles as
 they are. The buildings sit on Cesium World Terrain without any height correction.
 
-[`examples/cesium-ion/index.html`](../examples/cesium-ion/index.html) loads the asset with
+[`examples/cesium-ion/index.html`](https://github.com/reza-geospatial/heattwin3d/blob/main/examples/cesium-ion/index.html) loads the asset with
 `Cesium3DTileset.fromIonAssetId`, colours it by specific heat demand with a `Cesium3DTileStyle` and shows
 the metadata of a clicked building:
 
@@ -70,7 +70,7 @@ Heat colours in ion therefore need CesiumJS (the example above), not Stories.
 
 ## three.js
 
-[`examples/threejs-heat/index.html`](../examples/threejs-heat/index.html) uses NASA-AMMOS
+[`examples/threejs-heat/index.html`](https://github.com/reza-geospatial/heattwin3d/blob/main/examples/threejs-heat/index.html) uses NASA-AMMOS
 3DTilesRendererJS with `GLTFExtensionsPlugin({ metadata: true })`. For every vertex it reads the building
 feature ID (`_feature_id_0`), looks up the row in property table 0 (`LoD2Building`) and sets a vertex colour.
 A click reads the feature ID of the hit triangle and prints the row. Open it from any static web server:
@@ -89,7 +89,7 @@ paste the `tileset.json` URL or pick the local file). The layer has CRS EPSG:497
 and in a 3D map view. QGIS does not use `EXT_structural_metadata` for styling or identify; the buildings
 are drawn with the neutral glTF material.
 
-[`examples/qgis/render_qgis.py`](../examples/qgis/render_qgis.py) renders both views without a GUI
+[`examples/qgis/render_qgis.py`](https://github.com/reza-geospatial/heattwin3d/blob/main/examples/qgis/render_qgis.py) renders both views without a GUI
 (used for the pictures below, QGIS 3.34.4 on Ubuntu 24.04):
 
 ```bash
