@@ -3,6 +3,7 @@
 [![tests](https://github.com/reza-geospatial/heattwin3d/actions/workflows/tests.yml/badge.svg)](https://github.com/reza-geospatial/heattwin3d/actions/workflows/tests.yml)
 [![docs](https://github.com/reza-geospatial/heattwin3d/actions/workflows/pages.yml/badge.svg)](https://reza-geospatial.github.io/heattwin3d/)
 [![PyPI](https://img.shields.io/pypi/v/heattwin3d)](https://pypi.org/project/heattwin3d/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24880310.svg)](https://doi.org/10.5281/zenodo.24880310)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **Open-source toolkit that turns official German planning and cadastral data – XPlanung development plans, AdV LoD2
@@ -52,7 +53,7 @@ python3 -m heattwin3d --help
 **Your municipality:** [step-by-step tutorial](docs/tutorial-your-municipality.md) from official LoD2 CityGML to a
 3D view in about 15 minutes. **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md), issues labelled
 [good first issue](https://github.com/reza-geospatial/heattwin3d/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
-**Citing:** [CITATION.cff](CITATION.cff).
+**Citing:** [CITATION.cff](CITATION.cff), DOI [10.5281/zenodo.24880310](https://doi.org/10.5281/zenodo.24880310) (all versions).
 
 > **Data notice.** The sample data in `sample/` is **synthetic** test data placed near Ehingen (Donau) for software
 > testing only. The Ehingen pilot figures in sections 9–10b were produced from real open data (LGL, LUBW, BfEE,
