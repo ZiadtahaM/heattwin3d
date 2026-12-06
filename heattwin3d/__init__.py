@@ -5,7 +5,7 @@ auditable OGC 3D Tiles 1.1 "regulatory envelopes" with per-feature
 provenance metadata (EXT_mesh_features + EXT_structural_metadata).
 """
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 #: Default storey height in metres used to convert "Z" (number of full
 #: storeys, Vollgeschosse) into a height and existing heights into storeys.

@@ -3,7 +3,7 @@
   "id": "heattwin3d_auditable",
   "name": "HeatTwin3D Auditable 3D Tiles profile",
   "description": "Regulatory envelopes derived from XPlanGML Bebauungspläne and existing buildings, with per-feature provenance. Units: metres, square metres, cubic metres.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "enums": {
     "Confidence": {
       "valueType": "UINT8",
