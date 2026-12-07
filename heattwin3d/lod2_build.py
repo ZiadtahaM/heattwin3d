@@ -217,6 +217,17 @@ def _heat_for(rows: list[dict], idx: list[int]) -> dict:
             "ebf": ebf, "floor_area": fa, "fids": [r["fid"] for r in rs], "n": len(rs)}
 
 
+def state_code(path: Path) -> str:
+    """The federal-state code at the end of an AdV LoD2 tile name, e.g. 'BW' for LoD2_32_553_5347_1_BW.gml."""
+    stem = path.stem
+    return stem.rsplit("_", 1)[-1].upper() if "_" in stem else ""
+
+
+def looks_like_bw(files: list[Path]) -> bool:
+    """True when at least one input tile carries the Baden-Württemberg state code."""
+    return any(state_code(f) == "BW" for f in files)
+
+
 # ------------------------------------------------------------------ main
 def build_lod2(args) -> int:
     t0 = time.time()
@@ -226,6 +237,11 @@ def build_lod2(args) -> int:
     if not files:
         print(f"error: no .gml files below {gml_dir}", file=sys.stderr)
         return 2
+    if (not args.attribution or not args.lod2_source) and not looks_like_bw(files):
+        print("warning: the LoD2 files do not look like Baden-Württemberg data (no file name ends in _BW), "
+              f"but --attribution/--lod2-source were not given, so the Baden-Württemberg credit "
+              f"'{ATTRIBUTION_BW}' and source '{DEFAULT_LOD2_SOURCE}' are written into the output. "
+              "Pass --attribution and --lod2-source for the state your data comes from.", file=sys.stderr)
     out = Path(args.out)
     (out / "tiles").mkdir(parents=True, exist_ok=True)
     codes = load_codes()

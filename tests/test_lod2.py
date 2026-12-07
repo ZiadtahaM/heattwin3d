@@ -22,7 +22,7 @@ from heattwin3d.citygml import iter_buildings, read_srs  # noqa: E402
 from heattwin3d.cli import main as cli_main  # noqa: E402
 from heattwin3d.geo import gltf_to_enu  # noqa: E402
 from heattwin3d.glb import accessor_array, read_glb  # noqa: E402
-from heattwin3d.lod2_build import function_group  # noqa: E402
+from heattwin3d.lod2_build import ATTRIBUTION_BW, DEFAULT_LOD2_SOURCE, function_group  # noqa: E402
 from heattwin3d.lod2_geom import clean_ring, newell, triangulate_polygon  # noqa: E402
 from heattwin3d.lod2_join import join  # noqa: E402
 from heattwin3d.pv import assess_face, load_params, specific_yield, tilt_azimuth  # noqa: E402
@@ -356,6 +356,31 @@ def test_lod2_without_heat_data(tmp_path, gml_dir):
     assert cli_main(["lod2", "--gml-dir", str(gml_dir), "--out", str(out), "--keep-closure", "--quiet"]) == 0
     s = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     assert s["counts"]["polygons_rendered"] == 7 and s["heat_source"] is None
+
+
+def test_lod2_warns_when_the_bw_credit_is_used_for_another_state(tmp_path, capsys):
+    d = tmp_path / "LoD2_32_553_5348_2_by"
+    d.mkdir()
+    (d / "LoD2_32_553_5348_1_BY.gml").write_text(citygml(), encoding="utf-8")
+    out = tmp_path / "o3"
+    assert cli_main(["lod2", "--gml-dir", str(tmp_path), "--out", str(out), "--quiet"]) == 0
+    assert "do not look like Baden-Württemberg data" in capsys.readouterr().err
+    s = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert s["attribution"] == ATTRIBUTION_BW and s["lod2_source"] == DEFAULT_LOD2_SOURCE
+
+    # Naming the state's own credit and source silences the warning.
+    out2 = tmp_path / "o4"
+    assert cli_main(["lod2", "--gml-dir", str(tmp_path), "--out", str(out2), "--quiet",
+                     "--attribution", "Datenquelle: Bayerische Vermessungsverwaltung",
+                     "--lod2-source", "LDBV LoD2 2026"]) == 0
+    assert "do not look like Baden-Württemberg data" not in capsys.readouterr().err
+    s2 = json.loads((out2 / "summary.json").read_text(encoding="utf-8"))
+    assert s2["lod2_source"] == "LDBV LoD2 2026"
+
+
+def test_lod2_does_not_warn_for_bw_tiles(tmp_path, capsys, gml_dir):
+    assert cli_main(["lod2", "--gml-dir", str(gml_dir), "--out", str(tmp_path / "o5"), "--quiet"]) == 0
+    assert "do not look like Baden-Württemberg data" not in capsys.readouterr().err
 
 
 @pytest.mark.skipif(not os.environ.get("HEATTWIN3D_LOD2_DIR"), reason="set HEATTWIN3D_LOD2_DIR to real AdV LoD2 GML")
